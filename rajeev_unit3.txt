@@ -1,0 +1,1347 @@
+--- PAGE 1 ---
+1
+Dr. Rajeev Kumar Gupta
+Assistant Professor
+Pandit Deendayal Energy University
+Gandhinagar, Gujarat 
+Cloud Computing (23CP316P)
+
+--- PAGE 2 ---
+UNIT 3 INDUSTRIAL PLATFORMS AND NEW 
+DEVELOPMENTS
+Study of Cloud Computing Systems like Amazon EC2 and
+S3, Google App Engine, and Microsoft Azure, Build
+Private/Hybrid
+Cloud
+using
+open
+source
+tools.
+MapReduce and its extensions to Cloud Computing,
+Cloud Application Programming and the Aneka Platform
+62
+
+--- PAGE 3 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 63
+Cloud OS for Building Private Clouds 
+
+--- PAGE 4 ---
+Type of Cloud Storage
+1)
+Block Storage
+2)
+Object Storage
+3)
+File Storage
+Block Storage
+Block storage works by dividing data into fixed-sized blocks and storing them
+as individual units. Blocks range from a few kilobytes to several megabytes in
+size.
+The operating system gives each block a unique address or block number,
+logged inside a data lookup table. The addressing uses a logical block
+addressing (LBA) scheme that assigns a sequential number to each block.
+Block storage allows direct access to individual data blocks. You can read or
+write data to specific blocks without having to retrieve or modify the entire
+dataset the block belongs to.
+It can only be accessed through instance. (access within the same AWS region)
+Ex. AWS EBS ((Elastic Block Store) )
+64
+
+--- PAGE 5 ---
+Object storage
+Object storage stores and manages data as discrete units called objects. An
+object typically consists of the actual data—such as documents, images, or
+data values— and its associated metadata.
+Metadata is additional information about the object that you can use to
+retrieve it. The metadata can include attributes like the unique identifier,
+object's name, size, creation date, and custom-defined tags.
+A hashing algorithm generates the global ID from the object's content,
+which ensures that objects with the same content have the same identifier.
+The object storage can not be mounted.
+It can be accessed globally through internet
+Ex. AWS S3 (Simple Storage Service), Dropbox
+Netflix stores all its video content and thumbnails in AWS S3. Each video is an
+object with a unique key.
+65
+
+--- PAGE 6 ---
+File storage
+File Storage presents a familiar hierarchical folder structure (like your
+laptop's filesystem) and is accessed over network protocols like NFS or
+SMB.
+Cloud file storage is a hierarchical storage system that provides shared
+access to file data. Multiple VMs can mount the same share at the same time
+and read/write concurrently
+You can create, modify, delete, and read files. You can also organize them
+logically in directory trees for intuitive access. Multiple users can
+simultaneously access the same files.
+Security for online file storage is managed with user and group permissions
+so that administrators can control access to the shared file data.
+Real-world example: A company running 10 web servers that all need to
+read the same /var/www/html content uses AWS EFS (Elastic File System).
+All servers mount the same NFS share and see identical files in real time.
+66
+
+--- PAGE 7 ---
+67
+
+--- PAGE 8 ---
+68
+File Storage
+Object Storage
+Block Storage
+Feature
+Files & Folders
+Objects with 
+metadata
+Blocks
+Data Structure
+Network file 
+system (NFS, 
+SMB)
+API-based access
+Mounted like a disk
+Access Method
+Moderate
+Moderate
+High (Low-latency)
+Performance
+Moderate
+Highly Scalable
+Limited
+Scalability
+Shared File 
+Systems, 
+Collaboration
+Backup, Media 
+Storage, Big Data
+Databases, VMs, 
+Transactional Apps
+Best For
+AWS EFS, Google 
+Filestore
+AWS S3, Azure 
+Blob Storage
+AWS EBS, Google 
+Persistent Disks
+Example 
+Services
+Comparison Table: Block vs. Object vs. File Storage
+
+--- PAGE 9 ---
+Eucalyptus : An Open-Source OS for Setting Up and 
+Managing Private Clouds  
+Eucalyptus (Elastic Utility Computing Architecture for Linking Your 
+Programs to Useful Systems) is an open-source software platform that 
+enables organizations to set up and manage private cloud environments. 
+It provides an Infrastructure as a Service (IaaS) model, allowing users to 
+deploy virtualized compute, storage, and networking resources.
+Key Features of Eucalyptus:
+ AWS-Compatible APIs – Supports Amazon Web Services (AWS) APIs, 
+making it easy to integrate with public cloud services.
+ Scalability & Flexibility – Enables dynamic resource allocation based on 
+workload demands.
+ Security & Control – Provides organizations with full control over their 
+data and infrastructure.
+ Hybrid Cloud Support – Can be integrated with public clouds for a 
+hybrid cloud model.
+69
+
+--- PAGE 10 ---
+Cloud Computing Scenario
+11 April 2026
+70
+VM-1
+VM-2
+VM-m
+Local Manager
+Hardware
+Linux Kernel
+KVM
+VM-1
+VM-2
+VM-n
+Local Manager
+   Hardware
+Linux Kernel
+KVM
+VM-1
+VM-2
+VM-p
+Local Manager
+Hardware
+Linux Kernel
+KVM
+Global Manager 
+Controller Node
+Compute Node
+Compute Node
+Compute Node
+-------------------
+----
+----
+----
+
+--- PAGE 11 ---
+71
+
+--- PAGE 12 ---
+Eucalyptus Components
+A. Cloud Controller (CLC) – Manages Cloud Resources
+•
+Acts as the frontend of the cloud and interacts with users via AWS-compatible APIs.
+•
+Manages authentication, resource scheduling, and overall cloud operations.
+B. Cluster Controller (CC) – Manages Clusters
+•
+Controls a set of nodes (compute resources) within a cluster.
+•
+Handles networking, storage, and resource allocation.
+C. Node Controller (NC) – Manages Virtual Machines
+•
+Runs on physical machines where virtual instances are hosted.
+•
+Manages VM lifecycle (start, stop, migrate, etc.).
+D. Walrus (Object Storage) – Manages Data Storage
+•
+Provides Amazon S3-like storage for users.
+•
+Stores virtual machine images, user data, and snapshots.
+E. Storage Controller (SC) – Manages Block Storage
+•
+Manages persistent storage similar to Amazon Elastic Block Store (EBS).
+•
+Provides storage for virtual machine instances.
+72
+
+--- PAGE 13 ---
+73
+
+--- PAGE 14 ---
+How Eucalyptus Works Step-by-Step
+Ჰ User Requests a Virtual Machine (VM)
+•
+The user interacts with Eucalyptus via AWS-compatible APIs or a web interface.
+᳀ Cloud Controller (CLC) Processes the Request
+•
+It decides where to run the VM based on available resources.
+᲼ Cluster Controller (CC) Assigns the Request to a Node
+•
+It selects an appropriate Node Controller (NC) to deploy the VM.
+Შ Node Controller (NC) Launches the Virtual Machine
+•
+It creates the VM using virtualization technologies like KVM or Xen.
+Ფ Storage & Networking Services are Configured
+•
+The VM is connected to Walrus for object storage and Storage Controller for 
+block storage.
+Ჸ User Accesses the VM
+•
+The user can interact with the virtual instance just like any other cloud-based 
+service.
+74
+
+--- PAGE 15 ---
+OpenStack Architecture
+OpenStack is an open source software, originally developed by
+NASA and Rackspace in 2010 where Rackspace deals with the
+storage and NASA deals with the computing aspect.
+It is used to build and manage both private and public cloud
+platform.
+It is a control layer which is situated above the virtualized layers and
+enables the provider to manage and access everything on the cloud
+regardless of the virtualization technology used (e.g. VMware
+ESX/ESXi, KVM, Xen, etc.).
+75
+
+--- PAGE 16 ---
+76
+OpenStack conceptual Architecture 
+
+--- PAGE 17 ---
+1) OpenStack Compute (Nova):- It is responsible for handling all 
+management activities which are required to support the life cycle of 
+instances in cloud. These activities include instance creation, resource 
+allocation, and policy management.
+2)  OpenStack Networking (Quantum or Neutron): - Quantum is an API-
+driven system which is liable for managing the network associated activity 
+within OpenStack. It allows the administrator to assign dedicated or 
+floating IP addresses for the VM. These addresses are used to divert traffic 
+during maintenance or a failure of VM.
+77
+
+--- PAGE 18 ---
+3) OpenStack Identity Service (Keystone): - Keystone is responsible for the user
+authentication and role based access controls for all OpenStack components.
+Role based access controls validate whether the authenticated user has a right to
+access the requested services. It manage list of all users and the service which they
+can access. Main aim of adding this component is to provide the central
+authentication to the user for accessing OpenStack components.
+4) Block Storage (Cinder): - Cloud user can change their storage requirement
+according to their need through the dashboard. Cinder provides persistent block
+storage to the running VM instances. In addition, Cinder volume can backup
+through the snapshot.
+78
+
+--- PAGE 19 ---
+5)
+Object Storage (Swift): - It is equivalent of Amazon Web Services - Simple
+Storage Service (S3). It is a distributed storage system and mainly used for
+storing static data like VM snapshot, photo storage, archives, VM images and
+backups. Data stored in Swift automatically replicates across the multiple node
+to ensure redundancy and fault tolerance. In case of server failure, OpenStack
+replicate its content to the other server.
+5)
+OpenStack Image Service (Glance): - Images of VMs and its snapshots are
+stored in Glance. These images worked as a template for creating new VMs. In
+Glance, the cloud provider stores a set of VM images with different configurations
+and uses these images to quickly launch the VM instance. It allows the users to
+copy and save the snapshot of running VM that can be used to recreate the VM.
+79
+
+--- PAGE 20 ---
+7) Dashboard (Horizon): - It provides the web based graphical user interface which
+is used for management of VM. In OpenStack, all hypervisor turn into the single
+pool of resources which is managed by the single point named dashboard. Both
+cloud provider and user use dashboard to perform their task like VM creation,
+network configuration, volume management etc.
+8) Telemetry Service (Ceilometer): - Ceilometer allows the administrators to track
+the resource usage and generate bill according to the usage.
+9) Orchestration Heat: - It is mainly used to automate the cloud infrastructure. It
+allows the provider to set their policies which automatically assign computing
+resources to the VM or application. It also allows user to add or release their
+resources according to the application needs.
+80
+
+--- PAGE 21 ---
+81
+
+--- PAGE 22 ---
+OpenStack Working 
+Ჰ User Authentication & Authorization (Keystone)
+• The user logs into OpenStack through Horizon (Web UI), CLI, or API.
+• Keystone (Identity Service) verifies credentials and provides an authentication 
+token.
+• The user can now interact with other OpenStack services.
+᳀ VM Instance Creation (Nova & Glance)
+• The user requests a VM (virtual machine).
+• Nova (Compute Service) schedules the VM on an available compute node.
+• The VM boots from an image stored in Glance (Image Service).
+᲼ Networking Setup (Neutron)
+• Neutron (Networking Service) assigns an IP address, creates a virtual 
+switch, and ensures network connectivity.
+82
+
+--- PAGE 23 ---
+Შ Storage Allocation (Cinder & Swift)
+(a) Block Storage (Cinder)
+If the VM needs persistent storage, OpenStack attaches a Cinder volume
+The volume is created, formatted, and mounted to the VM.
+(b) Object Storage (Swift)
+If the user needs to store large unstructured data, OpenStack uses Swift 
+Objects are uploaded and retrieved using HTTP-based API calls.
+Ფ User Interaction & Management (Horizon & APIs)
+Users can monitor, start, stop, and modify instances using Horizon (Web UI) or 
+OpenStack APIs.
+Ceilometer (Telemetry Service) tracks resource usage for billing and monitoring.
+Ჸ Auto-Scaling & Orchestration (Heat)
+If auto-scaling is enabled, Heat (Orchestration Service) automatically launches 
+new instances when demand increases.
+It uses pre-defined templates to provision and configure resources dynamically.
+83
+
+--- PAGE 24 ---
+84
+OpenStack
+Eucalyptus
+Feature
+No
+Yes
+AWS Compatibility
+Yes
+Yes
+Open-Source
+Yes (KVM, LXC, 
+VMware)
+Yes (KVM, Xen, 
+VMware)
+Multi-Hypervisor 
+Support
+Large Private Clouds
+AWS Hybrid Cloud
+Best For
+Eucalyptus vs. OpenStack
+
+--- PAGE 25 ---
+Google App Engine
+Google App Engine is a cloud computing platform as a service for 
+developing and hosting web applications in Google-managed data 
+centers.
+Its is mainly used by web app developers and enterprises to build, deploy 
+and host scalable, high-performance applications in Google's fully 
+managed cloud environment without having to worry about infrastructure 
+provisioning or management.
+GAE is Google's fully managed and serverless application development 
+platform. 
+85
+
+--- PAGE 26 ---
+Google Cloud provides 2 environments to use App Engine, one is a standard
+environment with constrained environments and the other one is the
+Flexible Environment.
+86
+
+--- PAGE 27 ---
+87
+The end user makes an
+HTTPS request →load
+balancer routes it →App
+Engine processes it →
+response returned. The
+user never knows how
+many
+instances
+served
+them.
+
+--- PAGE 28 ---
+Step 1 — Developer: You write your app code and run gcloud app deploy 
+from your machine. This triggers the entire pipeline.
+Step 2 — Cloud Build: Google's CI/CD engine picks up your source code, 
+builds it, packages it into a container image, and prepares it for deployment. 
+No server configuration needed.
+Step 3 — IAM: Identity & Access Management verifies that your account has 
+the right permissions to deploy to this project. Every GCP service enforces 
+IAM on every request.
+Step 4 — Artifact Registry: The built container image is pushed here for 
+storage and versioning. App Engine pulls the image from this registry when 
+spinning up instances.
+Step 5 — App Engine Runtime: The managed runtime environment runs 
+your app inside an auto-managed container. You choose Standard (sandboxed, 
+fast cold start) or Flexible (custom Docker, more control). You never touch the 
+underlying VM.
+88
+
+--- PAGE 29 ---
+Step 6 — Cloud Storage: Static files (HTML, CSS, JS, images) are 
+automatically served from Cloud Storage — not from your app instances 
+— saving compute costs.
+Step 7 — Cloud SQL: Your app connects to a fully managed 
+PostgreSQL/MySQL database. App Engine connects via a secure Cloud 
+SQL proxy — no manual network config.
+Step 8 — Autoscaler: App Engine monitors incoming traffic and 
+automatically adds or removes instances to match demand. Zero instances 
+when idle (Standard tier), minimum 1 on Flexible.
+Step 9 — Memorystore: A managed Redis cache your app can use to 
+avoid repeated database hits — sessions, frequently read data, rate 
+limiting.
+89
+
+--- PAGE 30 ---
+Step 10 — Cloud Load Balancer: All traffic enters through Google's
+global load balancer, which routes requests to the nearest healthy
+instance, handles SSL termination, and distributes load.
+Step 11 — User / Client: The end user makes an HTTPS request →
+load balancer routes it →App Engine processes it →response
+returned. The user never knows how many instances served them.
+Step 12 — Cloud Monitoring & Logging: All logs, errors, latency
+metrics, and instance health stream automatically to Cloud Monitoring
+and Cloud Logging — no setup required.
+90
+
+--- PAGE 31 ---
+GAE Development Life Cycle
+91
+
+--- PAGE 32 ---
+Why GAE?
+Lower cost of ownership
+Rich set of APIs
+Fully featured SDK for local development
+Easy of deployment
+92
+
+--- PAGE 33 ---
+Key Features of GAE
+1. Managed Infrastructure: Google App Engine abstracts away much
+of the underlying infrastructure management, allowing developers to
+focus solely on building their applications. Google handles tasks
+such as scaling, load balancing, and server management.
+2. Scalability: One of the key features of Google App Engine is its
+ability to automatically scale your application based on demand. This
+means that as your application experiences increased traffic, GAE
+will
+allocate
+additional
+resources
+to
+handle
+it
+without
+any
+intervention required from you.
+3. Supported Languages: Google App Engine supports several
+programming languages including Python, Java, Node.js, Go, and
+PHP. This flexibility allows developers to choose the language
+they're most comfortable with for building their applications.
+93
+
+--- PAGE 34 ---
+4.
+Data Storage: GAE provides built-in support for Google Cloud
+Datastore, a NoSQL document database, as well as Google Cloud
+SQL for relational database management. This enables developers
+to easily store and retrieve data for their applications.
+5. Integrated Services: GAE integrates seamlessly with other Google
+Cloud services such as Google Cloud Storage, Google Cloud
+Pub/Sub, and Google Cloud Bigtable, allowing developers to
+leverage additional functionalities as needed.
+6. Development Tools: Google provides a set of development tools and
+SDKs (Software Development Kits) that streamline the process of
+building, testing, and deploying applications on App Engine. These
+tools include the Google Cloud SDK, which provides command-line
+access to GCP services, and the Cloud Console, a web-based
+interface for managing your GCP resources.
+94
+
+--- PAGE 35 ---
+7.
+Security and Compliance: Google App Engine offers built-in
+security features such as HTTPS support, identity and access
+management
+(IAM),
+and
+Google
+Cloud's
+robust
+network
+infrastructure to help ensure the security and compliance of your
+applications.
+7. Cost Management: Google App Engine offers a flexible pricing
+model, allowing developers to pay only for the resources they use.
+Additionally, GAE offers a free tier with usage limits, making it
+easy for developers to get started with building and deploying
+applications at no cost.
+95
+
+--- PAGE 36 ---
+Data Center Cooling
+https://www.youtube.com/watch?v=c7ocvaOMo40
+96
+
+--- PAGE 37 ---
+https://youtu.be/zDAYZU4A3w0
+97
+
+--- PAGE 38 ---
+What is Azure?
+Microsoft Azure, formerly known as Windows Azure, is Microsoft's
+public cloud computing platform. It provides a broad range of cloud
+services, including compute, analytics, storage and networking.
+Users can pick and choose from these services to develop and scale
+new applications or run existing applications in the public cloud.
+Once customers subscribe to Azure, they have access to all the
+services included in the Azure portal. Subscribers can use these
+services to create cloud-based resources, such as VMs and databases.
+In addition to the services that Microsoft offers through the Azure
+portal, a number of third-party vendors also make software
+directly available through Azure.
+98
+
+--- PAGE 39 ---
+What is Azure?
+99
+
+--- PAGE 40 ---
+Companies Uses Azure
+100
+
+--- PAGE 41 ---
+Microsoft provides the following five different customer support
+options for Azure:
+o Basic
+o Developer
+o Standard
+o Professional Direct
+o Enterprise (Premier)
+These customer support plans vary in terms of scope and price. Basic
+support is available to all Azure accounts, but Microsoft charges a
+fee for the other support offerings. Developer support costs $29 per
+month,
+while
+Standard
+support
+costs
+$100
+per
+month
+and
+Professional Direct support is $1,000 per month. Microsoft does not
+disclose the pricing for Enterprise support.
+101
+
+--- PAGE 42 ---
+Pricing
+102
+
+--- PAGE 43 ---
+Azure is also commonly used as a platform (but offer all three services) 
+for hosting databases in the cloud. Microsoft offers serverless relational 
+databases such as Azure SQL and non-relational databases such as NoSQL.
+In addition, the platform is frequently used for backup and disaster 
+recovery.
+Data security: To address these worries, 
+Microsoft has created the online Trust Center, which provides detailed 
+information about the company's security, privacy and compliance 
+initiatives. According to the Trust Center, Microsoft will only use 
+customer data if it is necessary to provide the agreed-upon services and 
+it will never disclose customer data to government agencies unless it is 
+required by law.
+At the same time, Azure provides numerous services such as identity 
+and access management, firewall and other security services to help 
+Azure users establish a secure infrastructure and monitor for intrusion in 
+a timely manner.
+103
+
+--- PAGE 44 ---
+Cloud Services
+104
+Packaged 
+Software
+Storage
+Servers
+Networking
+O/S
+Middleware
+Virtualization
+Data
+Applications
+Runtime
+Infrastructure
+(as a Service)
+Storage
+Servers
+Networking
+Virtualization
+Managed by 
+vendor
+Platform
+(as a Service)
+Managed by vendor
+Software
+(as a Service)
+Managed by vendor
+Higher Cost & More Control
+Lower Cost 
+& Higher Agility
+
+--- PAGE 45 ---
+Windows Azure 
+Layered 
+Architecture 
+Details
+
+--- PAGE 46 ---
+Step 1 — ARM: Single entry point for all Azure operations. Receives, parses, and
+dispatches every request. Nothing in Azure is accessed or provisioned without passing
+through ARM first.
+Step 2 — Entra ID: Verifies who is making the request via token authentication.
+Checks RBAC roles to confirm permission. Invalid identity or insufficient role =
+request rejected here itself.
+Step 3 — Networking: Routes the authenticated request to the correct region and
+service endpoint via Front Door, Load Balancer, and VNet. WAF and DDoS protection
+are enforced at this edge.
+Step 4 — Core Services: The request reaches the actual Azure service — a VM (IaaS),
+an App Service or Function (PaaS), or a SaaS product. This is where your application
+code runs and business logic executes.
+Step 5 — Virtualization: The hypervisor carves physical hardware into isolated VMs
+and containers for each tenant. Allocates CPU, RAM, and disk securely so no two
+tenants can see each other.
+Step 6 — Physical Data Centers: The request finally lands on bare-metal servers,
+storage arrays, and network fabric inside Microsoft's data centers across 60+ global
+regions. This is the foundation — real hardware doing the actual compute.
+106
+
+--- PAGE 47 ---
+107
+
+--- PAGE 48 ---
+Azures Services
+108
+
+--- PAGE 49 ---
+Architecture of an Application Deploy on 
+Premises
+109
+
+--- PAGE 50 ---
+110
+
+--- PAGE 51 ---
+111
+
+--- PAGE 52 ---
+112
+
+--- PAGE 53 ---
+113
+
+--- PAGE 54 ---
+114
+Architecture of an Application Deploy on the Cloud
+
+--- PAGE 55 ---
+Amazon Web Services (AWS)
+AWS is the world's most widely used cloud computing platform, launched
+by Amazon in 2006.
+It provides on-demand computing resources — servers, storage, databases,
+networking, AI, and more — over the internet on a pay-as-you-go basis.
+Instead of buying physical hardware, businesses rent what they need from
+AWS and scale up or down instantly.
+AWS offers three deployment models: Public Cloud (fully on AWS), Hybrid
+Cloud (mix of on-premises and AWS), and Private Cloud (dedicated AWS
+environment).
+WS operates 33+ geographic regions worldwide (US East, Mumbai,
+Singapore, etc.). Each region contains multiple Availability Zones (AZs) —
+physically separate data centers with independent power and networking —
+ensuring high availability and fault tolerance.
+115
+
+--- PAGE 56 ---
+AWS Service Models
+Just like Azure, AWS offers three service models depending on how much
+control you want over the infrastructure.
+116
+
+--- PAGE 57 ---
+Core AWS Services — Category-wise
+Compute — EC2 (virtual machines), Lambda (serverless, runs code without managing servers),
+ECS/EKS (container orchestration), Elastic Beanstalk (auto-managed app platform).
+Storage — S3 (object storage, virtually unlimited), EBS (block storage attached to EC2), EFS
+(elastic file system, shared across instances), Glacier (archival, very cheap).
+Databases — RDS (managed relational DB: MySQL, PostgreSQL, Oracle), DynamoDB
+(NoSQL, millisecond latency), Aurora (MySQL/PostgreSQL compatible, 5x faster), ElastiCache
+(in-memory Redis/Memcached cache).
+Networking — VPC (private isolated network), Route 53 (DNS and traffic routing), CloudFront
+(CDN, 400+ edge locations), ELB (Elastic Load Balancer), Direct Connect (private line to AWS,
+like ExpressRoute).
+Security — IAM (identity and access management), KMS (key management), Secrets Manager
+(store credentials), Shield (DDoS protection), GuardDuty (threat detection), WAF (web
+application firewall).
+DevOps & Deployment — CodePipeline (CI/CD), CodeBuild (build service), ECR (container
+registry), CloudFormation (infrastructure as code), CDK (Cloud Development Kit).
+Monitoring — CloudWatch (logs, metrics, alarms), X-Ray (distributed tracing), CloudTrail (audit
+log of every API call).
+117
+
+--- PAGE 58 ---
+118
+AWS Layered 
+Architecture
+Route 53:  AWS's DNS
+CloudFront: AWS's CDN 
+(Content Delivery Network)
+ELB (Elastic Load Balancer): 
+Distributes incoming traffic across 
+multiple servers
+WAF (Web Application Firewall) 
++ Shield: Security tools against 
+attacks
+Elastic Beanstalk: PaaS 
+ECS Elastic Container Service
+EKS Elastic Kubernetes Service
+
+--- PAGE 59 ---
+119
+Advantages:
+•Scalable and flexible resources 
+•Pay-as-you-go cost model 
+•High performance and reliability 
+•Strong security features 
+•Global accessibility 
+Disadvantages:
+•Cost can increase if not monitored 
+•Complex for beginners 
+•Requires continuous internet access 
+•Vendor lock-in risk 
+Advantage and Disadvantage of AWS
+
+--- PAGE 60 ---
+Difference between AWS, Azure and 
+Google Cloud
+120
+Google Cloud
+Azure
+AWS
+Growing computing
+Diverse computing
+Mature Computing
+3nd largest market (9%)
+2nd largest market (22%)
+Largest market (33%)
+21+ regions
+54+ regions
+33+ regions
+Pricing: Cheapest
+Pricing- manageable
+Pricing costly
+Free trail 300$/1 year
+Free trial 200$/1 year
+Free trial 1 year
+Analysis & big data: leader
+Analysis & big data: most 
+powered
+Analysis & big data: 
+medium
+Storage: basic/medium 
+Storage: medium large 
+range
+Storage: largest range (s3)
+IoT: needs improvement
+IoT: limited
+IoT: larger provider
+
+--- PAGE 61 ---
+121
+
+--- PAGE 62 ---
+Why Map Reduce: In Classical Data 
+Processing
+Memory
+Disk
+CPU
+Single Node Machine
+1. Data fits into memory
+• Load data from disk into memory and then 
+process from memory
+2. Data does not fit into memory 
+• Load part of the data from disk into memory
+• Process the data 
+
+--- PAGE 63 ---
+Motivation: Simple Example
+10 Billion web pages
+Average size of webpage: 20KB
+Total 200 TB
+Disk read bandwidth = 50MB/sec
+Time to read = 4 million second = 46+ days
+Longer, if you want to do useful analytics with the data
+
+--- PAGE 64 ---
+What is the Solution?
+Use multiple interconnected machine as follows
+Known as Distributed Data processing in Cluster of Computers
+                                   BIG DATA
+1. Split data into small chunks
+2. Send different chunks to 
+different machines and process
+3. Collect the results from 
+different machines
+
+--- PAGE 65 ---
+Challenge # 1
+Node failures
+Single server lifetime: 1000 days
+1000 servers in cluster => 1 failure/day
+1M servers in clusters => 1000 failures/day
+Consequences of node failure
+Data loss
+Node failure in the middle of long and expensive 
+computation
+Need to restart the computation from scratch
+
+--- PAGE 66 ---
+Challenge # 2
+Network bottleneck
+Computers in a cluster exchanges data through 
+network
+Example
+Network bandwidth = 1 gbps
+Moving 10TB of data takes 1 day
+
+--- PAGE 67 ---
+Challenge # 3
+Distributed Programming is hard! 
+Why?
+1. Data distributions across machines is non-trivial
+(It is desirable that machines have roughly the same load)
+2. Avoiding race conditions
+Given two tasks T1 and T2, 
+Correctness of result depends on the sequence of execution of 
+task
+For example, T1 before T2 is must, but NOT T2 before T1
+
+--- PAGE 68 ---
+What is the Solution?
+Map-Reduce
+MapReduce is a programming model for processing large datasets 
+in parallel across a distributed cluster. 
+Introduced by Google in 2004.
+
+--- PAGE 69 ---
+How Map-Reduce addresses the challenges?
+1.
+Data loss prevention
+By keeping multiple copies of data in different machines
+2.
+Data movement minimization
+By moving computation to the data 
+(send your computer program to machines containing data)
+3.
+Simple programing model
+Mainly using two functions
+1. Map 
+2. Reduce
+Programmer’s responsibility:
+Write only two functions, Map and Reduce suitable for your problem
+You DO NOT need to worry about other things
+
+--- PAGE 70 ---
+Distributed File System
+A Distributed File System (DFS) is a file system where data is stored across 
+multiple machines (nodes) but appears to the user as a single unified system.
+Multiple copies of data  and in different nodes
+Example: Google file system (GFS), HDFS
+DFS typically follows a Master–Slave architecture:
+1. Master Node
+In HDFS, called NameNode
+Stores metadata: 
+File names 
+Block locations 
+Permissions 
+2. Worker Nodes
+Called DataNodes
+Store actual data in the form of blocks
+
+--- PAGE 71 ---
+Distributed File System: Inside Look
+
+Data is kept in chunks, spread across machines
+
+Each chunk is replicated on different machines
+Ensures persistence
+Example:
+
+We have two files, A and B
+
+3 computers
+
+2 times replication of data
+Here are the Chunk Servers
+Chunk servers also serve as compute nodes
+Bring computation to the data
+a1         a2         a3    
+b1         b2
+A
+B
+
+--- PAGE 72 ---
+Distributes File System: Summary
+Chunk servers
+File is split into contiguous chunks (16-64 mb)
+Each chunk is replicated (usually 2 times or 3 times)
+Try to keep replicas in different racks
+Master node
+Stores metadata about where the files are stored
+It might also be replicated
+
+--- PAGE 73 ---
+Hadoop (Big Data Framework)
+Apache Hadoop is an open-source framework used to 
+store and process large volumes of data (Big Data)
+across multiple machines.
+133
+
+--- PAGE 74 ---
+Hadoop Distributed File System 
+(HDFS)
+Apache Hadoop Distributed File System (HDFS) is a
+distributed file system that handles large data sets
+running on commodity hardware.
+It is used to scale a single Apache Hadoop cluster to
+hundreds (and even thousands) of nodes.
+HDFS is one of the major components of Apache Hadoop,
+the others being MapReduce and YARN.
+134
+
+--- PAGE 75 ---
+YARN (Yet Another Resource Negotiator)
+135
+YARN is the resource management and job scheduling layer in Apache 
+Hadoop. It decides:
+•Which job gets resources
+•Where tasks should run
+•How cluster resources are managed efficiently
+
+--- PAGE 76 ---
+Hadoop 2.x 
+136
+
+--- PAGE 77 ---
+YARN Flow
+137
+
+--- PAGE 78 ---
+Application Flow
+138
+
+--- PAGE 79 ---
+MapReduce
+MapReduce is a programming model used for efficient processing in
+parallel over large data-sets in a distributed manner. The data is first
+split and then combined to produce the final result.
+As the processing component, MapReduce is the heart of Apache
+Hadoop.
+139
+
+--- PAGE 80 ---
+In MapReduce, we have a client. The client will submit the job of a 
+particular size to the Hadoop MapReduce Master. 
+Now, the MapReduce master will divide this job into further equivalent job-
+parts. These job-parts are then made available for the Map and Reduce 
+Task. 
+This Map and Reduce task will contain the program as per the requirement 
+of the use-case that the particular company is solving. 
+The input data which we are using is then fed to the Map Task and the Map 
+will generate intermediate key-value pair as its output. 
+The output of Map i.e. these key-value pairs are then fed to the Reducer and 
+the final output is stored on the HDFS. 
+There can be n number of Map and Reduce tasks made available for 
+processing the data as per the requirement. The algorithm for Map and 
+Reduce is made with a very optimized way such that the time complexity or 
+space complexity is minimum.  
+140
+How MapReduce Works?
+
+--- PAGE 81 ---
+Map-Reduce Way
+141
+The Reduce Function receives all
+values grouped under the same key
+(after
+the
+shuffle
+step)
+and
+aggregates them into a final result.
+The Map Function reads raw
+input records and transforms each
+one into intermediate key-value
+pairs. It does NOT aggregate — it
+just labels and emits.
+
+--- PAGE 82 ---
+142
+Word Count by Map Reduce 
+
+--- PAGE 83 ---
+Map Reduce Nutshell
+143
+•
+Apache Pig is a high-level data processing tool used to simplify working with big data.
+•
+Apache Hive is a data warehouse tool used for querying large datasets.
+•
+Apache HBase is a NoSQL database built on top of HDFS.
+
+--- PAGE 84 ---
+Advantages
+1)
+Parallel processing
+2) Data locality- processing to storage
+Data is processed where the data is stored.
+Moving data to processing is very costly, in 
+map-reduce, we move processing to data.
+144
+
+--- PAGE 85 ---
+Traditional  v/s Map Reduce
+145
+
+--- PAGE 86 ---
+146
+
+--- PAGE 87 ---
+Big Data and Cloud Computing Relationship
+Big data deals with massive structured, semi-structured or unstructured 
+data to store and process it for data analysis purpose. There are five aspects 
+of Big Data which are described through 5Vs
+• Volume – the amount of data
+• Variety – different types of data
+• Velocity – address the speed of data processing and analysis
+• Value – deriving meaningful insights
+• Veracity – addresses the quality and reliability of the data used in big 
+data analytics
+Cloud computing offers services to the users on a pay-as-you-go model. 
+Infrastructure as a Service (IAAS)
+Platform as a Service (PAAS)
+Software as a Service (SAAS)
+147
+
+--- PAGE 88 ---
+148
+
+--- PAGE 89 ---
+Tools used for the Big-data Processing
+149
+
+--- PAGE 90 ---
+150
+
+--- PAGE 91 ---
+Aneka Platform
+Aneka is a Platform-as-a-Service (PaaS) developed by Manjrasoft.
+Aneka is a platform designed to support the development and 
+deployment 
+of 
+cloud 
+applications 
+in 
+distributed 
+computing 
+environments.
+Aneka enables users to create and manage applications that use the 
+power of distributed resources, such as computing clusters, grids, and 
+clouds.
+It use the unused CPU cycles of a heterogeneous network of desktop
+PCs and servers or datacenters on demand.
+Aneka provides developers with a rich set of APIs for transparently
+exploiting such resources.
+151
+
+--- PAGE 92 ---
+It's a cloud application platform (PaaS) that can run on private, 
+public, or hybrid clouds.
+System administrators can leverage on a collection of tools to 
+monitor and control the deployed infrastructure.
+One of the key features of Aneka is the ability to provide different 
+ways for expressing distributed applications by offering different 
+programming models; execution services are mostly concerned 
+with providing the middleware with an implementation for these 
+models.
+152
+
+--- PAGE 93 ---
+Key Features of Aneka:
+1) Multiple Programming Models: Aneka supports various programming
+paradigms such as Task Programming, Thread Programming, and MapReduce
+Programming. This flexibility allows developers to choose the most suitable
+model for their application’s requirements.  
+2)
+Resource
+Management:
+The
+platform
+provides
+robust
+resource
+management capabilities, enabling dynamic provisioning and efficient
+utilization of both physical and virtual resources. This ensures optimal
+performance and scalability of applications.
+3) Multi-Cloud Integration: Aneka facilitates seamless integration with
+various cloud providers, including Amazon EC2, Microsoft Azure, and
+GoGrid. This allows for the creation of multi-cloud environments, enhancing
+flexibility and redundancy.  
+4) Dynamic Scalability: The platform supports dynamic scalability by
+harnessing multiple virtual and/or physical machines to accelerate application
+results, adapting to varying workloads effectively.  
+5) Extensible Architecture: Built on a modular and extensible architecture,
+Aneka allows for customization and extension of its functionalities to cater to
+specific application needs.
+153
+
+--- PAGE 94 ---
+Aneka Cloud Architecture
+154
+
+--- PAGE 95 ---
+1. Resource Layer:
+1. Physical Resources: This layer comprises the actual computing hardware, 
+including servers, clusters, and data centers. 
+2. Virtualization: 
+Aneka 
+supports 
+virtualization 
+technologies 
+such 
+as 
+hypervisors and containers to create virtualized computing environments. 
+This enables efficient utilization of physical resources and provides isolation 
+for running multiple applications concurrently.
+2. Middleware Layer:
+1. Aneka Runtime Environment: At the core of the middleware layer is the 
+Aneka runtime environment, which provides the necessary infrastructure for 
+executing and managing cloud applications. It includes components for task 
+scheduling, resource management, and communication between application 
+components.
+2. Task Execution Engine: This component is responsible for executing tasks of 
+cloud applications on available computing resources. It handles task 
+submission, monitoring, and coordination across distributed nodes.
+3. Communication Infrastructure: Aneka utilizes communication protocols 
+and middleware to facilitate communication between application components 
+running on different nodes. This ensures seamless interaction and data 
+exchange in distributed environments.
+155
+
+--- PAGE 96 ---
+3. Application Development and Management Layer:
+1. Cloud Applications: Aneka supports the deployment of various types of 
+cloud applications, including data analytics, scientific computing, and 
+web services. These applications are developed using standard 
+programming languages and frameworks and can be seamlessly integrated 
+with the Aneka platform.
+2. Resource Management: This component oversees the allocation and 
+utilization of computing resources within the cloud environment. It ensures 
+optimal resource allocation based on application demands and user 
+preferences.
+3. Monitoring and Control: Aneka includes tools for monitoring the 
+performance and health of cloud applications and infrastructure 
+components. Administrators can monitor resource usage, detect anomalies, 
+and take corrective actions as needed.
+4. Security and Access Control: The management layer incorporates security 
+mechanisms to protect the integrity and confidentiality of data and 
+resources. This includes authentication, authorization, and encryption to 
+prevent unauthorized access and mitigate security threats.
+156
+
+--- PAGE 97 ---
+Limitations of Aneka Cloud Platform
+1. Not a Full Cloud Provider
+• Aneka doesn’t provide infrastructure like AWS or Azure.
+• You still need to manage or integrate with IaaS resources yourself.
+2. Licensing & Cost
+• Aneka is commercial software, developed by Manjrasoft.
+• It may require licensing fees, which could be a barrier for small projects or 
+academic use.
+3. Documentation and Community Support
+• Compared to giants like AWS or Azure, Aneka has a smaller community and 
+ecosystem.
+• This means less third-party support, tutorials, or community Q&A.
+4. Scalability Dependent on Underlying Resources
+• Aneka provides the framework for scaling, but actual scalability depends on the 
+cloud infrastructure it runs on (e.g., how well your AWS or private cloud is 
+configured).
+157
+
+--- PAGE 98 ---
+CloudSim
+CloudSim is an open-source framework for modeling and simulation 
+of cloud computing infrastructures and services.
+CloudSim is an extensible simulation framework developed by a 
+team of researchers(under the guidance of Dr. Raj Kumar Buyya) at 
+Cloud Computing and Distributed Systems (CLOUDS) Laboratory, 
+University of Melbourne. 
+It provides a comprehensive platform for researchers and developers 
+to experiment with various cloud computing scenarios, evaluate 
+algorithms, and analyze system performance. 
+This simulation toolkit allows the researchers as well as cloud 
+developers to test the performance of the potential cloud 
+application for performance testing in a controlled and easy to setup 
+environment.
+158
+
+--- PAGE 99 ---
+159
+How does CloudSim Work?
+
+--- PAGE 100 ---
+How does CloudSim Work?
+To simulate the regions and datacenters the class named 
+“Datacenter.java” is available in org.cloudbus.cloudsim package.
+To simulate the workloads for the cloud, the class named 
+“Cloudlet.java” is available in org.cloudbus.cloudsim package.
+To simulate the load balancing and policy-related implementation 
+the 
+classes 
+named 
+“DatacenterBroker.java”, 
+“CloudletScheduler.java”, “VmAllocationPolicy.java”, etc are 
+available under org.cloudbus.cloudsim package.
+Now because all the different simulated hardware models are 
+required to communicate with each other to share the simulation 
+work updates this cloudsim has implemented a discrete event 
+simulation engine that keeps track of all the task assignments 
+among the different simulated cloud components.
+160
+
+--- PAGE 101 ---
+CloudSim Architecture
+161
+
+--- PAGE 102 ---
+1.
+CloudSim Core:
+At the heart of CloudSim is its core module, which provides the 
+foundational infrastructure for building cloud simulations.
+The core module includes classes and interfaces for modeling cloud entities 
+such as data centers, hosts, virtual machines (VMs), and cloudlets (tasks 
+or jobs submitted by users).
+2.
+Extensions and Modules:
+CloudSim's architecture is designed to be modular and extensible, 
+allowing users to add custom functionality and extend its 
+capabilities.
+162
+
+--- PAGE 103 ---
+3)
+Cloudlet: This class model(define specific attributes such as length of 
+instruction, input/output filesize, no of processor required, etc).
+4)
+CloudletScheduler: This is responsible for the implementation of 
+different policies that determine the share of processing power among 
+Cloudlets in a VM. There are two types of provisioning policies offered: 
+space-shared (using CloudetSchedulerSpaceShared class) and time-
+shared (using CloudletSchedulerTimeShared class).
+5)
+Datacenter: This class model the core infrastructure-level services (i.e. 
+hardware) that are offered by Cloud providers (Amazon, Azure, and App 
+Engine).
+6)
+DatacenterBroker or Cloud Broker: This class model is a broker, which 
+is responsible for mediating negotiations between SaaS and Cloud 
+providers,
+163
+
+--- PAGE 104 ---
+CloudSim Features
+1. Infrastructure Modeling:
+1. CloudSim allows users to model different components of cloud computing 
+infrastructures, including data centers, virtual machines, hosts, and 
+networking elements.
+2. Users can define custom configurations for data center architectures, such as 
+the number of hosts, their specifications, and the network topology.
+2. Workload Generation:
+1. CloudSim enables the generation of synthetic workloads to simulate user 
+demand on cloud resources.
+2. Users can define workload characteristics, such as arrival rates, task sizes, 
+and resource requirements, to emulate real-world usage patterns.
+3. Resource Management:
+1. CloudSim provides support for various resource allocation and scheduling 
+policies, allowing users to experiment with different algorithms for task 
+scheduling, VM placement, and load balancing.
+2. Users can implement custom resource management policies and evaluate their 
+impact on system performance and resource utilization.
+164
+
+--- PAGE 105 ---
+4. Energy-Aware Simulation:
+1. CloudSim includes support for modeling energy consumption and power 
+management strategies in cloud data centers.
+2. Users can simulate the energy consumption of computing resources and evaluate 
+energy-saving techniques, such as dynamic VM consolidation and scheduling.
+5. Networking Simulation:
+1. CloudSim supports simulation of network communication and data transfer within 
+cloud infrastructures.
+2. Users can model network latency, bandwidth constraints, and other networking 
+parameters to evaluate the impact on application performance and user experience.
+6. Visualization and Analysis:
+1. CloudSim provides tools for visualizing simulation results and analyzing system 
+behavior.
+2. Users can generate graphs and charts to visualize metrics such as resource 
+utilization, response time, and energy consumption, facilitating performance 
+analysis and comparison of different scenarios.
+7. Extension and Customization:
+1. CloudSim is designed to be extensible
+165

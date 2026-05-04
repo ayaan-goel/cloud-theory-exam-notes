@@ -1,0 +1,749 @@
+--- PAGE 1 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+GARUDA - The National Grid 
+Computing Initiative of India
+Subrata Chattopadhyay
+C-DAC, Bangalore, India
+subratac@cdac.in
+
+--- PAGE 2 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+Outline
+• GARUDA Overview
+• Communication Fabric 
+• Resources 
+• Partners 
+• Applications & User Groups
+• Q & A
+
+--- PAGE 3 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+Motivation for GARUDA
+• Sharing of high-end computational resources with the 
+larger scientific and engineering community across 
+the country
+• Emerging High Performance Computing (HPC) 
+applications require integration of geographically 
+distributed resources
+• Collaborative Framework for solving applications 
+which are interdisciplinary requiring experts from 
+multiple domains and distributed locations
+• Universal (location-independence, ubiquitous) access 
+to resources
+Computational Grids effectively address the 
+above application requirements
+
+--- PAGE 4 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+Project Overview
+•
+Precursor to the National Grid Computing Initiative
+– Test Bed for  grid technology/concepts and applications 
+leading to the plan for the main grid initiative
+•
+Project initiated by the Dept. of IT in November 2004 
+•
+Major Deliverables
+– Technologies, Architectures, Standards & Research 
+Initiatives
+– Nation-wide high-speed communication fabric
+– Aggregation of Grid Resources
+– Deployment of Select applications of National Importance
+– Grid Strategic User Group
+•
+High-speed Networking Component in collaboration with 
+ERNET
+
+--- PAGE 5 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+Garuda Component Architecture
+Resources
+• Compute, Data, Storage,
+• Scientific Instruments,
+• Softwares,..
+Access Methods
+• Access Portal
+• Problem Solving 
+Environments
+Data Management
+• Storage Resource 
+Broker
+Development Environment
+• DIViA for Grid
+Management & Monitoring
+• Paryaveekshanam
+Collaborative Environment
+• Video Conferencing over IP
+• Access Grid
+Resource Mgmt & Scheduling
+• Moab from Cluster Resources
+• Load Leveler, Torque
+• Globus 2.x
+Application (PoC)
+• Disaster Management
+• Bioinformatics
+
+--- PAGE 6 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+GARUDA Component Deployment  
+Scenario`
+C-DAC, 
+DAC, 
+Bangalore
+Bangalore
+LAN
+Local 
+User
+Head
+Node
+Compute 
+Nodes
+Internet
+Access
+Generic 
+User
+Local User
+Head
+Node
+Compute 
+Nodes
+LAN
+C-DAC, Pune
+DAC, Pune
+Partner 
+Partner 
+without resources
+without resources
+Access Terminals
+Partner
+Partner
+with resources
+with resources
+User
+Head
+Node
+Telescope
+LAN
+Storage
+Head
+Node
+Compute 
+Nodes
+LAN
+Access 
+Terminal
+Gateway
+Submit 
+Node
+Submit 
+Node
+Gateway
+Access
+Terminal
+Access 
+Terminal
+Access 
+Terminal
+M P L S   
+M P L S   
+Access
+Access
+Gateway
+Gateway
+C-DAC, 
+DAC, 
+Bangalore
+Bangalore
+LAN
+Local 
+User
+Head
+Node
+Compute 
+Nodes
+Head
+Node
+Compute 
+Nodes
+Internet
+Access
+Internet
+Access
+Generic 
+User
+Local User
+Head
+Node
+Compute 
+Nodes
+Head
+Node
+Compute 
+Nodes
+LAN
+C-DAC, Pune
+DAC, Pune
+Partner 
+Partner 
+without resources
+without resources
+Access Terminals
+Partner
+Partner
+with resources
+with resources
+User
+Head
+Node
+Telescope
+LAN
+Storage
+Head
+Node
+Compute 
+Nodes
+LAN
+Access 
+Terminal
+Gateway
+Gateway
+Submit 
+Node
+Submit 
+Node
+Submit 
+Node
+Submit 
+Node
+Gateway
+Gateway
+Access
+Terminal
+Access 
+Terminal
+Access 
+Terminal
+M P L S   
+M P L S   
+Access
+Access
+Gateway
+Gateway
+Gateway
+Gateway
+
+--- PAGE 7 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+GARUDA Communication Fabric
+Features
+•
+Ethernet based High Bandwidth capacity
+•
+Scalable over entire geographic area
+•
+High levels of reliability
+•
+High security
+•
+Effective Network Management
+Deliverables
+•
+High-speed Communication Fabric connecting 17 
+cities
+•
+Grid Management & Monitoring Centre
+•
+IP based Collaborative Environment among select 
+centres
+Objective
+•
+Provide an ultra-high speed multi services communication fabric 
+connecting user organizations across 17 cities in the country
+•
+Provide seamless & high speed access to the compute, data & 
+other resources on the Grid
+•
+In Collaboration with ERNET 
+
+--- PAGE 8 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+Characteristics
+• Ethernet based High Bandwidth capacity
+• Scalable over entire geographic area
+• High levels of reliability
+• Fault tolerance and redundancy
+• Interference resilience 
+• High security
+• Effective Network Management
+
+--- PAGE 9 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+Connectivity Details
+• Each location in a city will connect through Ethernet-
+over-Fiber  to the Provider Edge(PE) router located 
+in the Service provider POP. 
+• Will be  connected to layer 3 MPLS VPN from 
+Service Provider’s POP
+• The access link for each location will be on a 
+redundant/ring fiber link 
+• L2 VPN at 100 Mbps Connectivity between   C-DAC, 
+Pune and C-DAC, KP, Bangalore 
+
+--- PAGE 10 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+Service Level Agreement (SLA)
+• Operation of Network - 24x7x365 basis
+• Latency – 80 ms (CPE – CPE)
+• MTTR link failures – less than 3 hours
+• Packet loss – less than 0.1 % 
+• Each Circuit Uptime %  on Monthly basis-
+99.5%
+• Link fail over – within 50 ms
+• Average Maintenance outage – 1 hour with prior 
+notice
+
+--- PAGE 11 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+Network Security & Management
+•
+Security
+• Defined policies and procedures 
+• Secure architecture 
+• Authentication and Authorization mechanisms
+• Encryption of traffic
+• Usage of effective security solutions 
+•
+Network Management
+• Real time monitoring and offline analysis
+• Effective recovery mechanisms
+• Policies and procedures for configuration changes like Provisions 
+for bandwidth variance, queuing, protocols, routing etc,
+• Usage of effective network management solutions 
+
+--- PAGE 12 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+Garuda Network Connectivity 
+Garuda Network Connectivity 
+Schema
+Schema
+Cisco 3750-24T  L-3 switch
+Cisco 3750-24T L-3 switch
+PE (Provider Edge)
+Routers
+MPLS Cloud of 
+Service Provider
+Class-A
+ISP 
+Cisco PIX 525
+Firewall
+1Mbps Internet  
+(1:1)
+100 Mbps 
+Firewall
+Cisco PIX 525
+GRID  Globus node
+(connecting at
+10Mbps)
+Cisco 2811 router with 2FE ports
+Internal sub-net
+Internal sub-net
+MPLS 
+100 Mbps
+MPLS
+100 Mbps
+MPLS
+10 Mbps
+PNQ Æ BLR p2p 
+link (Layer-2 VPN)
+1Mbps Internet  
+(1:1)
+Aggregated MPLS BW: 2.43Gbps
+
+--- PAGE 13 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+Garuda 
+Garuda Partner
+Partner-Site Connectivity Schema
+Site Connectivity Schema
+GRID node
+(connecting at 
+10 Mbps)
+MPLS Cloud of Service Provider
+GRID node
+(connecting at 
+100 Mbps)
+e0: GARUDA WAN IP
+e1: GARUDA LAN IP
+10.X.X.X1/28
+GARUDA WAN IP
+GARUDA LAN IP 
+10.X.X.X/28
+VLAN Creation
+Grid Head Nodes
+Globus Node
+Layer 2/3 Switch 
+(of the Participating 
+Partner
+IP:10.X.X.X2/28
+Cisco 2811 router with 2FE ports
+24-port Cisco 3750-24T
+Layer-3 switch
+
+--- PAGE 14 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+GARUDA Resources
+•
+C-DAC centres at Bangalore, Pune, Hyderabad & Chennai  will 
+contribute a set percentage of their computing resources
+•
+Grid Labs at Bangalore, Pune and Hyderabad have been set up
+•
+The proposed 5TF system of C-DAC will also  be available on the Grid 
+HPC Clusters & Storage from C-DAC (total 256 Processors)
+•
+Bangalore   
+: 128 CPU AIX Cluster, 5 TB Storage
+•
+Pune             :   64 CPU Solaris Cluster
+:   32 CPU Linux Cluster, 4 TB Storage
+•
+Chennai      
+:   16 CPU Linux Cluster, 1 TB Storage
+•
+Hyderabad 
+:   16 CPU Linux Cluster, 1 TB Storage
+
+--- PAGE 15 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+Resources from Partners
+• Satellite Terminals from SAC Ahmedabad 
+• Linux Clusters from (total 532 Processors)
+• PRL, Ahmedabad
+• IISc & RRI, Bangalore
+• IMTech, Chandigarh
+• MIT, Chennai 
+• IGIB & IIT, Delhi 
+• IIT, Guwahati
+• 32-way AIX SMP from University of Hyderabad 
+
+--- PAGE 16 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+Resources
+•
+HPC Clusters & Storage from C-DAC
+– Bangalore   
+: 128 CPU AIX Cluster,5 TB Storage
+– Pune            
+: 64 CPU Solaris Cluster
+: 16 CPU Linux Cluster, 4 TB Storage
+– Chennai      
+: 16 CPU Linux Cluster, 2 TB Storage
+– Hyderabad 
+: 16 CPU Linux Cluster, 2 TB Storage
+– The proposed 5 TF system to be part of the Grid
+•
+Satellite Terminals from SAC Ahmedabad at Pune and 
+Bangalore
+•
+64 CPU Xeon Computing Cycles from IGIB Delhi
+•
+32 way SMP from Univ. of Hyderabad
+•
+64 CPU cluster from MIT, Chennai
+•
+64 CPU cluster from PRL, Ahmedabad
+
+--- PAGE 17 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+Resources
+• 64 CPU POWER5 on Linux from IISc, 
+Bangalore
+• 32 CPU Opteron  from RRI, Bangalore
+• 16 CPU cluster from IMT, Chandigarh
+• 32 CPU cluster from IIT, Delhi
+• 128 CPU Cluster from IIT, Gwuahati
+
+--- PAGE 18 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+Resources at C-DAC centres
+AIX
+Cluster
+Shared User Space
+Shared Data Space
+Linux 
+Cluster
+Bangalore
+Solaris 
+Cluster
+Linux
+Cluster
+Shared User Space
+Shared Data Space
+Pune
+Chennai
+Hyderabad
+Resource 
+Manager for Grids
+Linux 
+Cluster
+Resource
+Manager for Grids
+Garuda Access Portal
+Other Users
+Pune Users
+End Users access the grid through the Garuda Access Portal
+High
+Availability
+High
+Availability
+Resource 
+Manager for Grids
+High
+Availability
+High
+Availability
+Resource 
+Manager for Grids
+Bangalore Users
+
+--- PAGE 19 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+Grid Management & Monitoring Centre 
+•
+An integrated Resource 
+Management & 
+Monitoring Framework
+•
+Network Traffic Analysis 
+and Congestion 
+Management
+•
+Help desk for Grid Users
+
+--- PAGE 20 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+GARUDA Partners
+•
+Motivation
+– To Collaborate on  
+Research and 
+Engineering of 
+Technologies, 
+Architectures, Standards 
+and Applications in Grid 
+Computing
+– To Contribute to the 
+aggregation of resources 
+in the Grid
+•
+Current Participation
+– 36 research & academic 
+institutions in the  17 
+cities
+– ERNET-HQ in Delhi
+– 8 centres of C-DAC
+– Total of 45 institutions
+
+--- PAGE 21 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+GARUDA Partners (contd..)
+C-DAC Centres (8):
+• Pune (2)
+• Bangalore(2)
+• Hyderabad
+• Mumbai
+• Chennai
+• Thiruvananthapuram
+Academia
+•
+Motilal Nehru National Institute of Technology, Allahabad
+•
+Indian Institute of Science, Bangalore
+•
+Punjab Engineering College, Chandigarh
+•
+Madras Institute of Technology, Chennai
+•
+Jawaharlal Nehru University, Delhi
+•
+Guwahati University, Guwahati
+•
+University of Hyderabad, Hyderabad
+•
+Indian Institute of Technology at :
+•
+Chennai
+•
+Delhi
+•
+Guwahati
+•
+Kanpur
+•
+Kharagpur
+•
+Mumbai
+•
+Roorkee
+•
+University of Pune, Pune
+•
+Institute of Technology, Banaras Hindu University, Varanasi
+Government Collaborators
+•
+ERNET India
+
+--- PAGE 22 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+GARUDA Partners (contd..)
+Research Labs & Institutions
+•
+Institute for Plasma Research, Ahmedabad
+•
+Physical Research Laboratory, Ahmedabad
+•
+Space Application Centre, Ahmedabad
+•
+Harish Chandra Research Institute, Allahabad
+•
+Indian Institute of Astrophysics, Bangalore
+•
+National Centre for Biological Sciences, Bangalore 
+•
+Raman Research Institute, Bangalore
+•
+Institute of Mathematical Sciences, Chennai
+•
+Institute of Microbial Technology, Chandigarh
+•
+Institute of Genomics and Integrative Biology, Delhi
+•
+Centre for DNA fingerprinting and Diagnostics, Hyderabad
+•
+Saha Institute of Nuclear Physics, Kolkatta
+•
+Sanjay Gandhi Post Graduate Institute of Medical Sciences, 
+Lucknow
+•
+Bhabha Atomic Research Centre, Mumbai
+•
+Tata Institute of Fundamental Research, Mumbai
+•
+Inter-University Centre for Astronomy and Astrophysics, Pune
+•
+National Chemical Laboratory, Pune
+•
+National Centre for Radio Astrophysics, Pune
+•
+Regional Cancer Centre, Thiruvananthapuram
+•
+Vikram Sarabhai Space Centre, Thiruvananthapuram
+
+--- PAGE 23 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+Illustrative Applications
+
+--- PAGE 24 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+Objectives and Deliverables
+•
+Objectives
+– Enable applications 
+of national 
+importance requiring 
+aggregation of 
+geographically 
+distributed resources
+•
+Deliverables
+– Grid enablement of 
+illustrative 
+applications and 
+some 
+demonstrations such 
+as 
+• Bioinformatics
+• Disaster 
+Management
+
+--- PAGE 25 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+Bioinformatics
+•
+Bioinformatics Resources 
+& Applications Facility 
+(BRAF) on PARAM Padma
+•
+Supports highly optimized 
+Bioinformatics codes on 
+the PARAM Padma
+•
+Web computing portal 
+providing all 
+computational facility to 
+solve related problems
+
+--- PAGE 26 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+Disaster Management
+PARAM Padma
+at Bangalore
+Flight data 
+transmission from 
+nearby Airport
+Grid Partner 
+Resource
+at Pune
+User
+Agencies
+GRID 
+Communication
+Fabric
+High Speed 
+Communication
+User
+Agencies
+
+--- PAGE 27 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+Virtual User Community
+• Astrophysics
+• High Energy Physics & Astronomy
+• Grid Technology
+• Disaster Management
+• Earth Science
+• Bioinformatics (Genome)
+• Network Technology
+
+--- PAGE 28 ---
+EU-IndiaGrid (RI-031834) is funded by the European Commission under the Research Infrastructure Programme
+www.euindiagrid.eu
+Thank you!
+www.garudaindia.in

@@ -1,0 +1,378 @@
+--- PAGE 1 ---
+Cluster Computing History
+The first inspiration for cluster computing was developed in the 1960s
+by IBM as an alternative of linking large mainframes to provide a
+more cost-effective form of commercial parallelism.
+Cluster computing did not gain momentum until the convergence of
+four important trends in the 1980s:
+high-performance microprocessors,
+high-speed networks
+standard tools for high-performance distributed computing.
+increasing need of computing power for computational science and
+commercial applications coupled with the high cost and low
+accessibility of traditional supercomputers.
+
+--- PAGE 2 ---
+Cluster Computing: Definition & 
+Components
+A cluster is a type of parallel or distributed computer system, which
+consists of a collection of interconnected stand-alone computers
+working together as a single integrated computing resource.
+
+--- PAGE 3 ---
+The clusters are generally connected through fast local area
+networks (LANs).
+In most circumstances, all of the nodes use the same
+hardware and the same operating system, although in some
+setups an be geographically distributed.
+Different operating systems can be used on each computer,
+and/or different hardware.
+32
+
+--- PAGE 4 ---
+Advantages
+The emergence of cluster platforms was driven by a number of
+academic projects, such as Beowulf [2], Berkeley NOW [3], and
+HPVM [4]
+Advantages of Cluster Computing:
+low-entry costs to access supercomputing-level performance,
+incrementally upgradeable system,
+open source development platforms, and
+vendor independence
+
+--- PAGE 5 ---
+Cluster Architecture
+
+--- PAGE 6 ---
+Cluster: Fast Interconnection 
+Technologies
+How we will select the fast interconnection technologies
+Compatibility with the cluster hardware
+Compatibility with the OS
+Cost efficient
+Good performance
+Support for virtualization
+Number of nodes supported
+
+--- PAGE 7 ---
+Cluster: Interconnection Technologies
+
+--- PAGE 8 ---
+Single System Image (SSI)
+Represents the view of a distributed system as a single unified computing resource.
+Provides better usability for the users as it hides the complexities of the underlying
+distributed and heterogeneous nature of clusters from them.
+SSI can be established through one or several mechanisms implemented at various levels
+of abstraction in the cluster architecture: hardware, operating system, middleware, and
+applications
+
+--- PAGE 9 ---
+SSI at OS Level
+The operating system in each of the cluster nodes provides the
+fundamental system support for the combined operation of the
+cluster.
+The
+operating
+system
+provides
+services
+such
+as
+protection
+boundaries,
+process/thread
+coordination,
+inter-process
+communication, and device handling, thus creating a high-level
+software interface for user applications
+
+--- PAGE 10 ---
+Resource Management System (RMS) 
+Middleware
+A cluster resource management system (RMS) acts as a cluster
+middleware that implements the SSI for a cluster of machines.
+It enables users to execute jobs on the cluster without the need to
+understand the complexities of the underlying cluster architecture.
+A RMS manages the cluster through four major branches, namely:
+resource
+management,
+node
+monitor,
+job
+scheduling,
+and
+job
+management.
+
+--- PAGE 11 ---
+40
+
+--- PAGE 12 ---
+RMS Middleware
+
+--- PAGE 13 ---
+Cluster Programming Models
+Cluster computing programming models have traditionally been
+divided into categories based on the relationship of programs to the
+data the programs operate on
+The Single-Instruction, Single-Data (SISD) model defines the
+traditional von Neumann computer.
+Multiple-Instruction, Multiple-Data (MIMD) machines.
+Multiple-Instruction, Single Data (MISD) model.
+Single-Instruction, Multiple Data (SIMD) model.
+How they exploit a cluster’s inherent parallelism.
+
+--- PAGE 14 ---
+Flynn’s Classification
+Cluster computing programming models have traditionally
+been divided into categories based on the relationship of
+programs to the data the programs operate on:
+Flynn's taxonomy is a categorization of forms of parallel
+computer architectures. 
+1)
+SISD Single Instruction, Single data
+2)
+SIMD 
+Single Instruction, Multiple data
+3)
+MISD Multiple Instructions, Single data
+4)
+MIMD
+Multiple Instructions, Multiple data
+43
+
+--- PAGE 15 ---
+Single-instruction, single-data (SISD) systems –
+An SISD computing system is a uniprocessor machine which is capable of
+executing a single instruction, operating on a single data stream.
+In SISD, machine instructions are processed in a sequential manner and
+computers adopting this model are popularly called sequential computers.
+44
+
+--- PAGE 16 ---
+Single-instruction, multiple-data (SIMD) systems –
+An SIMD system is a multiprocessor machine capable of executing the
+same instruction on all the CPUs but operating on different data streams.
+Machines based on an SIMD model are well suited to scientific computing
+since they involve lots of vector and matrix operations.
+45
+
+--- PAGE 17 ---
+Multiple-instruction, single-data (MISD) systems –
+An MISD computing system is a multiprocessor machine capable of
+executing different instructions on different PEs but all of them operating on
+the same dataset .
+Example Z = sin(x)+cos(x)+tan(x)
+46
+
+--- PAGE 18 ---
+Multiple-instruction, multiple-data (MIMD) systems 
+–
+An MIMD system is a multiprocessor machine which is capable of
+executing multiple instructions on multiple data sets.
+Each PE in the MIMD model has separate instruction and data streams;
+therefore machines built using this model are capable to any kind of
+application.
+MIMD
+machines
+are
+broadly
+categorized
+into
+shared-memory
+MIMD and distributed-memory MIMD based on the way PEs are
+coupled to the main memory.
+47
+
+--- PAGE 19 ---
+Based on exploit a cluster’s inherent parallelism
+Cluster computing programming models can roughly be 
+divided in two categories: 
+The first category of models allow a serial (non-parallel) application 
+to take advantage of a cluster’s parallelism. 
+The second category of programming models aid in the explicit 
+parallelization of a program.
+In SPPS (serial program, parallel subsystem), many instances of a 
+serial program are distributed on a cluster. 
+A parallel subsystem provides input to each serial program instance, 
+and captures output from those programs, delivering that output to 
+users. 
+Because there are multiple programs on the clusters, operating on 
+multiple data, SPPS is a form of MIMD.
+
+--- PAGE 20 ---
+Cluster Programming Models
+When many instances of a serial program operating in parallel,
+those instances must coordinate work through a shared cluster
+resource, such as distributed shared memory or a message
+passing infrastructure.
+The
+primitive
+operations
+that
+coordinate
+the
+work
+of
+concurrently executing serial programs on a cluster define a
+coordination language.
+A coordination language is often described in terms of an
+Application
+Programming
+Interface
+(API)
+to
+a
+parallel
+subsystem
+
+--- PAGE 21 ---
+50
+
+--- PAGE 22 ---
+Example: LINDA
+The Linda tuple-space system exploits distributed shared memory to facilitate the
+parallel execution of a serial program on a cluster.
+Linda defines primitive operations on a shared memory resource, allowing data
+items – “tuples” – to be written to that memory, read from shared memory, and
+deleted from shared memory.
+A tuple is similar to a database relation.
+A serial process with access to the shared memory writes data items to memory,
+marking each item with an attribute indicating that that item requires processing.
+Another process awaiting newly arriving tuples removes such an item from the
+shared memory, performs computations on that data item, and deposits the results
+into the shared memory.
+The original submitter of the job then collects all the results from the tuple-space.
+Each process operating on a tuple-space is typically a serial program, and the Linda
+system facilitates the concurrent execution of many such program
+
+--- PAGE 23 ---
+Example: JAVASPACES
+JavaSpaces
+is an object-oriented Linda system that takes advantage of Java’s
+platform-independent code execution and mobile code facility.
+Mobile code allows not just data, but also code to move from one cluster node to
+another at runtime.
+A master node runs a JavaSpace process, providing a shared memory resource to other
+cluster nodes that act as workers.
+When a worker removes a job request from the shared JavaSpace, the operating codes
+for that job dynamically download to that worker. The worker executes that
+downloaded code and places the output of that execution into the JavaSpace.
+JavaSpaces, therefore, facilitates the automatic runtime distribution of code to cluster
+nodes.
+JavaSpaces also provides optional transactional access to the shared memory resource,
+which is especially helpful in the case of very large clusters with frequent node
+failures
+
+--- PAGE 24 ---
+Types of Cluster Computing
+Computer clusters can generally be categorized as three types:
+1. Highly available or fail-over
+2. Load balancing
+3. High-performance computing
+There are a few important terms to remember when discussing the 
+robustness of a system:
+• Availability - the accessibility of a system or service over a period of
+time,
+• Resilience - how well a system recovers from failure
+• Fault tolerance - the ability of a system to continue providing a service
+in the event of a failure
+• Reliability - the probability that a system will function as expected
+• Redundancy - duplication of critical resources to improve system
+reliability
+53
+
+--- PAGE 25 ---
+1. High Availability (HA) and Failover Clusters
+These cluster models generate the availability of services and resources 
+in an uninterrupted technique using the system’s implicit redundancy.
+The basic term of Cluster is that if a node declines, then applications and 
+services can be made available to different nodes. 
+These methods of clusters deliver as the element for critical missions, 
+mails, documents, and application servers.
+54
+
+--- PAGE 26 ---
+2. Load-balancing clusters:
+Workload is distributed across multiple installed servers in 
+the cluster network.
+3. High-performance (HP) clusters:
+This computer networking tactic use supercomputers and 
+Cluster computing to resolve complex and highly 
+advanced computation problems.
+55
+
+--- PAGE 27 ---
+Application of Cluster Computing
+Compute-intensive applications
+Environment science
+Grand Challenge application
+Fluid mechanics
+Ecosystem simulation
+Biomedical images
+Biomolecular
+Applications that required high availability
+Applications that required scaling of machine
+Applications that required high performance
+
+--- PAGE 28 ---
+Case Study: Google Search Engine
+Google uses cluster computing to meet the huge quantity of worldwide
+search requests that comprise of a peak of thousands of queries per
+second.
+A single Google query needs to use at least tens of billions of
+processing cycles and access a few hundred megabytes of data to
+return satisfactory search result.
+Google uses cluster computing as its solution to the high demand of
+system resources since clusters have better price-performance ratios
+than alternative high-performance computing platforms and use less
+electrical power.
+Google focuses on 2 important design factors: reliability and request
+throughput.
+
+--- PAGE 29 ---
+Case Study: Google Search Engine
+Google is able to achieve reliability at the software level so that a
+reliable computing infrastructure can be constructed on clusters of
+15,000 commodity PCs distributed worldwide.
+The services for Google are also replicated across multiple machines
+in the clusters to provide the necessary availability.
+Google maximizes overall request throughput by performing parallel
+execution of individual search requests. This means that more search
+requests can be completed within a specific time interval.
+
+--- PAGE 30 ---
+Case Study: Google Search Engine
+A typical Google search consists of the following operations:
+1) An Internet user enters a query at the Google webpage.
+2) The web browser searches for the Internet Protocol (IP) address via the
+www.google.com Domain Name Server (DNS).
+3) Google uses a DNS-based load balancing system that maps the query to a
+cluster that is geographically nearest to the user so as to minimize network
+communication delay time. The IP address of the selected cluster is returned.
+4) The web browser then sends the search request in Hypertext Transport Protocol
+(HTTP) format to the selected cluster at the specified IP address.
+5) The selected cluster then processes the query locally.
+6) A hardware-based load balancer in the cluster monitors the available set of
+Google Web Servers (GWSs) in the cluster and distributes the requests evenly
+within the cluster.
+7) A GWS machine receives the request, coordinates the query execution and
+sends the search result back to the user’s browser.
+
+--- PAGE 31 ---
+Case Study: Google Search Engine
+The first phase of query execution involves index
+servers consulting an inverted index that match each
+query keyword to a matching list of documents.
+Relevance scores are also computed for matching
+documents so that the search result returned to the
+user is ordered by score.
+In the second phase, document servers fetch each
+document from disk to extract the title and the
+keyword-in-context portion of the document.
+In addition to the 2 phases, the GWS also activates the
+spell checker and the ad server.
+The spell checker verifies that the spelling of the query
+keywords is correct, while the ad server generate
+advertisements that relate to the query and may
+therefore interest the user

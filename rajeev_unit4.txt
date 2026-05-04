@@ -1,0 +1,1269 @@
+--- PAGE 1 ---
+1
+Dr. Rajeev Kumar Gupta
+Assistant Professor
+Pandit Deendayal Energy University
+Gandhinagar, Gujarat 
+Cloud Computing (23CP316P)
+
+--- PAGE 2 ---
+UNIT 4 ADVANCED TOPICS IN CLOUD 
+COMPUTING
+Energy efficiency in clouds, Market-based management of
+clouds, Federated clouds/InterCloud, Security in Cloud
+Computing
+166
+
+--- PAGE 3 ---
+Energy Efficiency in Cloud Computing
+Cloud computing has revolutionized the IT industry by providing on-demand
+access to a shared pool of computing resources over the internet. Rapid growth
+of the demand for computational power has led to the creation of large-scale
+data centers
+As
+cloud
+adoption
+continues
+to
+grow,
+it's
+essential
+to
+consider
+the
+environmental
+impact
+and
+energy
+consumption
+associated
+with
+cloud
+infrastructures.
+Energy efficiency in cloud computing refers to the ability to maximize the
+utilization of computing resources while minimizing energy consumption.
+It involves optimizing hardware, software, and data center operations to
+achieve the best possible performance per unit of energy consumed.
+Energy efficiency is crucial for reducing carbon emissions, lowering
+operational
+costs,
+and
+ensuring
+long-term
+sustainability
+in
+cloud
+environments.
+167
+
+--- PAGE 4 ---
+Despite its benefits, achieving energy efficiency in cloud computing
+presents several challenges:
+Server Utilization: Many servers operate at low utilization rates, leading
+to wasted energy.
+Cooling: Data centers require significant energy for cooling systems to
+maintain optimal temperatures.
+Resource Allocation: Inefficient resource allocation can result in
+underutilized servers and wasted energy.
+168
+
+--- PAGE 5 ---
+Strategies for Energy Efficiency
+1) Virtualization: Virtualization technology enables multiple virtual machines 
+(VMs) to run on a single physical server, improving resource utilization and 
+reducing energy consumption.
+Benefits of virtualization include:
+Improved resource utilization: By running multiple virtual machines (VMs) on a 
+single physical server, organizations can achieve higher levels of resource 
+utilization, reducing the number of idle servers and overall energy consumption.
+Server consolidation: Virtualization allows for the consolidation of workloads onto 
+fewer physical servers, leading to space and energy savings in data centers.
+Dynamic scalability: Virtualized environments offer flexibility in scaling resources 
+up or down based on demand, allowing for efficient resource allocation and energy 
+usage.
+169
+
+--- PAGE 6 ---
+2) Dynamic Resource Allocation: By dynamically allocating resources based
+on demand, cloud providers can optimize energy usage and reduce waste.
+Key aspects of dynamic resource allocation include:
+Automatic scaling: Cloud platforms can automatically scale resources up or
+down in response to changing workload patterns, ensuring optimal performance
+while minimizing energy consumption.
+Load balancing: Dynamic resource allocation algorithms distribute incoming
+workloads across available resources, preventing resource bottlenecks and
+maximizing utilization.
+Predictive analytics: By analyzing historical workload data and trends, cloud
+providers can anticipate future resource needs and proactively allocate resources
+to meet demand, reducing energy waste.
+170
+
+--- PAGE 7 ---
+3) Energy-Aware Scheduling: Energy-aware scheduling algorithms prioritize
+tasks and allocate resources in a way that minimizes energy consumption while
+meeting performance requirements.
+Key considerations for energy-aware scheduling include:
+Task prioritization: Scheduling algorithms prioritize tasks based on their
+importance and energy requirements, ensuring that critical tasks are executed
+efficiently.
+Consolidation and migration: Scheduling algorithms may consolidate VMs onto
+fewer physical servers or migrate VMs to servers with lower energy
+consumption, optimizing resource utilization and energy efficiency.
+Power
+management
+policies:
+Scheduling
+algorithms
+can
+enforce
+power
+management policies such as powering down idle servers or adjusting CPU
+frequencies to reduce energy consumption during periods of low demand.
+171
+
+--- PAGE 8 ---
+4) Data Center Design: Energy-efficient data center design, including efficient
+cooling systems, airflow management, and renewable energy integration, can
+significantly reduce energy consumption.
+Key aspects of energy-efficient data center design include:
+Efficient cooling systems: Data centers require effective cooling systems to
+maintain optimal operating temperatures for servers and networking equipment.
+Strategies such as using cold aisle/hot aisle containment, free cooling, and
+advanced cooling technologies can significantly reduce energy consumption.
+Renewable energy integration: Data centers can reduce their carbon
+footprint by incorporating renewable energy sources such as solar, wind, or
+hydroelectric power into their energy mix. On-site renewable energy generation
+or purchasing renewable energy credits can help offset energy consumption from
+traditional sources.
+Energy-efficient
+hardware:
+Deploying
+energy-efficient
+servers,
+storage
+systems, and networking equipment can contribute to overall energy savings in
+data centers. Energy Star-certified hardware and components designed for low
+power consumption can help organizations meet their sustainability goals.
+172
+
+--- PAGE 9 ---
+Different Methods of Cooling
+1. Air Cooling:
+Removing hot air and bringing in cold air to keep the equipment cool.
+1) Cold and Hot Aisle: Organizing the equipment into cold and hot aisles so that 
+cold air reaches the equipment directly and hot air is efficiently exhausted.
+2) Free Cooling: Using naturally cold outside air during colder seasons to directly 
+cool the equipment in the data center.
+2. Liquid Cooling:
+Using water or other liquids to absorb and carry away heat from the 
+equipment.
+173
+
+--- PAGE 10 ---
+Cold and Hot Aisle
+174
+
+--- PAGE 11 ---
+175
+https://www.youtube.com/watch?v=PaYxIFFWf2w
+
+--- PAGE 12 ---
+176
+https://www.youtube.com/watch?v=R-_5HInX50g
+
+--- PAGE 13 ---
+Case Studies
+Google's Data Center Efficiency Improvements
+Google has been a pioneer in implementing energy-efficient practices in its
+data centers, aiming to minimize its environmental impact and operational
+costs.
+Google employs various strategies to improve energy efficiency, including:
+•
+Advanced Cooling Systems: Google has developed innovative cooling 
+technologies such as evaporative cooling and thermal management 
+techniques to reduce the energy required for cooling its data centers.
+•
+Power Distribution Architectures: Google employs high-efficiency power 
+distribution architectures, including direct current (DC) power distribution 
+and high-voltage power distribution systems, to minimize power losses and 
+improve energy efficiency.
+•
+Renewable Energy Adoption: Google has made significant investments in 
+renewable energy sources, including solar and wind power. The company aims 
+to power all its data centers and operations with 100% renewable energy.
+177
+
+--- PAGE 14 ---
+Microsoft's Cloud Sustainability Efforts
+Microsoft is committed to sustainability and has made significant strides in
+improving the energy efficiency of its cloud infrastructure.
+Microsoft's sustainability efforts include:
+•
+Renewable Energy Procurement: Microsoft has committed to powering its data 
+centers with almost 100% renewable energy and has entered into long-term 
+contracts to purchase renewable energy from wind, solar, and hydroelectric 
+sources.
+•
+Energy-Efficient Data Center Design: Microsoft employs energy-efficient data 
+center designs and technologies, such as modular data centers, advanced 
+cooling systems, and server efficiency improvements, to minimize energy 
+consumption and improve operational efficiency.
+•
+Carbon Reduction Initiatives: Microsoft has implemented carbon reduction 
+initiatives, including carbon offset programs and investments in carbon capture 
+and storage (CCS) technologies, to mitigate its environmental impact and 
+achieve carbon neutrality.
+178
+
+--- PAGE 15 ---
+Best Practices
+1)
+Conduct Regular Energy Audits: Regularly assess energy usage and
+identify areas for improvement.
+2)
+Optimize Workloads: Consolidate workloads and prioritize energy-
+efficient hardware and configurations.
+3)
+Implement Power Management Policies: Utilize power management
+features to automatically adjust resource allocation and power usage based
+on demand.
+4)
+Invest in Renewable Energy: Consider sourcing renewable energy to
+power data centers and cloud infrastructures.
+179
+
+--- PAGE 16 ---
+Market-Based Management of Clouds
+Market-based management (MBM) of clouds revolutionizes resource
+allocation by applying economic principles to cloud computing.
+Rather than following traditional fixed pricing models, MBM treats cloud
+resources as commodities, subject to the laws of supply and demand.
+Through dynamic pricing mechanisms, MBM optimizes resource utilization
+and fosters efficiency in cloud environments.
+180
+
+--- PAGE 17 ---
+Key Concepts:
+1) Resource Pricing:
+Cloud providers offer resources such as virtual machines, storage, and
+bandwidth at varying prices. These prices fluctuate based on factors like
+demand, availability, and quality of service.
+Pricing models may include:
+•
+Pay-per-use: Users are charged based on actual resource consumption, 
+encouraging cost-effective usage.
+•
+Spot pricing: Resources are auctioned off to the highest bidder, 
+allowing users to take advantage of price fluctuations.
+•
+Reserved instances: Users can reserve resources in advance at 
+discounted rates, providing cost savings for predictable workloads.
+•
+Auctions: Providers use auction mechanisms to allocate resources to 
+the highest bidder, maximizing revenue and resource utilization.
+181
+
+--- PAGE 18 ---
+2) Elasticity:
+• Cloud resources exhibit elasticity, enabling users to scale resources up or 
+down in response to changing workload demands.
+• Pricing elasticity refers to the responsiveness of resource prices to 
+changes in demand. As demand increases, prices may rise to reflect 
+scarcity, incentivizing users to adjust consumption patterns. Conversely, 
+during periods of low demand, prices may decrease to encourage 
+resource utilization.
+182
+
+--- PAGE 19 ---
+Vendor lock-in
+Vendor lock-in is a situation in which a customer using a product or service
+cannot easily transition to a competitor’s product or service.
+It ensured that the customer dependence on the vendor services. This is
+achieved by developing IT solutions that are platform-dependent with
+proprietary
+Software/application/hardware/equipment
+that
+run
+exclusively
+or
+collaboratively with limited and third-party vendor partners.
+Vendor lock-in is usually the result of proprietary technologies that are
+incompatible with those of competitors. However, it can also be caused by
+inefficient processes or contract constraints, among other things.
+21 April 2026
+183
+
+--- PAGE 20 ---
+How Vender Lock-in is Enable
+It's the classic case of a tradeoff between good technology and good business.
+These types of services dent high switching costs between competing
+vendors, making customers reluctant or even incapable of transitioning to
+different vendors.
+Design application that is platform dependant
+o To move data from one provider’s cloud environment to another, for
+example, it’s often necessary to first move the data back to the customer’s
+site and then move it to the new provider’s environment. Furthermore,
+the data may have been altered for compatibility with the original
+provider’s system so that what is returned to the customer needs to be
+returned to its former state before it can be moved again.
+21 April 2026
+184
+
+--- PAGE 21 ---
+How to Avoid Vender Lock-in 
+Read the fine print of each provider’s policies, and if necessary, ask them 
+directly how they facilitate moving customer data out of their cloud storage 
+repository.
+Ask the provider whether they offer data migration tools or services to 
+facilitate the movement of large amounts of data.
+Choose providers that have pledged to support emerging industry standards, 
+such as the Cloud Data Management Interface (CDMI) standard created 
+by the Storage Networking Industry Association (SNIA).
+21 April 2026
+185
+
+--- PAGE 22 ---
+Benefits of Market-Based Management:
+1. Efficiency:
+1. MBM promotes efficient resource allocation by aligning supply with demand. 
+Providers can adjust resource prices dynamically to reflect changing market 
+conditions, minimizing resource underutilization and overprovisioning.
+2. Flexibility:
+1. Market-based approaches offer flexibility in resource provisioning, allowing 
+users to adjust resource levels in real-time to meet fluctuating workload 
+demands.
+2. Users can take advantage of pricing fluctuations to optimize resource usage and 
+choose cost-effective configurations that best suit their needs.
+3. Innovation:
+1. MBM fosters innovation by encouraging competition among cloud providers 
+and incentivizing the development of new pricing models, services, and 
+technologies.
+2. Providers continuously refine their offerings and pricing strategies to attract 
+customers and gain a competitive edge in the market.
+186
+
+--- PAGE 23 ---
+Challenges and Considerations
+1. Complexity:
+1. Market-based management introduces complexity in resource pricing, 
+allocation, and optimization. Providers must develop sophisticated algorithms 
+and infrastructure to manage pricing dynamics effectively.
+2. Users may face challenges navigating the complex pricing models and market 
+dynamics, requiring expertise to make informed decisions about resource 
+procurement and usage.
+2. Fairness and Transparency:
+1. Ensuring fairness and transparency in cloud markets is crucial to prevent 
+market manipulation, price discrimination, and unfair advantages for certain 
+users or providers.
+2. Regulatory frameworks and governance mechanisms may be necessary to 
+promote fairness, transparency, and trust in cloud markets, safeguarding the 
+interests of all stakeholders.
+187
+
+--- PAGE 24 ---
+Federated clouds/InterCloud
+188
+Cloud computing offers computing 
+resources such as servers, databases, 
+storage, networking, runtime 
+environment, virtualization, & software 
+to its customer on their demand over 
+the internet. Customers consume these 
+cloud services with pay as you go 
+pricing model.
+Federated cloud is formed by 
+connecting the cloud environment of 
+several cloud providers using a 
+common standard. This federation in 
+the cloud helps the provider to easily 
+scale up the resource to match business 
+needs.
+“Cloud federation manages consistency and access controls when two or more
+independent geographically distinct Clouds share either authentication, files,
+computing resources, command and control or access to storage resources.”
+
+--- PAGE 25 ---
+189
+
+--- PAGE 26 ---
+Cloud Federation Reference Stack Layers
+1) Infrastructure Layer
+The Infrastructure Layer forms the foundation of the Cloud Federation
+Reference
+Stack.
+It
+includes
+physical
+and
+virtual
+infrastructure
+components
+such
+as
+servers,
+networking
+equipment,
+virtualization
+technologies, and software-defined networking (SDN) solutions.
+2) Interoperability Layer
+The Interoperability Layer enables seamless communication and integration
+between different cloud environments.
+Key components include standard protocols, APIs, and interoperability
+frameworks that facilitate data exchange, resource discovery, and service
+invocation across heterogeneous cloud platforms.
+190
+
+--- PAGE 27 ---
+3) Governance and Policy Layer
+The Governance and Policy Layer provides mechanisms for managing
+federated cloud environments effectively.
+It includes policies, agreements, and governance frameworks that govern
+resource allocation, access control, security, and compliance across multiple
+cloud providers.
+4) Resource Management Layer
+The
+Resource
+Management
+Layer focuses
+on
+optimizing resource
+utilization and performance in federated cloud environments.
+It includes resource provisioning, allocation, and scheduling mechanisms
+that dynamically adjust to changing workload demands and resource
+availability.
+191
+
+--- PAGE 28 ---
+5) Security and Compliance Layer
+The Security and Compliance Layer addresses security and compliance
+challenges in federated cloud environments.
+It includes security measures, encryption technologies, and compliance
+frameworks that protect data and applications across distributed cloud
+infrastructures.
+6) Service Layer
+The Service Layer encompasses higher-level services and applications
+deployed on top of federated cloud infrastructures.
+It includes software-as-a-service (SaaS), platform-as-a-service (PaaS), and
+infrastructure-as-a-service (IaaS) offerings delivered by cloud providers.
+192
+
+--- PAGE 29 ---
+193
+
+--- PAGE 30 ---
+Cloud Broker
+On behalf of the customer, it is the cloud broker who interacts with the
+cloud coordinator, analyzes the SLA agreement, resources offered by
+different cloud providers in cloud exchange.
+Cloud broker finalizes the most appropriate deal for their client.
+Following are the services offered by cloud exchange to both cloud broker and
+cloud coordinator.
+Database Repository: Cloud exchange act as a database repository
+or directory where cloud broker announces their resources, service and the
+price they offer for the services. The customer then analyze this repository
+to search the most appropriate service and price suiting them and place a
+request for the service
+Dealer: In cloud exchange, the dealer acts as a third party that maintains
+policies and regulates interactions between cloud brokers and providers,
+ensuring fair and standardized service transactions.
+Bank: Cloud exchanger facilitates the financial transaction between cloud
+vendors and its clients thus maintaining the trust.
+194
+
+--- PAGE 31 ---
+195
+Cloud Exchange
+Acts as a moderator between cloud coordinator and cloud broker.
+Maps the demands of the cloud broker to the available services offered by
+the coordinator.
+Tracks the record of what is the current cost, demand patterns and available
+cloud providers and this information is periodically updated by the cloud
+coordinator.
+Cloud Coordinator
+Manages the cloud enterprises and their membership.
+Allocates the cloud resources to the remote users based on the quality of
+service they demand and the credits they have in the cloud bank.
+Based on the policies of SLA the marketing and pricing policies are
+developed by the cloud coordinator.
+
+--- PAGE 32 ---
+Types of Federation in Cloud
+Permissive federation
+Permissive federation allows the interconnection of the cloud environment
+of two service providers without verifying identity of peer cloud using
+DNS lookups. This raises the chances of domain spoofing.
+They emphasize open standards, protocols, and interfaces that facilitate
+seamless
+integration
+and
+communication
+between
+different
+cloud
+environments.
+Verified Federation
+Verified federation allows interconnection of the cloud environment of two
+service providers, only after the peer cloud is identified using the
+information obtained from DNS.
+Though the identity verification prevents spoofing the connection is still not
+encrypted and there are chances of DNS attack.
+196
+
+--- PAGE 33 ---
+Encrypted Federation
+Encrypted
+federation
+allows
+interconnection
+of
+the
+cloud
+environment
+of
+two
+services
+provider
+only
+if
+the
+peer
+cloud supports transport layer security (TLS). The peer cloud
+interested
+in
+the
+federation
+must
+provide
+the
+digital
+certificate which still provides mutual authentication. Thus,
+encrypted federation results in weak identity verification.
+Trusted Federation
+Trusted federation allows two clouds from different provider to
+connect
+only
+under
+a
+provision
+that
+the
+peer
+cloud
+support
+TLS
+along
+with
+that
+it
+provides
+a
+digital
+certificate authorized by the certification authority (CA) that is
+trusted by the authenticating cloud.
+197
+
+--- PAGE 34 ---
+Cloud Security
+Cloud computing security or, more simply, cloud security is an evolving sub-domain
+of computer security, network security, and, more broadly, information security.
+It refers to a broad set of policies, technologies, and controls deployed to protect data,
+applications, and the associated infrastructure of cloud computing.
+Cloud computing security policies addresses both physical and logical security issues
+across all the different service model. It also address how these services are delivered.
+Because
+of
+the
+cloud's
+very
+nature
+as
+a
+shared
+resource,
+identity
+management, privacy and access control are of particular concern.
+Cloud computing security processes should address the security controls the cloud
+provider will incorporate to maintain the customer's data security, privacy
+and compliance with necessary regulations. The processes will also likely include
+a business continuity and data backup plan in the case of a cloud security breach.
+21 April 2026
+198
+
+--- PAGE 35 ---
+21 April 2026
+199
+
+--- PAGE 36 ---
+21 April 2026
+200
+
+--- PAGE 37 ---
+What Makes Cloud Security Different from 
+Traditional Infrastructure Security?
+However, unlike locking down a private network with firewalls and
+monitoring tools, there is not a one-size-fits-all approach to cloud security,
+as the number of use cases for the cloud makes standards almost impossible.
+(1) Cloud and perimeters
+Traditionally, corporate network perimeters extend to physical firewalls 
+and sometimes would attach to other locations and offices. This was easy to 
+establish and maintain. Of course, however, the cloud changes the 
+traditional idea of a network perimeter.
+In the cloud, a business’s perimeter is all over the world,
+21 April 2026
+201
+
+--- PAGE 38 ---
+(2) Data ownership and control
+With an on-premise data center, businesses clearly own the data stored
+within, and they have tight control over who can access that information.
+Traditionally, data stewardship is straightforward, but not in the cloud.
+When using cloud services, organizations must establish who controls data,
+mainly because they will always be responsible for its protection, even if the
+breach was an accident.
+(3) Shape of your Cloud
+On-premise IT is much simpler than the cloud considering that “the cloud”
+has evolved to mean dozens of different services and solutions in the past
+few years.
+21 April 2026
+202
+
+--- PAGE 39 ---
+Why Cloud Computing brings new 
+threats?
+Traditional system security mostly means keeping bad guys out 
+The attacker needs to either compromise the auth/access control system, or 
+impersonate existing users
+203
+
+--- PAGE 40 ---
+Cloud Security problems are coming from :
+Consumer loss of control
+Lack of trust (mechanisms)
+Multi-tenancy
+Consumer’s loss of control
+Data, applications, resources are located with provider
+User identity management is handled by the cloud
+User access control rules, security policies and enforcement 
+are managed by the cloud provider
+Consumer relies on provider to ensure
+Data security and privacy
+Resource availability
+Monitoring and repairing of services/resources
+204
+
+--- PAGE 41 ---
+Multi-tenancy :
+Multiple
+independent
+users
+share
+the
+same
+physical
+infrastructure
+So, an attacker can legitimately be in the same physical
+machine as the target
+205
+
+--- PAGE 42 ---
+Who is the attacker?
+Insider?
+• Malicious employees at client
+• Malicious employees at Cloud provider
+• Cloud provider itself
+Outsider?
+• Intruders
+• Network attackers?
+206
+
+--- PAGE 43 ---
+Which is More Secure?
+21 April 2026
+207
+
+--- PAGE 44 ---
+Streamlined Security Analysis Process
+(1) Identify Assets 
+•
+Which assets are we trying to protect? 
+•
+What properties of these assets must be maintained? 
+(2) Identify Threats 
+•
+What attacks can be mounted? 
+•
+What other threats are there (natural disasters, etc.)? 
+(3) Identify Countermeasures 
+•
+How can we counter those attacks? 
+21 April 2026
+208
+
+--- PAGE 45 ---
+Primary Goals of Information Security
+To throttle the threats the following security requirements are to be met in a 
+cloud data service.
+(1 )  Data Confidentiality
+Data confidentiality is the property that data contents are not made available
+or disclosed to illegal users. Outsourced data is stored in a cloud and out of
+the owners' direct control.
+Only authorized users can access the sensitive data while others, including
+CSPs, should not gain any information of the data. Meanwhile, data owners
+expect to fully utilize cloud data services, e.g., data search, data
+computation, and data sharing, without the leakage of the data contents to
+CSPs or other adversaries.
+21 April 2026
+209
+
+--- PAGE 46 ---
+(2) Data Access Controllability
+Access controllability means that a data owner can perform the selective
+restriction of access to his data outsourced to cloud. Legal users can be
+authorized by the owner to access the data, while others can not access it without
+permission. Further, it is desirable to enforce fine-grained access control to the
+outsourced data, i.e., different users should be granted different access privileges
+with regard to different data pieces. The access authorization must be controlled
+only by the owner in untrusted cloud environments.
+(3) Data Integrity
+Data integrity demands maintaining and assuring the accuracy and completeness
+of data. A data owner always expects that his data in a cloud can be stored
+correctly and trustworthily. It means that the data should not be illegally
+tampered,
+improperly
+modified,
+deliberately
+deleted,
+or
+maliciously
+fabricated. If any undesirable operations corrupt or delete the data, the owner
+should be able to detect the corruption or loss. Further, when a portion of the
+outsourced data is corrupted or lost, it can still be retrieved by the data users.
+21 April 2026
+210
+
+--- PAGE 47 ---
+Cloud Security Services
+Authentication, authorization, and accounting (AAA)
+(1)  Authentication
+Authentication is the process for confirming the identity of the user. The typical
+authentication process allows the system to identify the user (typically via a username),
+and then validate their identity through user-provided evidence such as a password.
+There are stronger methods of authenticating the user, including x.509 certificates, one-
+time passwords, and device fingerprinting. These can be combined to provide a stronger
+combination of authentication factors.
+(2) Authorization
+Authorization—determining what the user is allowed to do—is the second step. This
+is typically handled by the application being accessed, but there is now consideration
+for centralizing the authorization policy decisions regardless of the location of the user
+or the application.
+Authorization can be determined based on the user identity alone, but in most cases
+requires additional attributes about the user, such as role or title.
+21 April 2026
+211
+
+--- PAGE 48 ---
+(3) Accountability
+Accountability states that an organization is responsible for personal information under
+its control and should designate an individual or individuals who are accountable for the
+organization’s compliance with the remaining principles.
+Accountability within cloud computing can be achieved by attaching policies to data and
+mechanisms to ensure that these policies are adhered to by the parties that use, store, or
+share that data, irrespective of the jurisdiction in which the information is processed.
+(4) Audit Logging
+The ability for an enterprise to track what applications users are accessing (and when)
+is a concern from both a security and regulatory perspective. But this has becomes a
+serious challenge since users and applications are no longer staying within the enterprise
+and working instead within the Cloud.
+Multiple failed authentication events or authenticated users attempting unauthorized
+application access will highlight potential security and fraud related activities.
+21 April 2026
+212
+
+--- PAGE 49 ---
+Security Design Principles
+(1) Secure the weakest link 
+Security practitioners often point out that security is a chain; and just as a
+chain is only as strong as the weakest link, a software security system is
+only as secure as its weakest component.
+Attackers go after the weakest point in a system, and the weakest point is
+rarely a security feature or function. When it comes to secure design, make
+sure to consider the weakest link in your system and ensure that it is secure
+enough.
+(2) Defend in depth 
+The idea behind the “defence in depth” approach is to defend a system
+against any particular attack using several independent methods.
+This is the application of multilayer protection wherein a subsequent layer
+will offer protection if a previous layer is broken.
+21 April 2026
+213
+
+--- PAGE 50 ---
+(3) Fail secure
+A fail-secure system is one that, in the event of a specific type of failure,
+responds in a way such that access or data are denied.
+Related: a fail-safe system, in the event of failure, causes no harm, or at
+least a minimum of harm, to other systems.
+Fail-secure and fail-safe may suggest different outcomes.
+For example, if a building catches fire, fail-safe systems would unlock doors to
+ensure quick escape and allow firefighters inside, while fail-secure would lock
+doors to prevent unauthorized access to the building.
+(4) Grant least privilege
+
+The principle of least privilege also known as the principle of minimal 
+privilege or the principle of least authority.
+21 April 2026
+214
+
+--- PAGE 51 ---
+5. Economise mechanism
+Complexity is the enemy of security.
+It’s just too easy to screw things up in a complicated system, both from a 
+design perspective and from an implementation perspective.
+Why complexity leads to insecurity
+Designer can't keep all the possibilities in her head at once
+6. Authenticate Requests
+Be reluctant to trust
+Assume that the environment where your system operates is hostile. Don’t let
+just anyone call your API, and certainly don’t let just anyone gain access to your
+secrets!
+If you rely on a cloud component, put in some checks to make sure that it has
+not been spoofed or otherwise compromised.
+Anticipate attacks such as command-injection, cross-site scripting, and so on.
+21 April 2026
+215
+
+--- PAGE 52 ---
+7. Control access
+Every access and every object should be checked, every time. Make sure
+your access control system is thorough and designed to work in the multi-
+threaded world we all inhabit today.
+Make sure that if permissions change on the fly in your system, that access
+is systematically rechecked. Don’t cache results that grant authority or wield
+authority.
+8. Make security usable 
+If your security mechanisms are too annoying and painful, your users will
+go to great length to circumvent or avoid them. Make sure that your security
+system is as secure as it needs to be, but no more.
+If you affect usability too deeply, nobody will use your stuff, no matter how
+secure it is. Then it will be very secure, and very near useless.
+21 April 2026
+216
+
+--- PAGE 53 ---
+9. Audit and monitor 
+Record what actions took place and who performed them.
+This contributes to both disaster recovery (business continuity) and
+accountability.
+10. Assume secrets are not safe
+21 April 2026
+217
+
+--- PAGE 54 ---
+Security in Cloud Computing
+Security in cloud computing is a critical aspect that encompasses various
+measures, protocols, and practices aimed at protecting data, applications,
+and infrastructure in cloud environments.
+1. Data Protection:
+Encryption: Encrypting data at rest and in transit helps safeguard sensitive
+information
+from
+unauthorized
+access.
+Utilizing
+strong
+encryption
+algorithms and key management practices ensures data confidentiality.
+Access Controls: Implementing robust access controls, such as role-based
+access control (RBAC) and multi-factor authentication (MFA), ensures
+that only authorized users can access data and resources.
+Data Residency: Ensuring compliance with data residency regulations by
+storing data in specific geographical locations or data centers as required
+by regulatory requirements.
+218
+
+--- PAGE 55 ---
+2. Network Security:
+Perimeter
+Security:
+Deploying
+firewalls,
+intrusion
+detection
+and
+prevention systems (IDPS), and virtual private networks (VPNs) to
+protect the network perimeter and prevent unauthorized access.
+Segmentation: Implementing network segmentation to isolate workloads
+and applications, limiting the impact of security breaches and reducing the
+attack surface.
+Secure Connectivity: Using secure protocols such as Transport Layer
+Security
+(TLS)
+and
+Secure
+Socket
+Layer
+(SSL)
+for
+encrypted
+communication between users, applications, and cloud services.
+219
+
+--- PAGE 56 ---
+3. Identity and Access Management (IAM):
+Authentication:
+Implementing
+strong
+authentication
+mechanisms,
+including single sign-on (SSO) and biometric authentication, to verify the
+identities of users and devices accessing cloud resources.
+Authorization: Enforcing granular access controls and permissions based
+on user roles, responsibilities, and least privilege principles to prevent
+unauthorized access.
+220
+
+--- PAGE 57 ---
+4. Compliance and Governance:
+Compliance Frameworks: Adhering to industry-specific compliance
+frameworks such as Health Insurance Portability and Accountability Act
+(HIPAA), General Data Protection Regulation (GDPR), PCI DSS, and SOC
+2 to ensure data privacy, security, and regulatory compliance.
+Audit Trails: Implementing logging and monitoring mechanisms to track
+user activities, system events, and security incidents for compliance
+auditing, incident response, and forensic analysis.
+Cloud Governance: Establishing policies, procedures, and controls for
+cloud resource provisioning, configuration management, and lifecycle
+management to enforce security standards and best practices.
+221
+
+--- PAGE 58 ---
+5. Threat Detection and Incident Response:
+Threat
+Intelligence:
+Leveraging
+threat
+intelligence
+feeds,
+security
+analytics, and machine learning algorithms to detect and mitigate security
+threats, including malware, phishing attacks, and unauthorized access
+attempts.
+Incident Response Plan: Developing and regularly testing incident
+response plans to ensure timely detection, containment, and remediation of
+security incidents, minimizing the impact on business operations.
+Collaboration and Communication: Establishing clear communication
+channels and coordination mechanisms with cloud service providers,
+incident response teams, and regulatory authorities to respond effectively to
+security incidents.
+222
+
+--- PAGE 59 ---
+6. Secure Development Practices:
+Secure Coding: Following secure coding practices and guidelines to
+mitigate common vulnerabilities such as injection attacks, cross-site
+scripting (XSS), and buffer overflows in cloud applications.
+7. Physical Security:
+Data Center Security: Ensuring physical security measures such as access
+controls,
+surveillance
+systems,
+and
+environmental
+controls
+(e.g.,
+temperature, humidity) are in place to protect cloud infrastructure and data
+centers from physical threats.
+Supply Chain Security: Implementing supply chain security measures to
+mitigate
+risks
+associated
+with
+hardware
+and
+software
+procurement,
+including
+vetting
+suppliers,
+performing
+security
+assessments,
+and
+monitoring supply chain integrity.
+223
+
+--- PAGE 60 ---
+8. Disaster Recovery and Business Continuity:
+Backup and Recovery: Implementing regular data backups and disaster
+recovery (DR) plans to mitigate the impact of data loss, system failures, or
+natural disasters on business operations.
+Redundancy:
+Leveraging
+redundant
+infrastructure,
+geographically
+distributed data centers, and failover mechanisms to ensure high
+availability and resilience of cloud services and applications.
+224
+
+--- PAGE 61 ---
+VM Theft
+A protected Virtual Machine is a VM that is ‘isolated’ (in every way possible) from
+the ‘host’ and other VMs in a virtualized environment/infrastructure.
+VM Theft is a vulnerability that enables an attacker to copy or move a VM (Virtual
+Machine) in an unauthorized manner which results of inadequate control on VM
+files allowing unauthorized copies. So, copy and move restrictions are essential to
+safeguard against such kind of threat. A VM along with copy and move restrictions
+can’t run on a hypervisor that installed on any other server.
+A VM is prone to attack in lot many ways, few examples are:
+Shared Clipboard: When one or more VMs use a shared/common memory
+location (used for copy-paste), an attacker can easily compromise the VMs by
+identifying the virtual address space shared among them.
+Shared files/directory/network: When one or more VMs share a same file or a
+directory for read/write purposes, an attacker can easily implant a Trojan to
+compromise
+the
+VMs.
+Similarly,
+compromising
+the
+‘channel/network’
+compromises the whole system.
+21 April 2026
+225
+
+--- PAGE 62 ---
+Security Threats Identified By Cloud 
+Security Alliance (CSA)
+(1) Abuse and Nefarious Use of Cloud Computing
+
+IaaS providers offer their customers the illusion of unlimited compute,
+network, and storage capacity — often coupled with a ‘frictionless’
+registration process where anyone with a valid credit card can register
+and immediately begin using cloud services. Some providers even
+offer free limited trial periods.
+
+By abusing the relative anonymity behind these registration and usage
+models, spammers, malicious code authors, and other criminals have been
+able to conduct their activities with relative impunity.
+
+PaaS providers have traditionally suffered most from this kind of attacks;
+however, recent evidence shows that hackers have begun to target IaaS
+vendors as well
+21 April 2026
+226
+
+--- PAGE 63 ---
+(2) Insecure Interfaces and APIs
+Cloud Computing providers expose a set of software interfaces or APIs that
+customers use to manage and interact with cloud services.
+Provisioning, management, orchestration, and monitoring are all performed using
+these interfaces.
+The security and availability of general cloud services is dependent upon the
+security of these basic APIs. From authentication and access control to encryption
+and activity monitoring, these interfaces must be designed to protect against both
+accidental and malicious attempts to circumvent policy.
+(3) Malicious Insiders
+The threat of a malicious insider is well-known to most organizations.
+A provider may not reveal how it grants employees access to physical and virtual
+assets, how it monitors these employees, or how it analyzes and reports on policy
+compliance.
+To complicate matters, there is often little or no visibility into the hiring standards
+and practices for cloud employees.
+This kind of situation clearly creates an attractive opportunity for an adversary
+21 April 2026
+227
+
+--- PAGE 64 ---
+(4) Shared Technology Issues
+IaaS vendors deliver their services in a scalable way by sharing
+infrastructure. Often, the underlying components that make up this
+infrastructure (e.g., CPU caches, GPUs, etc.) were not designed to offer
+strong isolation properties for a multi-tenant architecture.
+To address this gap, a virtualization hypervisor mediates access between
+guest operating systems and the physical compute resources..
+A defense in depth strategy is recommended, and should include
+compute, storage, and network security enforcement and monitoring. Strong
+compartmentalization should be employed to ensure that individual
+customers do not impact the operations of other tenants running on the same
+cloud provider.
+Customers should not have access to any other tenant’s actual or residual
+data, network traffic, etc.
+21 April 2026
+228
+
+--- PAGE 65 ---
+(5) Data Loss or Leakage
+Data loss or leakage can have a devastating impact on a business. Beyond
+the damage to one’s brand and reputation, a loss could significantly impact
+employee, partner, and customer morale and trust.
+There are many ways to compromise data.
+Deletion or alteration of records without a backup of the original content is
+an obvious example.
+Unlinking a record from a larger context may render it unrecoverable, as
+can storage on unreliable media.
+Loss of an encoding key may result in effective destruction.
+21 April 2026
+229
+
+--- PAGE 66 ---
+Cloud Security Challenges
+(1) Data Security
+
+Ensuring that data is secure when deploying a cloud environment can be a
+challenging task. Naturally, as the adoption of cloud resources continues to grow,
+the risk of data breaches grows with it. The fear of a new data breach is so high.
+
+But, there are common sense strategies for protecting data. Implementing and
+designing a proper cloud security database structure can help mitigate the risk. This
+includes protecting data at the file level or application level through transparent and
+application level encryption.
+(2) Shadow IT
+
+Businesses are evolving quickly and, via shadow IT, internal business units and
+operating groups are often bypassing IT and IT security controls altogether in order
+to get things done. While this might speed things up, it can open the door for
+security vulnerabilities that are expensive to fix.
+21 April 2026
+230
+
+--- PAGE 67 ---
+(3) User Authentication and Authorization
+Data resting in the cloud needs to be accessible only by those authorized to
+do so, making it critical to both restrict and monitor who will be accessing
+the company's data through the cloud.
+In order to ensure the integrity of user authentication, companies need to be
+able to view data access logs and audit trails to verify that only authorized
+users are accessing the data.
+These access logs and audit trails additionally need to be secured and
+maintained for as long as the company needs or legal purposes require.
+(4) Access Control
+21 April 2026
+231
+
+--- PAGE 68 ---
+Virtualization Security
+Virtualization has revolutionized the data center and is one of the key
+foundational technologies underlying cloud computing.
+Many companies
+deploying virtualization solutions both in their private and public clouds,
+assuming the risks are similar to deploying physical servers.
+However, protecting virtual assets can be more difficult than protecting
+physical servers; ultimately, there is no virtualization technology that can
+equal the protection of physical separation.
+Virtualization has become a target for malicious activity for the same reason
+it is popular with IT technicians server consolidation.
+Attacking a single physical host could possibly give the attacker access to
+confidential data stored in many different virtual servers. This task becomes
+even easier for the attacker as servers are migrated from behind a private
+firewall into cloud-based virtual hosts that are accessible from the Internet.
+21 April 2026
+232
+
+--- PAGE 69 ---
+Cloud  Computing  Security 
+Architecture
+Cloud application developers and devops have been successfully developing
+applications for IaaS (Amazon AWS, Rackspace, etc) and PaaS (Azure, Google App
+Engine, Cloud Foundry) platforms. These platforms provide basic security features
+including support for authentication, DoS attack mitigation, firewall policy
+management, logging, basic user and profile management but security concerns
+continue to be the number one barrier for enterprise cloud adoption. Cloud
+security concerns range from securely configuring virtual machines deployed on an
+IaaS platform to managing user privileges in a PaaS cloud.
+Given that the cloud services can be delivered in many flavors i.e. in any combination
+of service delivery models, SaaS, PaaS and IaaS (SPI), and operational models, public,
+private and hybrid, the cloud security concerns and solutions are context (pattern)
+dependent. Hence, the solution architecture should match these concerns and build
+security safeguards (controls) into the cloud application architecture.
+21 April 2026
+233
+
+--- PAGE 70 ---
+By definition, cloud security responsibilities in a public cloud are shared between
+the cloud customer (your enterprise) and the cloud service provider where as in
+a private cloud, the customer is managing all aspects of the cloud platform.
+Cloud service providers are responsible for securing the shared infrastructure
+including routers, switches, load balancers, firewalls, hypervisors, storage networks,
+management consoles, DNS, directory services and cloud API.
+21 April 2026
+234
+
+--- PAGE 71 ---
+The following are a set of principles you can apply when evaluating a cloud 
+service provider’s security maturity:
+(1) Disclosure of security policies, compliance and practices:
+The cloud service provider should demonstrate compliance with industry
+standard frameworks such as ISO 27001, SS 16 and CSA Cloud controls
+matrix.
+(2) Disclosure when mandated:
+The cloud service provider should disclose relevant data when disclosure
+is imperative due to legal or regulatory needs.
+(3) Security architecture:
+The cloud service provider should disclose security architectural details
+that either help or hinder security management as per the enterprise
+standard. For example, the architecture of virtualization that guarantees
+isolation between tenants should be disclosed.
+21 April 2026
+235
+
+--- PAGE 72 ---
+(4) Governance and Security Responsibility:
+Governance and security management responsibilities of the customer versus
+those of the cloud provider should be clearly articulated.
+(5) Security Automation –
+The cloud service provider should support security automation by publishing
+API(s) (HTTP/SOAP) that support:
+Export and import of security event logs, change management logs, user
+entitlements (privileges), user profiles, firewall policies, access logs in a
+XML or enterprise log standard format.
+Continuous
+security
+monitoring
+including
+support
+for
+emerging
+standards such as Cloud Audit.
+21 April 2026
+236
+
+--- PAGE 73 ---
+Cloud Security Best Practices to 
+Mitigate Risks to Cloud Services:
+1)
+Always encrypt or mask sensitive data
+Today’s private cloud applications are candidates for tomorrow’s public cloud
+deployment. Hence architect applications to encrypt all sensitive data
+irrespective of the future operational model.
+2)
+Do not rely on an IP address for authentication services –
+IP addresses in clouds are ephemeral in nature so you cannot solely rely on
+them for enforcing network access control. Employ certificates (self-signed or
+from a trusted CA) to enable SSL between services deployed on cloud.
+21 April 2026
+237
+
+--- PAGE 74 ---
+3)
+Log, Log, Log
+
+Applications should centrally log all security events that will help create
+an end-to-end transaction view with non-repudiation characteristics. In the
+event of a security incident, logs and audit trails are the only reliable data
+leveraged by forensic engineers to investigate and understand how an
+application was exploited.
+
+Clouds are elastic and logs are ephemeral hence it is critical to
+periodically migrate log files to a different cloud or to the enterprise data
+center.
+3)
+Continuously monitor cloud services
+
+Monitoring is an important function given that prevention controls may
+not meet all the enterprise standards. Security monitoring should leverage
+logs produced by cloud services, APIs and hosted cloud applications to
+perform security event correlation. Cloud audit (cloudaudit.org) from CSA
+can be leveraged towards this mission.
+21 April 2026
+238

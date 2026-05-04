@@ -1,0 +1,46 @@
+--- PAGE 1 ---
+Cloud Computing Detailed Syllabus – ESE May 2026 
+UNIT 1 CLOUD FOUNDATION AND OVERVIEW 
+Distributed Computing [Definition, Advantages, Disadvantages, Goal, Characteristics, 
+Applications, Architectures, and challenges. Communication and coordination mechanisms, 
+including middleware, RPC, and message passing. Consistency, fault tolerance, 
+synchronization, and the role of distributed computing in cloud platforms]. Cluster 
+Computing [Introduction to cluster computing, architecture, components, and types of 
+clusters.  Resource management, load balancing, fault tolerance, and Case studies: Google 
+Cluster Computing Platform] Grid Computing [Introduction to grid computing, architecture, 
+components, and grid middleware.  Resource sharing, scheduling, security, and applications of 
+grid computing and Case Study: GARUDA Grid Computing Platform], Cloud Service Models 
+[Definition, Architecture (NIST, IBM, Oracle), Service Model, Deployment Model, Critical 
+Issues in Cloud Computing] 
+UNIT 2 VIRTUALIZATION AND LOAD BALANCING 
+Virtualization concepts - Types of Virtualization [Full Virtualization, Para Virtualization, 
+Hardware Assisted Virtualization, OS Virtualization, Memory Virtualization, I/O 
+Virtualization], Introduction to Various Hypervisors [Type I, Type II hypervisor, VM vs 
+Containers, ], Moving VMs [Pure Stop-and-Copy, Pre-copy, Post-copy, Hybrid], Pros and cons 
+of virtualization, Virtualization Technology examples [XEN Architecture, Hyper-V 
+Architecture], Scheduling, Various load balancing techniques [Static, Dynamic e.g. Max-Min, 
+Min-Min etc.]. 
+UNIT 3 INDUSTRIAL PLATFORMS AND NEW DEVELOPMENTS 
+Study of Cloud Computing Systems like Amazon EC2 and S3, Google App Engine, and 
+Microsoft Azure, Build Private/Hybrid Cloud using open source tools [OpenStack 
+Architecture, components etc.]. MapReduce and its extensions to Cloud Computing [HDFS 
+Architecture and Map-Reduce Operation], Cloud Application Programming [CloudSim 
+Architecture, Key Features] and the Aneka Platform [Aneka Cloud Architecture, Key 
+Features]. 
+UNIT 4 ADVANCED TOPICS IN CLOUD COMPUTING 
+Energy 
+efficiency 
+in 
+clouds, 
+Market-based 
+management 
+of 
+clouds, 
+Federated 
+clouds/InterCloud, Security in Cloud Computing, Green Cloud Computing.  
+ 
+Note:  
+1. Please refer the numerical problems wherever applicable. 
+2. Please refer the scenario based question wherever applicable. 
+3. PPTs are for the reference purpose only. Students are advised to refer the books 
+for better understanding. 

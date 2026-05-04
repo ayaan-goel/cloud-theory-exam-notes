@@ -1,0 +1,1023 @@
+--- PAGE 1 ---
+1
+Dr. Rajeev Kumar Gupta
+Assistant Professor
+Pandit Deendayal Energy University
+Gandhinagar, Gujarat 
+Cloud Computing (23CP316P)
+
+--- PAGE 2 ---
+Why Cloud Computing?
+https://www.youtube.com/watch?v=tAUuY0Yld0E
+2
+
+--- PAGE 3 ---
+https://www.youtube.com/watch?v=KIb6Gkdfkds
+3
+Why Cloud Computing?
+
+--- PAGE 4 ---
+Sequential  Computer Architecture
+Computer Performance
+1) Processor speed
+2) RAM Bandwidth
+3) Latency
+4
+
+--- PAGE 5 ---
+Sequential  Computer Architecture with 
+Cache Memory
+5
+
+--- PAGE 6 ---
+Performance Improving
+From 1986-2002, microprocessors were speeding like a rocket, increasing in
+performance.
+Since then, it’s performance improvement was stopped.
+Problem
+Up to now, performance increases by increasing the density of the
+transistors.
+But there are inherent problems
+Smaller transistors = Faster processors
+Faster processors = Increased power consumption
+Increased power consumption = Increased heat
+Increased heat = Unreliable processors
+6
+
+--- PAGE 7 ---
+An Intelligent Solution
+Move away from single-core system to multicore processors
+“Core” = Processing unit
+Introduction of parallelism 
+But……
+Adding more processors don’t help much if programmers aren’t aware 
+of them or don’t know how to use them.
+Serial programming don’t benefit in multi core processor (in most cases)
+7
+
+--- PAGE 8 ---
+Serial Computing V/s Parallel Computing
+A processing in which one task is running at a time and all the tasks are run
+by the processor in a sequence.
+Any operating system running on the single processor is an example of the serial
+operating system.
+A type of processing in which multiple tasks are completed at a time by
+different processors.
+In parallel processing there is more than one processor involved.
+8
+
+--- PAGE 9 ---
+Parallel Computing
+It is a form of computation in which many calculations are carried
+out simultaneously, operating on the principle that large problem can
+be divided into smaller ones, which are then solved concurrently (in
+parallel).
+So we need translator which convert the serial programs into the
+parallel.
+Write translation program that automatically convert serial programs
+into parallel programs.
+They are very difficult to write.
+Success is limited.
+9
+
+--- PAGE 10 ---
+Parallel Computing Basic Idea
+21 January 2026
+10
+10
+
+--- PAGE 11 ---
+How Many?......
+11
+
+--- PAGE 12 ---
+Connecting Multiple Computers
+Advantages:
+1)
+Multiple messages can be shared across processor
+2)
+Scalable
+Disadvantages
+1)
+Communication overhead
+12
+
+--- PAGE 13 ---
+Shared Address Space
+13
+
+--- PAGE 14 ---
+Distributed Memory Platform (Message 
+Passing Interface)
+14
+
+--- PAGE 15 ---
+Why Distributed System
+15
+Traditional computing follows a centralized model, where:
+A single machine or server performs computation
+Data storage, processing, and control are located at one place
+Users access the system through terminals or client machines
+Examples
+•Standalone desktops
+•Single-server databases
+•Mainframe systems
+•On-premise applications
+Limitations of Traditional Computing
+1. Limited Scalability
+2. Single Point of Failure
+3. Poor Resource Utilization
+4. High Cost of Infrastructure
+5. Geographical Constraints
+
+--- PAGE 16 ---
+16
+1. Limited Scalability
+• Hardware has fixed CPU, RAM, and storage
+• Scaling requires manual hardware upgrades
+• Cannot handle sudden increase in users or workload
+• Example: A college server crashing during online result declaration.
+2. Single Point of Failure
+• If the central system fails, entire service stops
+• No automatic failover or redundancy
+• Example: Server crash leads to complete website downtime.
+3. Poor Resource Utilization
+• Resources remain idle during low workload
+• Peak load causes performance degradation
+
+--- PAGE 17 ---
+17
+4. High Cost of Infrastructure
+• Requires upfront capital investment
+• Maintenance, cooling, power, and skilled manpower add to cost
+5. Limited Availability & Reliability
+• Maintenance or failure causes service interruption
+• No built-in fault tolerance
+6. Geographical Constraints
+• Data and processing are tied to one physical location
+• High latency for remote users
+7. Inflexibility
+• Hard to support dynamic workloads
+• Not suitable for modern applications like: AI, ML
+
+--- PAGE 18 ---
+Distributed System
+A Distributed System is a collection of independent computers that work
+together and appear as a single coherent system to users.
+These systems are physically separated but are connected through a network
+and coordinated using distributed system software, without centralized
+control. One node may act as a coordinator / aggregator.
+In a distributed system, each device or system has its own processing
+capabilities and may also store and manage its own data.
+18
+
+--- PAGE 19 ---
+The autonomous computers will communicate among each system by
+sharing resources and files and performing the tasks assigned to them.
+These devices or systems work together to perform tasks and share
+resources, with no single device serving as the central hub.
+These systems can be tightly (processors share memory) or loosely
+connected (every processor has its own memory module) computers that
+work together so that they act as a single entity.
+19
+
+--- PAGE 20 ---
+Each autonomous system participates in a common distributed application,
+where data may be locally stored and shared across systems.
+Communication and coordination among these systems are achieved
+through a middleware layer operating over a network.
+Middleware
+provides
+common
+services
+such
+as
+communication,
+synchronization, data management, and fault tolerance, enabling
+distributed systems to function as a single unified system without
+centralized control.
+20
+
+--- PAGE 21 ---
+Middleware in DS
+21
+Middleware serves as an intermediary software layer between the operating
+system and the distributed applications running on the node.
+It is used in distributed systems to provide common services, such as falult
+tolerance,
+synchronization,
+resource
+management,
+authentication,
+authorization, compilation for best performance on particular architectures,
+input/output translation, load balancing and error handling
+
+--- PAGE 22 ---
+22
+Why Middleware is Needed in DS
+Distributed systems consist of heterogeneous, autonomous nodes. Middleware hides 
+this complexity by:
+•
+Providing a uniform programming interface
+•
+Managing communication over networks
+•
+Ensuring coordination without centralized control
+Role of Middleware in Distributed Systems
+Middleware acts as a bridge between:
+•
+Distributed applications
+•
+Operating systems
+•
+Network protocols
+•
+It enables the system to behave as a single coherent system.
+
+--- PAGE 23 ---
+Why DS?
+23
+
+--- PAGE 24 ---
+Why Not DS
+24
+1) High System Complexity
+•Designing DS is difficult
+•Requires handling:
+•
+Partial failures
+•
+Concurrency
+•
+Synchronization
+2) Network Dependency
+•
+Communication depends on the network
+•
+Network issues cause:
+•
+Latency
+•
+Packet loss
+•
+Delays
+•
+Standalone systems don’t face this issue.
+4) Partial Failures
+•
+One node can fail while others are running
+•
+Hard to detect and recover correctly
+“In distributed systems, failure is normal, not 
+exceptional.”
+3) Consistency Challenges
+•Maintaining data consistency across nodes is hard
+5) Higher Cost of Development & Maintenance
+•
+Requires:
+•
+Skilled developers
+•
+Monitoring tools
+•
+Infrastructure management
+•
+Operational cost is high
+6) Security Complexity
+
+--- PAGE 25 ---
+6 Key Components Of Distributed 
+Architectures
+Nodes
+These are the individual computers or servers that make up the
+distributed system.
+Each node runs its
+own instances of the
+applications and services that make up the system.
+Network
+This
+is
+the
+communication
+infrastructure
+that
+connects
+all
+nodes. The network enables data and information to be exchanged
+between nodes.
+Middleware
+This software layer provides a programming model for developers
+and masks the heterogeneity of the underlying network, hardware, and
+operating systems. It provides useful abstractions and services which
+simplify the process of creating complex distributed systems.
+25
+
+--- PAGE 26 ---
+Shared Data/Database
+This is where the system stores and retrieves data. Depending on the
+specific design of the distributed system, the data could be distributed
+across multiple nodes, replicated, or partitioned.
+Distributed Algorithms
+These are the rules and procedures nodes follow to communicate and
+coordinate with each other. They enable nodes to work together, even
+when some nodes fail or network connections are unreliable.
+System Management Tools
+These tools help manage, monitor, and troubleshoot the distributed
+system. They provide functionality for load balancing, fault tolerance,
+system configuration, and more.
+26
+
+--- PAGE 27 ---
+Distributed architectures vary in the way they organize nodes, share
+computational tasks, or handle communication between different parts of
+the system.
+27
+Architecture of DS
+1) Client-Server Architecture
+It is a common type of distributed computing
+architecture. In this model, the system is
+divided into two types of nodes: clients and
+servers.
+Clients request services, and servers provide
+them.
+The servers are typically powerful
+computers that host and manage resources,
+while the clients are usually less powerful
+machines that access these resources.
+
+--- PAGE 28 ---
+2) Three-Tier Architecture
+Three-tier architecture is a type of client-server architecture where the
+system is divided into three layers: the presentation layer, the application
+layer, and the data layer.
+The presentation layer handles the user interface, the application layer
+processes the business logic, and the data layer manages the database. By
+separating these functions, the system can achieve greater scalability,
+flexibility, and maintainability.
+28
+Example
+•
+Web applications
+•
+Cloud-based systems
+•
+Enterprise systems
+•
+Banking applications
+•
+E-commerce platforms
+
+--- PAGE 29 ---
+3) N-Tier Architecture
+N-tier architecture is a further extension of the three-tier architecture.
+In this model, the system is divided into 'n' tiers or layers, where 'n'
+can be any number greater than three.
+Each layer is dedicated to a specific function, such as user interface,
+business logic, data processing, data storage, etc.
+29
+Three-Tier
+Two-Tier
+Client 
+App Server 
+Database
+Client 
+Database
+High scalability
+Limited scalability
+Loose coupling
+Tight coupling
+Better security
+Poor security
+Comparison with Two-Tier Architecture
+
+--- PAGE 30 ---
+4) Peer-to-Peer (P2P)
+The P2P architecture is a unique type of distributed system that operates
+without centralized control. where all nodes are equal, and each node can
+function as both a client and a server.
+In this architecture, any node, also referred to as a peer, can function as
+either a client or a server. When a node requests a service, it acts as a
+client and when it offers a service, it's considered a server.
+30
+
+--- PAGE 31 ---
+Advantages of P2P
+31
+
+--- PAGE 32 ---
+Disadvantages of P2P
+32
+
+--- PAGE 33 ---
+Micro-services model
+33
+In
+this
+system,
+a
+complex
+application or task, is decomposed
+into multiple independent tasks and
+these services running on different
+servers.
+Each service performs only a single
+function
+and
+is
+focussed
+on
+a
+specific business- capability.
+This makes the overall system more
+maintainable, scalable and easier to
+understand.
+
+--- PAGE 34 ---
+Clock Synchronization 
+In a distributed system, each node has its own local clock. Due to
+differences in hardware, execution speed, and environmental conditions,
+these clocks do not run at exactly the same rate, leading to time
+inconsistencies.
+Clock synchronization is the process of coordinating the clocks of different
+nodes so that they show approximately the same time.
+34
+Approaches to Clock Synchronization
+A. Physical Clock Synchronization
+•
+Cristian’s Algorithm
+•
+Berkeley Algorithm
+•
+Network Time Protocol (NTP)
+B. Logical Clock Synchronization
+•
+Lamport’s Logical Clock
+•
+Vector Clock
+
+--- PAGE 35 ---
+Cristian’s Algorithm (clock synchronization algorithm)
+Cristian’s Algorithm is a clock synchronization algorithm is used to
+synchronize time with a time server by client processes. This algorithm
+works well with low-latency networks where Round Trip Time is short.
+Round Trip Time refers to the time duration between the start of a Request
+and the end of the corresponding Response.
+Based on client Server Concept (use RPC)
+35
+
+--- PAGE 36 ---
+Algorithm:
+1) The process on the client machine sends the request for fetching clock 
+time(time at the server) to the Clock Server at time T0             .
+2) The Clock Server listens to the request made by the client process and 
+returns the response in form of clock server time.
+3) The client process fetches the response from the Clock Server at time T1      
+and calculates the synchronized client clock time using the formula given 
+below.
+36
+
+--- PAGE 37 ---
+37
+
+--- PAGE 38 ---
+38
+Advantages
+Simple to implement
+Low communication overhead
+Suitable for LAN environments
+Limitations
+Single point of failure (time server)
+Assumes symmetric network delays
+Network congestion affects accuracy
+Not suitable for large-scale systems
+Cristian’s Algorithm works well in controlled environments but does not scale well 
+due to its centralized nature.
+
+--- PAGE 39 ---
+Berkeley's Algorithm (Physical clock 
+synchronization)
+The Berkeley algorithm is a method of clock synchronisation in distributed 
+computing which assumes no machine has an accurate time source. It was 
+developed by Gusella and Zatti at the University of California, Berkeley in 
+1989.
+39
+Key Idea
+One node is elected as a master
+(coordinator)
+Other nodes act as slaves
+The master periodically polls
+slaves for their clock values
+The
+master
+computes
+an
+average clock value
+Slaves
+adjust
+their
+clocks
+accordingly
+
+--- PAGE 40 ---
+40
+
+--- PAGE 41 ---
+41
+
+--- PAGE 42 ---
+42
+
+--- PAGE 43 ---
+43
+
+--- PAGE 44 ---
+44
+
+--- PAGE 45 ---
+45
+
+--- PAGE 46 ---
+46
+
+--- PAGE 47 ---
+47
+
+--- PAGE 48 ---
+48
+
+--- PAGE 49 ---
+In DS, data can be shared in two different ways:
+1)
+Original sharing or shared data approach
+2) Copy sharing or message passing approach
+49
+Shared data approach
+Message passing approach
+
+--- PAGE 50 ---
+Fundamental Model
+A distributed system is complex due to multiple autonomous
+computers, lack of global clock, and possibility of partial failures. To
+understand and analyze such systems, fundamental models are
+used.
+Fundamental models provide abstract frameworks to describe
+common properties and behavior of all distributed systems,
+independent of their architecture or implementation.
+These models help in:
+Understanding system behavior
+Designing protocols
+Analyzing correctness and performance
+50
+
+--- PAGE 51 ---
+51
+There are three fundamental models:
+1.Interaction Model
+2.Failure Model
+3.Security Model
+1) Interaction Model
+•
+The Interaction Model describes how processes in a distributed system 
+communicate and coordinate with each other.
+a.) Message Passing: Message passing is the basic communication mechanism in 
+distributed systems.
+•Processes communicate by exchanging messages
+•Messages may contain:
+•
+Data
+•
+Instructions
+•
+Service requests
+•
+Synchronization signals
+Types of Message Passing
+•Synchronous: Sender waits for receiver
+•Asynchronous: Sender continues without waiting
+Example: Client sending request to server
+
+--- PAGE 52 ---
+52
+
+--- PAGE 53 ---
+53
+
+--- PAGE 54 ---
+54
+Problems with Message Passing: Programmer must handle:
+1) Message formats: The programmer must decide:
+•
+What data to send
+•
+How to structure it
+•
+How the receiver will interpret it
+And both sender and receiver must agree on this exact format.
+2) Network communication: The programmer must handle how messages travel over the 
+network.
+•
+Opening sockets
+•
+Specifying IP address and port
+•
+Sending messages
+•
+Receiving messages
+•
+Closing connections
+3) Errors and timeouts: Why Errors Occur in DS
+•
+Server crash
+•
+Network failure
+•
+Slow response and Message lost
+
+--- PAGE 55 ---
+b. ) Publish/Subscribe Systems 
+Also known as pub/sub system. In this the publishing process can publish a 
+message over a topic and the processes that are subscribed to that topic can 
+take it up and execute the process for themselves. 
+Used in:
+Event-driven systems
+Cloud notification services
+Examples:
+Apache Kafka
+MQTT
+Cloud Pub/Sub
+55
+
+--- PAGE 56 ---
+C.) Remote Procedure Call (RPC)
+It allows a program to call a procedure on a
+remote machine as if it were a local procedure
+call.
+RPC is a communication technology that is used
+by one program to make a request to another
+program for utilizing its service on a network
+without even knowing the network’s details.
+It is based on the client-server concept.
+An RPC, like a local procedure call, is based on
+the
+synchronous
+operation
+that
+requires
+the
+requesting application to be stopped until the
+remote process returns its results.
+RPC removes the burden of message passing
+from
+the
+programmer
+by
+making
+remote
+communication look like a local procedure call.
+56
+
+--- PAGE 57 ---
+57
+RPC Architecture
+RPC architecture has mainly five components of the program:
+1.Client
+2.Client Stub
+3.RPC Runtime
+4.Server Stub
+5.Server
+Client Stub: A proxy function. A proxy 
+function is a local function that represents 
+(stands in place of) a remote function
+Marshalling: Converting procedure 
+parameters into a message format suitable for 
+network transmission.
+Server Stub: A counterpart of client stub. Acts 
+as an interface to the server procedure
+Unmarshalling: Converting received message 
+back into original procedure parameters.
+
+--- PAGE 58 ---
+58
+Step 1: Client Calls the Remote Procedure
+•
+result = add(5, 3)
+•
+The programmer thinks this is a local function call
+•
+But add() actually resides on a remote server
+Step 2: Client Stub Is Invoked (Instead of Actual Procedure)
+•
+Generated automatically by the RPC system
+•
+The client stub intercepts the call
+•
+Takes control instead of the real function
+Step 3: Client Stub Marshals Parameters
+•
+Packs parameters (5 and 3) into a message
+•
+Converts:
+•
+Data types
+•
+Byte order
+•
+Language-specific formats
+Step 4: Request Message Is Sent Over the Network
+How RPC Works?
+
+--- PAGE 59 ---
+59
+Step 5: Server Stub Receives the Request
+•
+Server stub receives the request message
+•
+Identifies which procedure to invoke
+Step 6: Server Stub Unmarshals Parameters
+•
+Extracts values from message
+•
+Converts data into server’s native format
+Step 7: Server Executes the Actual Procedure
+•
+Server stub calls the actual procedure
+•
+Procedure executes normally (just like local call)
+•
+add(5, 3) → returns 8
+Step 8: Server Stub Marshals the Result
+•
+Result (8) is packed into a reply message
+•
+Error codes or exceptions (if any) are also included
+
+--- PAGE 60 ---
+60
+Step 9: Reply Message Is Sent Back Over the Network
+•
+Server stub sends the reply to the client stub
+•
+Uses the same network communication
+Step 10: Client Stub Receives the Reply
+•
+Client stub receives the response message
+•
+Unmarshals the result
+•
+Converts it into local data format
+Step 11: Client Stub Returns Result to Client
+•
+Client stub returns the result to the client program
+
+--- PAGE 61 ---
+Algorithm for implementing 
+Distributed Shared Memory
+1) Central Server Algorithm:
+In this, a central server maintains all shared data. 
+It services read requests from other nodes by 
+returning the data items to them and write 
+requests by updating the data and returning 
+acknowledgement messages.
+Time-out can be used in case of failed 
+acknowledgement while sequence number can be 
+used to avoid duplicate write requests.
+It is simpler to implement but the central server 
+can become bottleneck and to overcome this 
+shared data can be distributed among several 
+servers. 
+61
+
+--- PAGE 62 ---
+2) Migration Algorithm:
+In contrast to central server algo where
+every data access request is forwarded to
+location of data while in this data is
+shipped to location of data access request
+which allows subsequent access to be
+performed locally.
+It allows only one node to access a shared
+data at a time and the whole block
+containing data item migrates instead of
+individual item requested.
+It is susceptible to thrashing where pages
+frequently migrate between nodes while
+servicing only a few requests.
+62
+
+--- PAGE 63 ---
+3) Read Replication Algorithm:
+This extends the migration algorithm 
+by replicating data blocks and allowing 
+multiple nodes to have read access or 
+one node to have both read write 
+access.
+It  improves  system  performance  by  
+allowing multiple nodes to access data 
+concurrently.
+The write operation in this is expensive 
+as all copies of a shared block at 
+various nodes will either have to 
+invalidated or updated with the current 
+value to maintain consistency of shared 
+data block.
+63
+
+--- PAGE 64 ---
+4) Full Replication Algorithm:
+It is an extension of read replication 
+algorithm which allows multiple nodes 
+to have both read and write access to 
+shared data blocks.
+Since many nodes can write shared 
+data concurrently, the access to shared 
+data must be controlled to maintain it’s 
+consistency.
+To maintain consistency, it can use a 
+gap free sequences in which all nodes 
+wishing to modify shared data will 
+send the modification to sequencer
+which will then assign a sequence 
+number and multicast the modification 
+with sequence number to all nodes that 
+have a copy of shared data item.
+64
+
+--- PAGE 65 ---
+Load Balancing in Distributed Systems
+In a distributed system, multiple nodes work together to execute tasks. If
+some nodes are overloaded while others are idle, system performance
+degrades.
+Load balancing is the process of distributing workload evenly across
+multiple nodes to improve performance, resource utilization, and system
+reliability.
+Load balancing approaches in distributed systems can be classified based on
+who makes the decision, when decisions are made, and how load
+information is used.
+65
+
+--- PAGE 66 ---
+66
+a) Based on Decision Authority
+1. Centralized Load Balancing
+•
+A single central node (load balancer) collects load information
+•
+Assigns tasks to worker nodes
+Advantages
+•
+Simple to implement
+•
+Global view of system load
+Disadvantages
+•
+Single point of failure
+•
+Scalability bottleneck
+Example
+•
+Central job scheduler
+•
+Master node in Hadoop (limited role)
+
+--- PAGE 67 ---
+67
+2. Distributed Load Balancing
+•
+Each node makes its own load 
+balancing decisions
+•
+Nodes exchange load information 
+among themselves
+Advantages
+•
+No single point of failure
+•
+Scalable
+Disadvantages
+•
+Higher communication overhead
+•
+Complex implementation
+Example
+•
+Peer-to-peer systems
+3. Hierarchical Load Balancing
+•
+Combination of centralized and 
+distributed approaches
+•
+Nodes are organized in levels (tree 
+structure)
+Example
+•
+Cluster-based systems
+Advantages
+•
+Scalable
+•
+Reduced communication overhead
+Disadvantages
+•
+Failure of higher-level node affects 
+subtree
+
+--- PAGE 68 ---
+68
+b) Based on Timing of Decision
+1. Static Load Balancing
+•
+Decisions made before execution
+•
+Based on prior knowledge of 
+workload
+Advantages
+•
+Low runtime overhead
+•
+Simple
+Disadvantages
+•
+Cannot adapt to dynamic changes
+Example
+•
+Round Robin scheduling
+•
+Compile-time task allocation
+2. Dynamic Load Balancing
+•
+Decisions made during execution
+•
+Uses current system load
+Advantages
+•
+Adaptive
+•
+Better resource utilization
+Disadvantages
+•
+Communication overhead
+Example
+•
+Cloud auto-scaling
+
+--- PAGE 69 ---
+69
+c) Based on Load Distribution Strategy
+1. Sender-Initiated Approach
+•
+Overloaded node initiates load transfer
+•
+Tries to send tasks to lightly loaded 
+nodes
+Advantages
+•
+Good when system is lightly loaded
+Disadvantages
+•
+Ineffective when all nodes are heavily 
+loaded
+2. Receiver-Initiated Approach
+•
+Under-loaded node requests work
+•
+Pulls tasks from overloaded nodes
+Advantages
+•
+Effective under heavy load
+Disadvantages
+•
+Overhead in request handling
+3. Symmetric Approach
+Description
+•
+Combines sender and receiver 
+initiated approaches
+Advantages
+•
+Robust under varying loads
+Disadvantages
+•
+More complex
+
+--- PAGE 70 ---
+Pros and Cons of DS
+70
+
+--- PAGE 71 ---
+Characteristics of Distributed System
+71
+
+--- PAGE 72 ---
+Applications Area of Distributed 
+System
+Finance and Commerce: Amazon, eBay, Online Banking, E-Commerce
+websites.
+Information Society: Search Engines, Wikipedia, Social Networking,
+Cloud Computing.
+Cloud Technologies: AWS, Salesforce, Microsoft Azure, SAP.
+Entertainment: Online Gaming, Music, youtube.
+Healthcare: Online patient records, Health Informatics.
+Education: E-learning.
+Transport and logistics: GPS, Google Maps.
+Environment Management: Sensor technologies.
+72

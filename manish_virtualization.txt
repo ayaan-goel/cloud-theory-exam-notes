@@ -1,0 +1,703 @@
+--- PAGE 1 ---
+Unit-2
+Virtualization
+209
+Virtualization concepts - Types of Virtualization, Introduction to
+Various
+Hypervisors,
+Moving
+VMs,
+Pros
+and
+cons
+of
+virtualization, Virtualization Technology examples. Distributed
+Management of Virtual Infrastructures, Scheduling, Capacity
+Management to meet SLA Requirements, Various load balancing
+techniques.
+
+--- PAGE 2 ---
+Virtualization
+A simple definition of the virtualization is the formation of virtual computer
+inside real computer. It is a abstraction layer above the hardware laye.
+The idea of virtualization is not new. It was introduced by IBM in 1960 when
+mainframe computers were in use. Main frame computers were underutilized
+most of the time, hence to amplify the resource utilization of these main frame
+computers virtualization technology was invented which allows to run many
+OS simultaneously.
+
+Due to the invention of desktop and reduction in hardware price this
+technology became dormant for long time.
+But over the past few decades with the invention of new technology like
+utility computing and cloud computing once again virtualization became so
+popular.
+20 February 2026
+210
+
+--- PAGE 3 ---
+It allows to run several OS concurrently on a single PM. In other words, it
+divides the physical hardware into the multiple segments and each segment
+can be operated independently.
+20 February 2026
+211
+
+--- PAGE 4 ---
+Hypervisor
+A hypervisor is a program that would enable you to host several different virtual
+machines on a single hardware.
+Each one of these virtual machines or operating systems you have will be able
+to run its own programs, as it will appear that the system has the host hardware's
+processor, memory and resources. In reality, however, it is actually the
+hypervisor that is allocating those resources to the virtual machines.
+In effect, a hypervisor allows you to have several virtual machines all working
+optimally on a single piece of computer hardware.
+Now, hypervisors are fundamental components of any virtualization effort. You
+can think of it as the operating system for virtualized systems. It can access all
+physical devices residing on a server. It can also access the memory and disk. It
+can control all aspects and parts of a virtual machine.
+20 February 2026
+212
+
+--- PAGE 5 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 213
+Virtual Machine, Guest Operating System,
+and  VMM (Virtual Machine Monitor)
+The Virtualization layer is the middleware between the 
+underlying hardware and virtual machines represented in the 
+system, also known as virtual machine monitor (VMM) or 
+hypervisor.
+
+--- PAGE 6 ---
+Virtual Machines
+VM technology allows multiple virtual machines to run on a 
+single physical machine.
+Hardware
+Virtual Machine Monitor (VMM) / Hypervisor
+Guest OS
+(Linux)
+Guest OS
+(NetBSD)
+Guest OS
+(Windows)
+VM
+VM
+VM
+App
+App
+App
+App
+App
+Xen
+VMWare
+UML
+Denali
+etc.
+20 February 2026
+214
+
+--- PAGE 7 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 215
+(Courtesy of VMWare, 2008)
+
+--- PAGE 8 ---
+Types of Hypervisors
+1)
+Bare metal, native or type I hypervisors
+
+These hypervisors run on the top of physical hardware of the system.
+Guest OS and applications run on the hypervisor.
+
+Example: Microsoft Hyper-V hypervisor, VMware ESX/ESXi, Oracle
+VM Server for x86, KVM, or Citrix XenServer
+
+A major advantage is that any problems in one virtual machine or guest
+operating system do not affect the other guest operating systems
+running on the hypervisor.
+20 February 2026
+216
+
+--- PAGE 9 ---
+2)
+Embedded, hosted or type II hypervisors
+
+These hypervisors run within a host OS. That means type- 2 hypervisor
+run as an application on the host OS.
+
+It is completely dependent on host Operating System for its operations
+
+While having a base operating system allows better specification of
+policies, any problems in the base operating system affects the entire
+system as well even if the hypervisor running above the base OS is
+secure.
+
+Example: Vmware Workstation, Microsoft Virtual PC, Oracle Virtual Box
+20 February 2026
+217
+
+--- PAGE 10 ---
+So, native hypervisors run directly on the hardware while a hosted hypervisor
+needs an operating system to do its work. Which one is better? It depends on
+what you're after.
+Bare metal hypervisors are faster and more efficient as they do not need to go
+through the operating system and other layers that usually make hosted
+hypervisors slower. Type I hypervisors are also more secure than type II
+hypervisors.
+Hosted hypervisors, on the other hand, are much easier to set up than bare
+metal hypervisors because you have an OS to work with. These are also
+compatible with a broad range of hardware.
+A hypervisor is a natural target for hackers because its designed control all the
+resources of the hardware while managing all the virtual machines residing on
+it. The bad news is that a hypervisor is vulnerable to a lot of malicious code,
+especially those coming from an unmanaged virtual machine.
+20 February 2026
+218
+
+--- PAGE 11 ---
+Virtualization Ranging from Hardware to 
+Applications in Five Abstraction Levels
+
+--- PAGE 12 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 220
+Virtualization at ISA (Instruction Set Architecture) level:
+ing a given ISA by the ISA of the host machine. 
+•
+e.g, MIPS binary code can run on an x-86-based host machine with the help 
+of ISA emulation. 
+•
+Typical systems: Bochs, Crusoe, Quemu, BIRD, Dynamo
+Advantage:
+•
+It can run a large amount of legacy binary codes written for various 
+processors on any given new hardware host machines
+•
+best application flexibility
+Shortcoming & limitation:
+•
+One source instruction may require tens or hundreds of native target 
+instructions to perform its function, which is relatively slow. 
+•
+V-ISA requires adding a processor-specific software translation layer in 
+the complier.
+
+--- PAGE 13 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 221
+Virtualization at Hardware Abstraction level:
+Virtualization is performed right on top of the hardware. 
+•
+It generates virtual hardware environments for VMs, and manages the 
+underlying hardware through virtualization. 
+•
+Typical systems: VMware, Virtual PC, Denali, Xen
+Advantage:
+•
+Has higher performance and good application isolation
+Shortcoming & limitation:
+•
+Very expensive to implement (complexity)
+
+--- PAGE 14 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 222
+Virtualization at Operating System (OS) level:
+It is an abstraction layer between traditional OS and user placations. 
+•
+This virtualization creates isolated containers on a single physical 
+server and the OS-instance to utilize the hardware and software in 
+datacenters. 
+•
+Typical systems: Jail / Virtual Environment / Ensim's VPS / FVM
+Advantage:
+•
+Has minimal starup/shutdown cost, low resource requirement, and high 
+scalability; 
+Shortcoming & limitation:
+•
+All VMs at the operating system level must have the same kind of guest 
+OS
+•
+Poor application flexibility and isolation.
+
+--- PAGE 15 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 223
+Virtualization at OS Level
+
+--- PAGE 16 ---
+VM v/s Containers
+Hypervisor-based virtualization technologies emulate the hardware; you
+can run any operating system on top of any other, Windows on Linux, or the
+other way around.
+Both the guest operating system and the host operating system run with their
+own kernel and the communication of the guest system with the actual
+hardware is done through an abstracted layer of the hypervisor.
+224
+
+--- PAGE 17 ---
+This approach usually provides a high level of isolation and security as all
+communication between the guest and host is through the hypervisor.
+This approach is also usually slower and incurs significant performance
+overhead due to the hardware emulation.
+Containers
+Containers are the products of operating system virtualization. They
+provide a lightweight virtual environment that groups and isolates a set
+of processes and resources such as memory, CPU, disk, etc., from the host
+and any other containers.
+The isolation guarantees that any processes inside the container cannot see
+any processes or resources outside the container.
+225
+
+--- PAGE 18 ---
+Containers can be OS containers and application containers.
+OS containers are virtual environments that share the kernel of the host 
+operating system but provide user space isolation. 
+Container technologies like LXC, OpenVZ, Linux VServer, BSD Jails and 
+Solaris zones are all suitable for creating OS containers.
+While OS containers are designed to run multiple processes and services, 
+application containers are designed to package and run a single service.
+Container technologies like Docker and Rocket are examples of application 
+containers.
+226
+
+--- PAGE 19 ---
+227
+
+--- PAGE 20 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 228
+Virtualization for Linux and Windows NT 
+Platforms
+
+--- PAGE 21 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 229
+
+--- PAGE 22 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 230
+Advantages of OS Extension for Virtualization 
+1. VMs at OS level has minimum startup/shutdown costs
+2. OS-level VM can easily synchronize with its environment 
+Disadvantage of OS Extension for Virtualization           
+All VMs  in the same OS container must have the same or similar 
+guest OS, which restrict application flexibility of different VMs on 
+the same physical machine.
+
+--- PAGE 23 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 231
+Library Support level:
+It creates execution environments for running alierather
+than creating VM to run the entire operating system. 
+• It is done by API call interception and remapping. 
+• Typical systems: Wine, WAB, LxRun , VisualMainWin
+Advantage:
+• It has very low implementation effort
+Shortcoming & limitation:
+• poor application flexibility and isolation
+
+--- PAGE 24 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 232
+Virtualization with Middleware/Library Support
+
+--- PAGE 25 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 233
+The vCUBE for Virtualization of GPGPU
+
+--- PAGE 26 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 234
+User-Application level:
+ualizes an application as a virtual machine. 
+• This layer sits as an application program on top of an operating 
+system and exports an abstraction of a VM that can run 
+programs written and compiled to a particular abstract machine 
+definition. 
+• Typical systems: JVM ,  NET CLI ,  Panot
+Advantage:
+• has the best application isolation
+Shortcoming & limitation:
+• low performance, low application flexibility and high 
+implementation complexity.
+
+--- PAGE 27 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 235
+More Xs mean higher merit
+
+--- PAGE 28 ---
+Fault Tolerance
+Fault Tolerance alludes to a methodology to system design that permits a
+system to keep performing actually when one of its parts falls flat or it can
+be defined as capacity of a system to react nimbly to an unexpected
+equipment or programming break down.
+If not fully operational, fault tolerance solutions may allow a system to
+continue operating at reduced capacity rather than shutting down completely
+following a failure
+Cloud is prone to faults and they can be of different types. Various fault
+tolerance techniques can be used at either task level or workflow level to
+resolve the faults
+20 February 2026
+236
+
+--- PAGE 29 ---
+Fault Tolerance Techniques
+1)
+Reactive fault tolerance
+Reactive fault tolerance techniques are used to reduce the impact of failures on
+a system when the failures have actually occurred. Techniques based on this
+policy are checkpoint/Restart and retry and so on.
+i.
+Check pointing/Restart-
+•
+The failed task is restarted from the recent checkpoint rather than from
+the beginning. It is an efficient technique for large applications.
+ii.
+Replication:
+•
+In order to make the execution succeed, various replicas of task are run
+on different resources until the whole replicated task is not crashed.
+HAProxy,
+Haddop
+and
+AmazonEc2
+are
+used
+for
+implementing
+replication.
+20 February 2026
+237
+
+--- PAGE 30 ---
+iii.
+Job migration:
+•
+On the occurrence of failure, the job is migrated to a new machine.
+HAProxy can be used for migrating the jobs to other machines.
+iii.
+Retry:
+• This task level technique is simplest among all. The user resubmits the task
+on the same cloud resource.
+iv.
+Task Resubmission:
+• The failed task is submitted again either to the same machine on which it
+was operating or to some other machine.
+20 February 2026
+238
+
+--- PAGE 31 ---
+2)
+Proactive Fault Tolerance: 
+• Proactive fault tolerance predicts the faults proactively and replace the suspected
+components by other working components thus avoiding recovery from faults
+and errors. Preemptive migration, software rejuvenation etc. follow this policy.
+i.
+Proactive Fault Tolerance using Preemptive Migration:
+• In this technique an application is constantly observed and analyzed. Preemptive
+migration of a task depends upon feed-back-loop control mechanism.
+ii.
+Software Rejuvenation:
+• It is a proactive approach to prevent or mitigate the occurrence of software
+failures caused by factors such as memory leaks, resource exhaustion, or
+degradation of system performance over time. The primary goal of software
+rejuvenation is to enhance the reliability and availability of a system by
+periodically restarting or refreshing its software components.
+20 February 2026
+239
+
+--- PAGE 32 ---
+Monolithic Vs. Microkernel 
+Hypervisor Architecture
+Both monolithic and microkernel architectures are associated with Type 1 
+hypervisors, but they host guests and allocate resources to support their 
+workloads in different ways. VMware uses a monolithic architecture and 
+Hyper-V uses a microkernel architecture.
+Microkernel: Its includes only basic and unchangeable functionality which 
+not change with time.
+Ex. Memory management, process management, processor scheduling
+Xen
+Monolithic: It includes all changeable and unchangeable functionality.
+Ex. Device driver, Memory management, process management, processor 
+scheduling.
+Vmware, ESX server
+240
+
+--- PAGE 33 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 241
+The XEN Architecture 
+
+--- PAGE 34 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 242
+The XEN Architecture 
+
+--- PAGE 35 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 243
+The XEN Architecture
+
+--- PAGE 36 ---
+Traditional CPU Level Classification
+Privileged and non-privileged instructions
+The instruction set is usually divided into two kinds of instructions, which
+are non-privileged and privileged instructions. Non-privileged does not
+change the value or state of shared resources.
+Shared resources include processor, memory, timer, and registers of special
+purposes. Non-privileged instructions include arithmetic instructions logic
+instructions, and so on.
+Privileged instructions are all used to access the value or state of shared
+resources including shutdown, set the timer, set the program counter, change
+the value of the relocation register and instructions associated with I/O
+Non-privileged instructions can be directly executed by VMM, while the
+privileged instructions require simulation execute.
+20 February 2026
+244
+
+--- PAGE 37 ---
+x86 Hardware Virtualization
+The x86 architecture offers four levels of privilege known as Ring 0, 1, 2
+and 3 to operating systems and applications to manage access to the
+computer hardware. While user level applications typically run in Ring 3,
+the operating system needs to have direct access to the memory and
+hardware and must execute its privileged instructions in Ring 0.
+20 February 2026
+245
+
+--- PAGE 38 ---
+Technique 1: Full Virtualization using 
+Binary Translation
+This approach relies on binary translation to trap (into the VMM) and to
+virtualize certain sensitive and non-virtualizable instructions with new
+sequences of instructions that have the intended effect on the virtual
+hardware. Meanwhile, user level code is directly executed on the processor
+for high performance virtualization.
+20 February 2026
+246
+
+--- PAGE 39 ---
+This combination of binary translation and direct execution provides Full
+Virtualization as the guest OS is completely decoupled from the underlying
+hardware by the virtualization layer.
+The guest OS is not aware it is being virtualized and requires no
+modification.
+The hypervisor translates all operating system instructions at run-time on
+the fly and caches the results for future use, while user level instructions run
+unmodified at native speed.
+VMware’s virtualization products such as VMWare ESXi and Microsoft
+Virtual Server are examples of full virtualization.
+20 February 2026
+247
+
+--- PAGE 40 ---
+The performance of full virtualization may not be ideal because it involves 
+binary translation at run-time, which is time-consuming and can incur a 
+large performance overhead. 
+Binary translation employs a code cache to store translated hot instructions 
+to improve performance, but it increases the cost of memory usage. 
+The performance of full virtualization on the x86 architecture is typically 
+80% to 97% that of the host machine.
+20 February 2026
+248
+
+--- PAGE 41 ---
+Technique 2: OS Assisted Virtualization 
+or Paravirtualization (PV)
+Paravirtualization is virtualization in which the guest operating system (the
+one being virtualized) is aware that it is a guest and accordingly has drivers
+that, instead of issuing hardware commands, simply issues commands
+directly to the host operating system. This will include things such as
+memory management as well.
+Paravirtualization
+involves
+modifying
+the
+OS
+kernel
+to
+replace
+nonvirtualizable instructions with hypercalls that communicate directly with
+the virtualization layer hypervisor.
+Paravirtualization refers to communication between the guest OS and the
+hypervisor to improve performance and efficiency.
+20 February 2026
+249
+
+--- PAGE 42 ---
+The hypervisor also provides hypercall interfaces for other critical kernel
+operations such as memory management, interrupt handling and time keeping.
+A para-virtualization hypervisor does not need large amounts of processing
+power to manage guest operating systems because of this, as each OS is already
+aware of the demands placed on the physical server.
+As paravirtualization cannot support unmodified operating systems (e.g.
+Windows 2000/XP), its compatibility and portability is poor.
+20 February 2026
+250
+
+--- PAGE 43 ---
+Technique 3: Hardware Assisted 
+Virtualization (HVM)
+Hardware Assisted Virtualization is a type of Full Virtualization where the
+microprocessor architecture has special instructions to aid the virtualization
+of hardware. These instructions might allow a virtual context to be setup so
+that the guest can execute privileged instructions directly on the processer,
+even though it is virtualized.
+Privileged and sensitive calls are set to automatically trap to the hypervisor
+and handled by hardware, removing the need for either binary translation or
+para-virtualization.
+20 February 2026
+251
+
+--- PAGE 44 ---
+Privileged and sensitive calls are set to automatically trap to the hypervisor
+and handled by hardware, removing the need for either binary translation or
+para-virtualization.
+20 February 2026
+252
+
+--- PAGE 45 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 253
+Hardware Support for Virtualization 
+in the Intel x86 Processor
+•
+For processor virtualization, Intel offers the VT-x or VT-i technique. VT-x adds a privileged mode 
+(VMX Root Mode) and some instructions to processors. This enhancement traps all sensitive 
+instructions in the VMM automatically. 
+•
+For memory virtualization, Intel offers the EPT, which translates the virtual address to the machine’s 
+physical addresses to improve performance. 
+•
+For I/O virtualization, Intel implements VT-d and VT-c to support.
+
+--- PAGE 46 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 254
+VMWare ESX Server for Para-
+Virtualization
+
+--- PAGE 47 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 255
+Major VMM and Hypervisor Providers 
+
+--- PAGE 48 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 256
+CPU Virtualization
+The critical instructions are divided into three categories: 
+• Privileged instructions, 
+• Privileged instructions execute in a privileged mode and will 
+be trapped if executed outside this mode. 
+• Control sensitive instructions, and 
+• Control-sensitive instructions attempt to change the 
+configuration of resources used. 
+• Behavior-sensitive instructions. 
+• Behavior-sensitive instructions have different behaviors 
+depending on the configuration of resources, including the 
+load and store operations over the virtual memory
+
+--- PAGE 49 ---
+x86 Hardware Virtualization
+20 February 2026
+257
+
+--- PAGE 50 ---
+A CPU architecture is virtualizable if it supports the ability to run the VM’s
+privileged and unprivileged instructions in the CPU’s user mode while the
+VMM runs in supervisor mode.
+When the privileged instructions including control- and behavior-sensitive
+instructions of a VM are executed, they are trapped in the VMM. In this
+case, the VMM acts as a unified mediator for hardware access from
+different VMs to guarantee the correctness and stability of the whole
+system.
+However, not all CPU architectures are virtualizable.
+RISC CPU architectures can be naturally virtualized because all control-
+and behavior-sensitive instructions are privileged instructions.
+On the contrary, x86 CPU architectures are not primarily designed to
+support virtualization.
+CPU Virtualization
+
+--- PAGE 51 ---
+Hardware-Assisted CPU Virtualization
+This technique attempts to simplify
+virtualization because full or para-
+virtualization is complicated.
+Intel and AMD add an additional
+mode
+called privilege
+mode level
+(some people call it Ring-1) to x86
+processors.
+Therefore, operating systems can still
+run at Ring 0 and the hypervisor can
+run at Ring -1.
+*All the privileged and sensitive instructions are trapped in the hypervisor automatically. This technique removes 
+the difficulty of implementing binary translation of full virtualization. It also lets the operating system run in VMs 
+without modification.
+Intel Hardware-Assisted CPU Virtualization
+
+--- PAGE 52 ---
+Memory Virtualization 
+In a traditional Operating system maintains mappings of virtual memory to
+machine memory using page tables, which is a one-stage mapping from
+virtual memory to machine memory.
+Virtual memory virtualization involves sharing the physical system memory
+in RAM and dynamically allocating it to the physical memory of the VMs
+Two-stage mapping process should be maintained by the guest OS and the
+VMM, virtual memory to physical memory and physical memory to
+machine memory.
+MMU virtualization should be supported, which is transparent to the guest
+OS. The guest OS continues to control the mapping of virtual addresses to
+the physical memory addresses of VMs
+
+--- PAGE 53 ---
+Two-level memory mapping procedure. 
+
+--- PAGE 54 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 262
+
+--- PAGE 55 ---
+I/O Virtualization
+I/O virtualization involves managing the routing of I/O 
+requests between virtual devices and the shared physical 
+hardware. 
+There are three ways to implement I/O virtualization: 
+
+full device emulation, 
+
+para-virtualization, and 
+
+direct I/O. 
+Full device emulation is the first approach for I/O 
+virtualization. Generally, this approach emulates well-
+known, real-world devices.
+
+--- PAGE 56 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 264
+
+--- PAGE 57 ---
+Copyright © 2012, Elsevier Inc. All rights reserved.
+1 - 265
+Conclusions on CPU, Memory  and I/O 
+Virtualization :
+
+CPU virtualization demands hardware-assisted traps of 
+sensitive instructions by the VMM
+
+Memory  virtualization demands special hardware  support 
+(shadow page tables by VMWare or extended page table by 
+Intel) to help translate virtual address into physical address 
+and machine memory in two stages. 
+
+I/O virtualization is the most difficult one to realize due to
+the complexity if I/O service routines and the emulation 
+needed  between the guest OS and host OS. 

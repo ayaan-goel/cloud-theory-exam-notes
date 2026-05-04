@@ -1,0 +1,996 @@
+--- PAGE 1 ---
+1
+Dr. Rajeev Kumar Gupta
+Assistant Professor
+Pandit Deendayal Energy University
+Gandhinagar, Gujarat 
+Cloud Computing (23CP316P)
+
+--- PAGE 2 ---
+Cluster Computing History
+The first inspiration for cluster computing was developed in the 1960s
+by IBM as an alternative of linking large mainframes to provide a
+more cost-effective form of commercial parallelism.
+Cluster computing did not gain momentum until the convergence of
+four important trends in the 1980s:
+high-performance microprocessors,
+high-speed networks
+standard tools for high-performance distributed computing.
+increasing need of computing power for computational science and
+commercial applications coupled with the high cost and low
+accessibility of traditional supercomputers.
+
+--- PAGE 3 ---
+Cluster Computing: Definition & 
+Components
+A cluster is a type of parallel or distributed computer system, which
+consists of a collection of interconnected stand-alone computers
+working together as a single integrated computing resource.
+
+--- PAGE 4 ---
+The clusters are generally connected through fast local area
+networks (LANs).
+In most circumstances, all of the nodes use the same
+hardware and the same operating system, although in some
+setups an be geographically distributed (but it is NOT called a true
+cluster).
+Different operating systems can be used on each computer,
+and/or different hardware (not recommended).
+75
+
+--- PAGE 5 ---
+Advantages
+The emergence of cluster platforms was driven by a number of
+academic projects, such as Beowulf, Berkeley NOW, and HPVM
+Advantages of Cluster Computing:
+Low-entry costs to access supercomputing-level performance,
+Incrementally upgradeable system,
+Open-source development platforms
+Vendor independence
+
+--- PAGE 6 ---
+Cluster Architecture
+
+--- PAGE 7 ---
+Cluster: Fast Interconnection 
+Technologies
+How we will select the fast interconnection technologies
+Compatibility with the cluster hardware
+Compatibility with the cluster OS
+Cost efficient
+Good performance (high bandwidth and low latency)
+Support for virtualization
+Number of nodes supported
+
+--- PAGE 8 ---
+Cluster: Interconnection Technologies
+
+--- PAGE 9 ---
+Single System Image (SSI)
+Represents the view of a distributed system as a single unified computing resource.
+Provides better usability for the users as it hides the complexities of the underlying
+distributed and heterogeneous nature of clusters from them.
+SSI can be established through one or several mechanisms implemented at various levels
+of abstraction in the cluster architecture: hardware, operating system, middleware, and
+applications
+
+--- PAGE 10 ---
+SSI at OS Level
+The operating system in each of the cluster nodes provides the
+fundamental system support for the combined operation of the
+cluster.
+The
+operating
+system
+provides
+services
+such
+as
+protection
+boundaries,
+process/thread
+coordination,
+inter-process
+communication, and device handling, thus creating a high-level
+software interface for user applications
+
+--- PAGE 11 ---
+Resource Management System (RMS) 
+Middleware
+A cluster resource management system (RMS) acts as a cluster
+middleware that implements the SSI for a cluster of machines.
+It enables users to execute jobs on the cluster without the need to
+understand the complexities of the underlying cluster architecture.
+A RMS manages the cluster through four major branches, namely:
+resource
+management,
+node
+monitor,
+job
+scheduling,
+and
+job
+management.
+
+--- PAGE 12 ---
+83
+
+--- PAGE 13 ---
+RMS Middleware
+
+--- PAGE 14 ---
+Cluster Programming Models
+Cluster computing programming models have traditionally been
+divided into categories based on the relationship of programs to the
+data the programs operate on
+The Single-Instruction, Single-Data (SISD) model defines the
+traditional von Neumann computer.
+Multiple-Instruction, Multiple-Data (MIMD) machines.
+Multiple-Instruction, Single Data (MISD) model.
+Single-Instruction, Multiple Data (SIMD) model.
+How they exploit a cluster’s inherent parallelism based on how they
+utilize the cluster's computational power.
+
+--- PAGE 15 ---
+Flynn’s Classification
+Cluster computing programming models have traditionally
+been divided into categories based on the relationship of
+programs to the data the programs operate on:
+Flynn's taxonomy is a categorization of forms of parallel
+computer architectures. 
+1)
+SISD Single Instruction, Single data
+2)
+SIMD 
+Single Instruction, Multiple data
+3)
+MISD Multiple Instructions, Single data
+4)
+MIMD
+Multiple Instructions, Multiple data
+86
+
+--- PAGE 16 ---
+Single-instruction, single-data (SISD) systems –
+An SISD computing system is a uniprocessor machine which is capable of
+executing a single instruction, operating on a single data stream.
+In SISD, machine instructions are processed in a sequential manner and
+computers adopting this model are popularly called sequential computers.
+87
+
+--- PAGE 17 ---
+Single-instruction, multiple-data (SIMD) systems –
+An SIMD system is a multiprocessor machine capable of executing the
+same instruction on all the CPUs but operating on different data streams.
+Machines based on an SIMD model are well suited to scientific computing
+since they involve lots of vector and matrix operations.
+88
+
+--- PAGE 18 ---
+Multiple-instruction, single-data (MISD) systems –
+An MISD computing system is a multiprocessor machine capable of
+executing different instructions on different PEs but all of them operating on
+the same dataset .
+Example Z = sin(x)+cos(x)+tan(x)
+89
+
+--- PAGE 19 ---
+Multiple-instruction, multiple-data (MIMD) systems –
+An MIMD system is a multiprocessor machine which is capable of
+executing multiple instructions on multiple data sets.
+Each PE in the MIMD model has separate instruction and data streams;
+therefore machines built using this model are capable to any kind of
+application.
+MIMD
+machines
+are
+broadly
+categorized
+into
+shared-memory
+MIMD and distributed-memory MIMD based on the way PEs are
+coupled to the main memory.
+90
+
+--- PAGE 20 ---
+Based on exploit a cluster’s inherent parallelism
+Cluster computing programming models can roughly be 
+divided in three categories  based on how they utilize the 
+cluster's computational power: 
+1. Serial Application with Implicit Parallelism:
+In this model, a serial (non-parallel) application benefits from the cluster's 
+parallelism without requiring explicit parallelization by the developer.
+The cluster operates as a subsystem that distributes tasks or data across 
+multiple nodes in the cluster and aggregates the results.
+Example: Database systems that run queries on partitioned data across 
+multiple nodes without modifying the query logic.
+
+--- PAGE 21 ---
+2. Explicit Parallelization Model:
+• In this model, the developer explicitly writes parallel code to leverage 
+the cluster's computational power.
+• The program is designed to perform tasks concurrently by dividing work 
+into independent units of computation.
+• Example: MPI (Message Passing Interface) or OpenMP, where the 
+developer manages data and task distribution.
+92
+3. SPPS (Serial Program, Parallel Subsystem):
+SPPS is a programming paradigm where many instances of a serial 
+program are distributed across the cluster.
+SPPS is classified as a MIMD (Multiple Instruction, Multiple Data) 
+system because each serial program instance can execute different 
+instructions independently.
+
+--- PAGE 22 ---
+Cluster Programming Models
+When many instances of a serial program operating in parallel,
+those instances must coordinate work through a shared cluster
+resource, such as distributed shared memory or a message
+passing infrastructure.
+The
+primitive
+operations
+that
+coordinate
+the
+work
+of
+concurrently executing serial programs on a cluster define a
+coordination language.
+A coordination language is often described in terms of an
+Application
+Programming
+Interface
+(API)
+to
+a
+parallel
+subsystem
+
+--- PAGE 23 ---
+94
+
+--- PAGE 24 ---
+Example: LINDA
+The Linda tuple-space system exploits distributed shared memory to facilitate the
+parallel execution of a serial program on a cluster.
+A tuple is a collection of ordered data items (similar to a database relation). A tuple
+space is a collection of tuples. For example, ("hello", 42, true) is a tuple.
+Linda defines primitive operations on a shared memory resource, allowing data
+items – “tuples” – to be written to that memory, read from shared memory, and
+deleted from shared memory.
+•
+Processes
+(client
+processes)
+do
+not
+communicate among themselves directly. A
+process
+posts
+one
+or
+more
+tuples
+on
+the tuple space and other processes respond
+to that by posting other tuples. This is a
+loosely-coupled model.
+
+--- PAGE 25 ---
+A serial process with access to the shared memory writes data items to
+memory, marking each item with an attribute indicating that that item
+requires processing.
+Another process awaiting newly arriving tuples removes such an item from
+the shared memory, performs computations on that data item, and deposits
+the results into the shared memory.
+The original submitter of the job then collects all the results from the tuple-
+space.
+Each process operating on a tuple-space is typically a serial program, and
+the Linda system facilitates the concurrent execution of many such program
+96
+
+--- PAGE 26 ---
+Example: JAVASPACES
+JavaSpaces
+is an object-oriented Linda system that takes advantage of Java’s
+platform-independent code execution and mobile code facility.
+A master node runs a JavaSpace process, providing a shared memory resource to other
+cluster nodes that act as workers.
+Mobile code allows not just data, but also code to move from one cluster node to
+another at runtime.
+When a worker removes a job request from the shared JavaSpace, the operating codes
+for that job dynamically download to that worker. The worker executes that
+downloaded code and places the output of that execution into the JavaSpace.
+JavaSpaces, therefore, facilitates the automatic runtime distribution of code to cluster
+nodes.
+JavaSpaces also provides optional transactional access to the shared memory resource,
+which is especially helpful in the case of very large clusters with frequent node
+failures
+
+--- PAGE 27 ---
+Example: Message Queue
+A
+message
+queue
+allows
+systems
+to
+exchange
+data
+(messages)
+asynchronously through a queue. Producers (senders) write messages to the
+queue,
+and
+consumers
+(receivers)
+read
+and
+process
+these
+messages
+independently.
+Examples of message queue systems: Rabbit MQ, Apache Kafka, ActiveMQ,
+Amazon SQS, Redis Streams
+Support for the load balancing.
+More reliable: In message queue messages are stored persistently (on disk or
+in memory), ensuring they are not lost even if the system crashes. Whereas
+JavaSpace relies on leases for entry lifetime; entries may be removed
+automatically when leases expire.
+
+--- PAGE 28 ---
+Types of Cluster Computing
+Computer clusters can generally be categorized as three types:
+1. Highly available or fail-over
+2. Load balancing
+3. High-performance computing
+There are a few important terms to remember when discussing the 
+robustness of a system:
+• Availability - the accessibility of a system or service over a period of
+time,
+• Resilience - how well a system recovers from failure
+• Fault tolerance - the ability of a system to continue providing a service
+in the event of a failure
+• Reliability - the probability that a system will function as expected
+• Redundancy - duplication of critical resources to improve system
+reliability
+99
+
+--- PAGE 29 ---
+1. High Availability (HA) and Failover Clusters
+These cluster models generate the availability of services and resources 
+in an uninterrupted technique using the system’s implicit redundancy.
+The basic term of Cluster is that if a node declines, then applications and 
+services can be made available to different nodes. 
+These methods of clusters deliver as the element for critical missions, 
+mails, documents, and application servers.
+100
+
+--- PAGE 30 ---
+2. Load-balancing clusters:
+Workload is distributed across multiple installed servers in 
+the cluster network.
+3. High-performance (HP) clusters:
+This computer networking tactic use supercomputers and 
+Cluster computing to resolve complex and highly 
+advanced computation problems.
+101
+
+--- PAGE 31 ---
+Application of Cluster Computing
+Applications that required high availability
+Applications that required scaling of machine
+Applications that required high performance
+Compute-intensive applications
+Environment science
+Grand Challenge application
+Fluid mechanics
+Ecosystem simulation
+Biomedical images
+Biomolecular
+
+--- PAGE 32 ---
+Case Study: Google Search Engine
+Google uses cluster computing to meet the huge quantity of worldwide
+search requests that comprise of a peak of thousands of queries per
+second.
+A single Google query needs to use at least tens of billions of
+processing cycles and access a few hundred megabytes of data to
+return satisfactory search result.
+Google uses cluster computing as its solution to the high demand of
+system resources since clusters have better price-performance ratios
+than alternative high-performance computing platforms and use less
+electrical power.
+Google focuses on 2 important design factors: reliability and request
+throughput.
+
+--- PAGE 33 ---
+Case Study: Google Search Engine
+Google is able to achieve reliability at the software level so that a
+reliable computing infrastructure can be constructed on clusters of
+15,000 commodity PCs distributed worldwide.
+The services for Google are also replicated across multiple machines
+in the clusters to provide the necessary availability.
+Google maximizes overall request throughput by performing parallel
+execution of individual search requests. This means that more search
+requests can be completed within a specific time interval.
+
+--- PAGE 34 ---
+Case Study: Google Search Engine
+A typical Google search consists of the following operations:
+1) An Internet user enters a query at the Google webpage.
+2) The web browser searches for the Internet Protocol (IP) address via the
+www.google.com Domain Name Server (DNS).
+3) Google uses a DNS-based load balancing system that maps the query to a
+cluster that is geographically nearest to the user so as to minimize network
+communication delay time. The IP address of the selected cluster is returned.
+4) The web browser then sends the search request in Hypertext Transport Protocol
+(HTTP) format to the selected cluster at the specified IP address.
+5) The selected cluster then processes the query locally.
+6) A hardware-based load balancer in the cluster monitors the available set of
+Google Web Servers (GWSs) in the cluster and distributes the requests evenly
+within the cluster.
+7) A GWS machine receives the request, coordinates the query execution and
+sends the search result back to the user’s browser.
+
+--- PAGE 35 ---
+Case Study: Google Search Engine
+The first phase of query execution involves index
+servers consulting an inverted index that match each
+query keyword to a matching list of documents.
+Relevance scores are also computed for matching
+documents so that the search result returned to the
+user is ordered by score.
+In the second phase, document servers fetch each
+document from disk to extract the title and the
+keyword-in-context portion of the document.
+In addition to the 2 phases, the GWS also activates the
+spell checker and the ad server.
+The spell checker verifies that the spelling of the query
+keywords is correct, while the ad server generate
+advertisements that relate to the query and may
+therefore interest the user
+
+--- PAGE 36 ---
+As a data center administrator, you are responsible for carrying out the 
+maintenance, operations, infrastructure design, and management. If a primary 
+computer system fails in the data center, elaborate the steps that must be 
+carried out to overcome the failure. 
+1. Detect and Acknowledge the Failure
+2. Failover Process: A load balancer redirects traffic to backup systems or a 
+secondary data center.
+3. Switch to Backup Systems
+4. Isolate the Failed System
+5. Diagnose the Issue and Repair or Replace Faulty Components
+6. Restore Data
+7. Test and Validate
+8. Reintegrate the System
+107
+Scenario 
+
+--- PAGE 37 ---
+Question:
+Your organization runs a high-availability online service. One of 
+the nodes in your cluster goes down during peak traffic hours. 
+How does the cluster ensure continued availability and minimal 
+service disruption?
+Answer:
+Cluster computing systems are designed with fault tolerance. Load
+balancers redirect traffic to healthy nodes, ensuring the service
+remains operational.
+Additionally, the cluster's management system (e.g., Kubernetes,
+Mesos) may detect the down node and spin up a replacement node
+or redistribute tasks to other nodes in the cluster.
+In databases, a replication strategy ensures that no data is lost.
+108
+
+--- PAGE 38 ---
+Question:
+A research team is running simulations for climate 
+modeling that require intensive computation and high 
+memory. The computations are too large for a single 
+machine. What cluster configuration would best suit this 
+need?
+Answer:
+A High-Performance Computing (HPC) cluster with 
+nodes connected via a high-speed interconnect (e.g., 
+InfiniBand) is ideal. 
+109
+
+--- PAGE 39 ---
+Question:
+An e-commerce company runs its website on a cluster to 
+ensure reliability during flash sales. How does the 
+cluster manage the distribution of incoming traffic to 
+prevent server overload?
+Answer:
+The cluster uses a load balancer to distribute incoming 
+requests evenly among the nodes.
+110
+
+--- PAGE 40 ---
+Grid Computing
+Grid computing is a form of distributed computing whereby a "super and
+virtual computer" is composed of a cluster of networked, loosely coupled
+computers, acting in concert to perform very large tasks.
+It is a decentralized computing because every node manages it’s resources
+independently.
+Grid computing is a computing infrastructure that combines computer
+resources spread over different geographical locations to achieve a common
+goal.
+All unused resources on multiple computers are pooled together and made
+available for a single task.
+Enable communities (“virtual organizations”) to share geographically
+distributed resources as they pursue common goals.
+111
+
+--- PAGE 41 ---
+112
+
+--- PAGE 42 ---
+113
+How Grid Computing Works
+1.Task Submission: A user submits a computational task or job to the grid network through the 
+control node. The task can be a complex calculation, data analysis, simulation, or other 
+computationally intensive work.
+2.Task Segmentation: The control node receives the submitted task and breaks it into smaller 
+subtasks. These subtasks are designed to be independent and can be executed in parallel.
+3.Subtask Assignment: The control node assigns each subtask to different provider nodes within the 
+grid network. The assignment is based on resource availability, capability, and workload balancing.
+4.Parallel Execution: Each provider node receives its assigned subtask and executes it in parallel 
+with others. The provider nodes work simultaneously on their respective subtasks using their local 
+computing resources.
+5.Communication and Coordination: During the execution phase, the provider nodes communicate 
+with each other and the control node. This communication enables them to share information about 
+the progress of their subtasks, exchange data, and synchronize their activities.
+6.Aggregation of Results: Once the provider nodes complete their subtasks, they return the results to 
+the control node. The control node collects and aggregates these results to obtain the final output of 
+the main task.
+
+--- PAGE 43 ---
+Cluster v/s Grid Computing
+114
+
+--- PAGE 44 ---
+Criteria for a Grid:
+Coordinates resources that are not subject to centralized control.
+Uses standard, open, general-purpose protocols and interfaces.
+Delivers nontrivial qualities of service.
+Reliability, Performance, Scalability, Security
+Benefits
+Exploit Underutilized resources
+Resource load  Balancing
+Virtualize resources across an enterprise
+Data Grids, Compute Grids
+Enable collaboration for virtual organizations
+
+--- PAGE 45 ---
+Grid Applications
+Data and computationally intensive applications:
+This
+technology
+has
+been
+applied
+to
+computationally-intensive
+scientific,
+mathematical,
+and
+academic
+problems
+like
+drug
+discovery,
+economic
+forecasting, seismic analysis back office data processing in support of e-
+commerce
+A chemist may utilize hundreds of processors to screen thousands of
+compounds per hour.
+Teams of engineers worldwide pool resources to analyze terabytes of structural 
+data.
+Meteorologists seek to visualize and analyze petabytes of climate data with 
+enormous computational demands.
+Resource sharing
+Computers, storage, sensors, networks, …
+Sharing always conditional: issues of trust, policy, negotiation, payment, …
+Coordinated problem solving
+distributed data analysis, computation, collaboration, …
+
+--- PAGE 46 ---
+Grid Topologies
+• Intragrid
+– Local grid within an organisation
+– Trust based on personal contracts
+• Extragrid
+– Resources of a consortium of organizations 
+connected through a (Virtual) Private Network
+– Trust based on Business to Business contracts
+• Intergrid
+– Global sharing of resources through the internet
+– Trust based on certification organizations (DigiCert, 
+GlobalSign)
+
+--- PAGE 47 ---
+118
+A Simple Grid is needed when we want to execute multiple independent 
+tasks efficiently using existing computers without complex coordination 
+or communication.
+
+--- PAGE 48 ---
+119
+Cluster – Real-Life Example
+University HPC Lab / Weather Forecasting Center
+•Many identical servers connected together
+•One large simulation (e.g., climate model) runs across all nodes
+•Nodes continuously communicate with each other
+Example uses:
+•Weather forecasting (ISRO, IMD)
+•Molecular simulation
+•AI model training (parallel processing)
+Simple Grid – Real-Life Example
+Department Computer Lab / Placement Coding Evaluation
+•30–50 lab PCs
+•Each PC runs different independent jobs
+•No need for machines to talk to each other
+Example uses:
+•Running student assignments
+•Batch processing (data cleaning, log analysis)
+
+--- PAGE 49 ---
+120
+
+--- PAGE 50 ---
+121
+
+--- PAGE 51 ---
+122
+
+--- PAGE 52 ---
+Computational Grid 
+Computational and data grids are two key components in grid 
+computing that play distinct roles.
+Definition: A computational grid focuses on distributing computational 
+tasks or workloads across a network of interconnected computers.
+“A computational grid is a hardware and software infrastructure that 
+provides consistent, and inexpensive access to high-end computational 
+capabilities.”
+Functionality: It allows the sharing of processing power to solve large-
+scale problems that require significant computational resources. Tasks are 
+divided into smaller sub-tasks, which are then distributed to different 
+nodes (computers) on the grid for parallel processing.
+
+--- PAGE 53 ---
+Computational Grid 
+However, compute grids are useful even if you don't need to split your
+computation - they help you improve overall scalability and fault-
+tolerance of your system by offloading your computations onto
+most available nodes.
+Ex. Mapreduce
+Key Features:
+Parallel Processing: Computational grids leverage parallel processing to 
+accelerate the execution of tasks by dividing them into smaller units that 
+can be processed simultaneously.
+Load Balancing: The grid system ensures an even distribution of 
+computational tasks among available resources, preventing overload on 
+specific nodes and optimizing overall performance.
+
+--- PAGE 54 ---
+Data Grid
+Definition: A data grid focuses on the management and distribution of large 
+amounts of data across a grid infrastructure.
+Functionality: It enables the sharing and access of data resources distributed 
+across the grid. Data grids are particularly useful when dealing with large 
+datasets that cannot be stored or processed on a single machine.
+Key Features:
+Data Replication: Data grids often use replication to ensure data 
+availability and fault tolerance. Multiple copies of data are stored across 
+different nodes, reducing the risk of data loss due to hardware failures.
+Data Access and Retrieval: Data grids provide mechanisms for 
+efficiently accessing and retrieving data from distributed storage 
+locations. This involves addressing challenges related to data transfer 
+speed and latency.
+Data Caching: Frequently accessed data can be cached locally on 
+nodes to reduce the need for repeated data transfers across the grid.
+
+--- PAGE 55 ---
+Data Grid is the storage component of a grid environment. Scientific
+and engineering applications require access to large amounts of data,
+and often this data is widely distributed. A data grid provides
+seamless access to the local or remote data required to complete
+compute intensive calculations.
+Example :
+Biomedical informatics Research Network (BIRN),
+Southern California Earthquake Center (SCEC).
+
+--- PAGE 56 ---
+Collaborative Grids:
+Collaborative grids emphasize enabling geographically distributed teams to
+work
+together
+seamlessly.
+These
+grids
+facilitate
+resource
+sharing,
+communication, and collaboration among individuals or groups working on a
+common project. Collaborative grids typically incorporate tools for shared
+document editing, video conferencing, data sharing, and workflow
+management. They are widely used in research collaborations, virtual
+organizations, and project-based environments.
+Desktop Grids:
+Desktop grids harness the idle computing power of individual computers
+within a network or organization. These grids leverage the processing
+capabilities of desktop machines during their idle periods. When a user’s
+computer is not actively being used, the grid software harnesses its
+computational power to perform distributed tasks. Desktop grids are popular
+for applications requiring massive parallel processing, such as scientific
+computations and large-scale simulations.
+127
+
+--- PAGE 57 ---
+Cloud Grids:
+Cloud grids combine the concepts of grid computing and cloud computing to
+offer scalable and on-demand computing resources. These grids leverage
+virtualization
+technologies
+to
+provide
+dynamic
+allocation
+and
+management
+of
+computing
+resources.
+Cloud
+grids
+offer
+scalability,
+flexibility, and cost-effectiveness by allowing users to scale up or down their
+resource allocation based on demand. They are widely used in industries
+ranging from e-commerce to scientific research.
+Service Grids:
+Service grids focus on providing and managing specific services across
+distributed resources. These grids provide a platform for deploying and
+accessing services like data storage, processing, software applications, and
+infrastructure.
+Service
+grids
+offer
+a
+standardized
+and
+interoperable
+environment for service-oriented architectures (SOA), enabling seamless
+integration and composition of services across organizational boundaries.
+128
+
+--- PAGE 58 ---
+Methods of Grid Computing
+1) Distributed Supercomputing
+2) High-Throughput Computing
+3) On-Demand Computing
+4) Data-Intensive Computing
+5) Collaborative Computing
+
+--- PAGE 59 ---
+Distributed Supercomputing
+Combining multiple high-capacity resources on a 
+computational grid into a single, virtual distributed 
+supercomputer.
+Tackle problems that cannot be solved on a single 
+system.
+
+--- PAGE 60 ---
+High-Throughput Computing
+Uses the grid to schedule large numbers of loosely coupled or 
+independent tasks, with the goal of putting unused processor 
+cycles to work.
+On-Demand Computing
+Uses grid capabilities to meet short-term requirements for 
+resources that are not locally accessible.
+Models real-time computing demands.
+
+--- PAGE 61 ---
+Collaborative Computing
+Concerned primarily with enabling and enhancing human-to-
+human interactions. 
+Applications are often structured in terms of a virtual shared space.
+Data-Intensive Computing
+The focus is on synthesizing new information from data that is 
+maintained in geographically distributed repositories, digital libraries, 
+and databases.
+Particularly useful for distributed data mining.
+
+--- PAGE 62 ---
+P2P Computing vs Grid Computing
+Both P2P and Grid computing involve the distributed use of resources,
+P2P networks are often more decentralized, with equal peers
+contributing resources voluntarily, while Grid computing typically
+involves
+a
+more
+centralized
+control
+structure
+for
+managing
+distributed resources in a coordinated fashion.
+P2P networks are often used for file sharing, distributed computing
+(such as SETI@home), and collaborative applications where peers
+contribute resources for a common goal. Grids are typically used for
+complex scientific, engineering, or business applications that
+require significant computing power and resources.
+Grid system deals with more complex, more powerful, more diverse
+and
+highly
+interconnected
+set
+of
+resources
+than
+P2P.
+
+--- PAGE 63 ---
+A Typical View of Grid Environment
+User
+Resource Broker
+Grid Resources
+Grid Information Service
+A User sends computation 
+or data intensive application 
+to Global Grids in order to 
+speed up the execution of 
+the application.
+A Resource Broker distribute the 
+jobs in an application to the Grid 
+resources based on user’s QoS 
+requirements and details of available 
+Grid resources for further executions. 
+Grid Resources (Cluster, PC, 
+Supercomputer, database, 
+instruments, etc.) in the Global 
+Grid execute the user jobs.
+Grid Information Service
+system collects the details of 
+the available Grid resources 
+and passes the information 
+to the resource broker.
+Computation result
+Grid application
+Computational jobs
+Details of  Grid resources
+Processed jobs
+1
+2
+3
+4
+
+--- PAGE 64 ---
+Grid Middleware
+Grid middleware is a software layer that sits between grid applications and 
+distributed resources (computers, storage, networks). It hides the complexity 
+of heterogeneous systems and enables users to run applications seamlessly on 
+available resources.
+Grids are typically managed by grid ware - a special type of middleware that 
+enable sharing and manage grid components based on user requirements and 
+resource attributes (e.g., capacity, performance)  
+Software that connects other software components or applications to provide 
+the following functions:  
+Run applications on suitable available resources
+– Brokering, Scheduling
+Provide uniform, high-level access to resources
+– Semantic interfaces
+– Web Services, Service Oriented Architectures
+Address inter-domain issues of security, policy, etc.
+– Federated Identities  
+Provide application-level status
+monitoring and control
+
+--- PAGE 65 ---
+Middlewares
+Globus – Chicago Univ
+Condor-G – Wisconsin Univ – High throughput 
+computing
+Legion – Virginia Univ – virtual workspaces-
+collaborative computing
+IBP – Internet back pane – Tennesse Univ –
+logistical networking
+NetSolve – solving scientific problems in 
+heterogeneous env – high throughput & data 
+intensive.
+
+--- PAGE 66 ---
+The Hourglass Model
+Focus on architecture issues
+Propose set of core services as basic 
+infrastructure
+Used to construct high-level, domain-
+specific solutions (diverse)
+Design principles
+Keep participation cost low (accessible and 
+easy to use and adapt)
+Enable local control (supports autonomy and 
+flexibility, allowing participants to customize 
+implementations to fit their needs while still adhering 
+to a shared core protocol.)
+Support for adaptation (adaptable to different 
+environments and use cases.)
+“IP hourglass” model
+Core
+services
+Diverse global services
+Local OS
+A p p l i c a t i o n s 
+
+--- PAGE 67 ---
+138
+
+--- PAGE 68 ---
+139
+In grid resource are assign statically whereas in cloud resource are assign
+dynamically.
+Resources are assigned from a pool of distributed systems, often manually or
+through configurations, to solve specific tasks.
+These resources do not adapt dynamically to changes in demand; adjustments
+often require manual intervention.
+
+--- PAGE 69 ---
+140
+
+--- PAGE 70 ---
+Layered Grid Architecture
+(By Analogy to Internet Architecture)
+Application
+Fabric
+“Controlling things locally”: Access 
+to, & control of, resources.
+Connectivity
+“Talking to things”: communication 
+(Internet protocols) & security.
+Resource
+“Sharing single resources”: 
+negotiating access, controlling use.
+Collective
+“Coordinating multiple resources”: 
+ubiquitous infrastructure services, 
+app-specific distributed services.
+Internet
+Transport
+Application
+Link
+Internet Protocol Architecture
+
+--- PAGE 71 ---
+We define Grid architecture in terms of a layered collection of
+protocols.
+Fabric layer includes the protocols and interfaces that provide access to
+the resources that are being shared, including computers, storage
+systems, datasets, programs, and networks. This layer is a logical view
+rather then a physical view.
+The connectivity layer defines core protocols required for Grid-
+specific network transactions.
+This layer includes the IP protocol
+stack (system level application protocols [e.g. DNS, RSVP, Routing],
+transport and internet layers), as well as core Grid security protocols
+for authentication and authorization.
+142
+
+--- PAGE 72 ---
+Resource layer defines protocols to initiate and control sharing of
+(local) resources. Services defined at this level are gatekeeper, GRIS,
+along with some user oriented application protocols from the Internet
+protocol suite, such as file-transfer.
+Collective layer defines protocols
+that provide system oriented
+capabilities that are expected to be wide scale in deployment and generic
+in function.
+This includes GIIS,
+bandwidth brokers, resource
+brokers
+Application layer defines protocols and services that are parochial in
+nature, targeted towards a specific application domain or class of
+applications.
+143

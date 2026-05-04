@@ -1,0 +1,572 @@
+--- PAGE 1 ---
+Grid Computing
+Grid computing is a form of distributed computing whereby a "super and
+virtual computer" is composed of a cluster of networked, loosely coupled
+computers, acting in concert to perform very large tasks.
+It is a decentralized computing because every node manages it’s resources
+independently.
+Grid computing is a computing infrastructure that combines computer
+resources spread over different geographical locations to achieve a common
+goal.
+All unused resources on multiple computers are pooled together and made
+available for a single task.
+Enable communities (“virtual organizations”) to share geographically
+distributed resources as they pursue common goals.
+61
+
+--- PAGE 2 ---
+Criteria for a Grid:
+Coordinates resources that are not subject to centralized control.
+Uses standard, open, general-purpose protocols and interfaces.
+Delivers nontrivial qualities of service.
+Reliability, Performance, Scalability, Security
+Benefits
+Exploit Underutilized resources
+Resource load  Balancing
+Virtualize resources across an enterprise
+Data Grids, Compute Grids
+Enable collaboration for virtual organizations
+
+--- PAGE 3 ---
+Grid Applications
+Data and computationally intensive applications:
+This
+technology
+has
+been
+applied
+to
+computationally-intensive
+scientific,
+mathematical,
+and
+academic
+problems
+like
+drug
+discovery,
+economic
+forecasting, seismic analysis back office data processing in support of e-
+commerce
+A chemist may utilize hundreds of processors to screen thousands of
+compounds per hour.
+Teams of engineers worldwide pool resources to analyze terabytes of structural 
+data.
+Meteorologists seek to visualize and analyze petabytes of climate data with 
+enormous computational demands.
+Resource sharing
+Computers, storage, sensors, networks, …
+Sharing always conditional: issues of trust, policy, negotiation, payment, …
+Coordinated problem solving
+distributed data analysis, computation, collaboration, …
+
+--- PAGE 4 ---
+Grid Topologies
+• Intragrid
+– Local grid within an organisation
+– Trust based on personal contracts
+• Extragrid
+– Resources of a consortium of organizations 
+connected through a (Virtual) Private Network
+– Trust based on Business to Business contracts
+• Intergrid
+– Global sharing of resources through the internet
+– Trust based on certification organizations
+
+--- PAGE 5 ---
+65
+
+--- PAGE 6 ---
+66
+
+--- PAGE 7 ---
+67
+
+--- PAGE 8 ---
+68
+
+--- PAGE 9 ---
+Computational Grid 
+Computational and data grids are two key components in grid computing that 
+play distinct roles.
+Definition: A computational grid focuses on distributing computational tasks or 
+workloads across a network of interconnected computers.
+Functionality: It allows the sharing of processing power to solve large-scale 
+problems that require significant computational resources. Tasks are divided into 
+smaller sub-tasks, which are then distributed to different nodes (computers) on 
+the grid for parallel processing.
+Key Features:
+Parallel Processing: Computational grids leverage parallel processing to 
+accelerate the execution of tasks by dividing them into smaller units that 
+can be processed simultaneously.
+Load Balancing: The grid system ensures an even distribution of 
+computational tasks among available resources, preventing overload on 
+specific nodes and optimizing overall performance.
+
+--- PAGE 10 ---
+Computational Grid 
+However, compute grids are useful even if you don't need to split your
+computation - they help you improve overall scalability and fault-
+tolerance of your system by offloading your computations onto
+most available nodes.
+Ex. Mapreduce
+“A
+computational
+grid
+is
+a
+hardware
+and
+software
+infrastructure
+that
+provides
+dependable,
+consistent,
+and
+inexpensive access to high-end computational capabilities.”
+
+--- PAGE 11 ---
+Data Grid
+Definition: A data grid focuses on the management and distribution of large 
+amounts of data across a grid infrastructure.
+Functionality: It enables the sharing and access of data resources distributed 
+across the grid. Data grids are particularly useful when dealing with large 
+datasets that cannot be stored or processed on a single machine.
+Key Features:
+Data Replication: Data grids often use replication to ensure data 
+availability and fault tolerance. Multiple copies of data are stored across 
+different nodes, reducing the risk of data loss due to hardware failures.
+Data Access and Retrieval: Data grids provide mechanisms for 
+efficiently accessing and retrieving data from distributed storage 
+locations. This involves addressing challenges related to data transfer 
+speed and latency.
+Data Caching: Frequently accessed data can be cached locally on 
+nodes to reduce the need for repeated data transfers across the grid.
+
+--- PAGE 12 ---
+Data Grid is the storage component of a grid environment. Scientific
+and engineering applications require access to large amounts of data,
+and often this data is widely distributed. A data grid provides
+seamless access to the local or remote data required to complete
+compute intensive calculations.
+Example :
+Biomedical informatics Research Network (BIRN),
+Southern California earthquake Center (SCEC).
+
+--- PAGE 13 ---
+Methods of Grid Computing
+1) Distributed Supercomputing
+2) High-Throughput Computing
+3) On-Demand Computing
+4) Data-Intensive Computing
+5) Collaborative Computing
+6) Logistical Networking
+
+--- PAGE 14 ---
+Distributed Supercomputing
+Combining multiple high-capacity resources on a 
+computational grid into a single, virtual distributed 
+supercomputer.
+Tackle problems that cannot be solved on a single 
+system.
+
+--- PAGE 15 ---
+High-Throughput Computing
+Uses the grid to schedule large numbers of loosely coupled or 
+independent tasks, with the goal of putting unused processor 
+cycles to work.
+On-Demand Computing
+Uses grid capabilities to meet short-term requirements for 
+resources that are not locally accessible.
+Models real-time computing demands.
+
+--- PAGE 16 ---
+Collaborative Computing
+Concerned primarily with enabling and enhancing human-to-
+human interactions. 
+Applications are often structured in terms of a virtual shared space.
+Data-Intensive Computing
+The focus is on synthesizing new information from data that is 
+maintained in geographically distributed repositories, digital libraries, 
+and databases.
+Particularly useful for distributed data mining.
+
+--- PAGE 17 ---
+Logistical Networking
+Logistical networks focus on exposing storage resources
+inside networks by optimizing the global scheduling of data
+transport, and data storage.
+Contrasts
+with
+traditional
+networking,
+which
+does
+not
+explicitly model storage resources in the network.
+high-level services for Grid applications
+Called "logistical" because of the analogy it bears with the
+systems of warehouses, depots, and distribution channels.
+
+--- PAGE 18 ---
+P2P Computing vs Grid Computing
+Both P2P and Grid computing involve the distributed use of resources,
+P2P networks are often more decentralized, with equal peers
+contributing resources voluntarily, while Grid computing typically
+involves
+a
+more
+centralized
+control
+structure
+for
+managing
+distributed resources in a coordinated fashion.
+P2P networks are often used for file sharing, distributed computing
+(such as SETI@home), and collaborative applications where peers
+contribute resources for a common goal. Grids are typically used for
+complex scientific, engineering, or business applications that
+require significant computing power and resources.
+Grid system deals with more complex, more powerful, more diverse
+and
+highly
+interconnected
+set
+of
+resources
+than
+P2P.
+
+--- PAGE 19 ---
+A Typical View of Grid Environment
+User
+Resource Broker
+Grid Resources
+Grid Information Service
+A User sends computation 
+or data intensive application 
+to Global Grids in order to 
+speed up the execution of 
+the application.
+A Resource Broker distribute the 
+jobs in an application to the Grid 
+resources based on user’s QoS 
+requirements and details of available 
+Grid resources for further executions. 
+Grid Resources (Cluster, PC, 
+Supercomputer, database, 
+instruments, etc.) in the Global 
+Grid execute the user jobs.
+Grid Information Service
+system collects the details of 
+the available Grid resources 
+and passes the information 
+to the resource broker.
+Computation result
+Grid application
+Computational jobs
+Details of  Grid resources
+Processed jobs
+1
+2
+3
+4
+
+--- PAGE 20 ---
+Grid Middleware
+Grids are typically managed by grid ware -
+a special type of middleware that enable sharing and manage 
+grid components based on user requirements and resource 
+attributes (e.g., capacity, performance)  
+Software that connects other software components or 
+applications to provide the following functions:  
+Run applications on suitable available resources
+– Brokering, Scheduling
+Provide uniform, high-level access to resources
+– Semantic interfaces
+– Web Services, Service Oriented Architectures
+Address inter-domain issues of security, policy, etc.
+– Federated Identities  
+Provide application-level status
+monitoring and control
+
+--- PAGE 21 ---
+Middlewares
+Globus – Chicago Univ
+Condor – Wisconsin Univ – High throughput 
+computing
+Legion – Virginia Univ – virtual workspaces-
+collaborative computing
+IBP – Internet back pane – Tennesse Univ –
+logistical networking
+NetSolve – solving scientific problems in 
+heterogeneous env – high throughput & data 
+intensive.
+
+--- PAGE 22 ---
+The Hourglass Model
+Focus on architecture issues
+Propose set of core services as 
+basic infrastructure
+Used to construct high-level, 
+domain-specific solutions 
+(diverse)
+Design principles
+Keep participation cost low
+Enable local control
+Support for adaptation
+“IP hourglass” model
+Diverse global services
+Core
+services
+Local OS
+A p p l i c a t i o n s 
+
+--- PAGE 23 ---
+83
+
+--- PAGE 24 ---
+84
+
+--- PAGE 25 ---
+85
+
+--- PAGE 26 ---
+Layered Grid Architecture
+(By Analogy to Internet Architecture)
+Application
+Fabric
+“Controlling things locally”: Access 
+to, & control of, resources.
+Connectivity
+“Talking to things”: communication 
+(Internet protocols) & security.
+Resource
+“Sharing single resources”: 
+negotiating access, controlling use.
+Collective
+“Coordinating multiple resources”: 
+ubiquitous infrastructure services, 
+app-specific distributed services.
+Internet
+Transport
+Application
+Link
+Internet Protocol Architecture
+
+--- PAGE 27 ---
+We define Grid architecture in terms of a layered collection of
+protocols.
+Fabric layer includes the protocols and interfaces that provide access to
+the resources that are being shared, including computers, storage
+systems, datasets, programs, and networks. This layer is a logical view
+rather then a physical view. For example, the view of a cluster with a
+local resource manager is defined by the local resource manger, and not
+the cluster hardware. Likewise, the fabric provided by a storage system
+is defined by the file system that is available on that system, not the raw
+disk or tapes.
+The connectivity layer defines core protocols required for Grid-specific
+network transactions. This layer includes the IP protocol stack (system
+level application protocols [e.g. DNS, RSVP, Routing], transport and
+internet layers), as well as core Grid security protocols for authentication
+and authorization.
+87
+
+--- PAGE 28 ---
+Resource layer defines protocols to initiate and control sharing of (local)
+resources.
+Services defined at this level are gatekeeper, GRIS, along
+with some user oriented application protocols from the Internet protocol
+suite, such as file-transfer.
+Collective layer defines protocols
+that provide system oriented
+capabilities that are expected to be wide scale in deployment and generic
+in function.
+This includes GIIS,
+bandwidth brokers, resource
+brokers
+Application layer defines protocols and services that are parochial in
+nature, targeted towards a specific application domain or class of
+applications.
+88
+
+--- PAGE 29 ---
+Scavenging Grid
+89
+While similar to computational grids, CPU scavenging grids have many regular computers.
+The term scavenging describes the process of searching for available computing
+resources in a network of regular computers.
+While other network users access the computers for non-grid–related tasks, the grid software
+uses these nodes when they are free. The scavenging grid is also known as CPU scavenging
+or cycle scavenging.
+
+--- PAGE 30 ---
+Open Grid Services Architecture (OGSA)
+OGSA is a standard and open architecture for Grid systems, which
+was designed by academia and the industry.
+OGSA is based on fundamental concepts and technologies from Grid
+computing and Web Services.
+OGSA defines a core set of standard service interfaces with their
+associated semantics for purposes such as state management, fault
+management, and service creation and management.
+It defines a set of rules that make up a grid service.
+It aims to define a common, standard, and open architecture for grid-
+based applications.
+It is an architecture designed for building and managing distributed
+computing environments.
+90
+
+--- PAGE 31 ---
+Features of OGSA
+• OGSA is built on ‘Service-Oriented Architecture’ principles which
+means that it provides a way to access and use services distributed
+across a network.
+• In OGSA each service is designed to perform a specific function and
+services which can be combined to create more complex applications.
+• It is specifically designed for grid computing which involves sharing
+computing resources across a network. OGSA provides a way to manage
+these resources and ensure that they are used efficiently.
+91
+
+--- PAGE 32 ---
+What does OGSA do?
+• OGSA is based on a service-oriented architecture where Grid resources
+are exposed as services that can be accessed and combined to create
+higher-level applications.
+• OGSA provides a secure environment for sharing resources and
+executing applications, with support for authentication, authorization,
+and encryption.
+•
+OGSA defines standard interfaces and protocols for managing
+resources,
+publishing
+and
+discovering
+services,
+and
+executing
+distributed applications.
+92
+
+--- PAGE 33 ---
+Open Grid Services Infrastructure 
+(OGSI)
+OGSI stands for Open Grid Services Infrastructure which is a
+specification that defines a set of interfaces and protocols for
+building grid services.
+• It provides an infrastructure layer for the Open Grid Services
+Architecture.
+• OGSI is based on web services technologies, such as SOAP (Simple
+Object Access Protocol) and WSDL (Web Services Description
+Language).
+• It is designed to provide a standard way to build and manage grid
+services.
+• It is based on WSRF (Web Services Resources Framework).
+93
+
+--- PAGE 34 ---
+What does OGSI do?
+• OGSI provides a standardized programming model for building Grid
+services. which allows developers to create powerful and scalable
+distributed computing environments.
+• By providing a consistent set of interfaces and protocols for managing
+Grid resources, OGSI helps to simplify the development, deployment,
+and management of Grid applications.
+Example
+• OGSA is the blueprint that the architect creates to show how the
+building will look.
+• OGSI is the structural design that the engineer creates to support the
+architect’s vision for the building.
+94
+
+--- PAGE 35 ---
+Simulation tools
+GridSim – job scheduling
+SimGrid – single client multiserver scheduling
+Bricks – scheduling
+GangSim- Ganglia VO
+OptoSim – Data Grid Simulations
+G3S – Grid Security services Simulator – security services
+
+--- PAGE 36 ---
+Simulation tool
+GridSim is a Java-based toolkit for modeling, and
+simulation of distributed resource management and
+scheduling for conventional Grid environment.
+GridSim is based on SimJava, a general purpose
+discrete-event simulation package implemented in
+Java.
+All components in GridSim communicate with each
+other through message passing operations defined by
+SimJava.
+
+--- PAGE 37 ---
+Salient features of the GridSim
+It allows modeling of heterogeneous types of resources.
+Resources can be modeled operating under space- or time-shared
+mode.
+Resource capability can be defined (in the form of MIPS (Million
+Instructions Per Second) benchmark.
+Resources can be located in any time zone.
+Weekends and holidays can be mapped depending on resource’s
+local time to model non-Grid (local) workload.
+Resources can be booked for advance reservation.
+Applications with different parallel application models can be
+simulated.
+
+--- PAGE 38 ---
+Salient features of the GridSim
+Application tasks can be heterogeneous and they can be CPU or I/O
+intensive.
+There is no limit on the number of application jobs that can be
+submitted to a resource.
+Multiple user entities can submit tasks for execution simultaneously
+in the same resource, which may be time-shared or space-shared.
+This feature helps in building schedulers that can use different
+market-driven economic models for selecting services competitively.
+Network speed between resources can be specified.
+It supports simulation of both static and dynamic schedulers.
+Statistics of all or selected operations can be recorded and they can
+be analyzed using GridSim statistics analysis methods.
+
+--- PAGE 39 ---
+A Modular Architecture for GridSim Platform and Components. 
+
+--- PAGE 40 ---
+GridSim’s higher level operation can be summarized in four distinct
+operational steps.
+The first step is to identify and create Grid resources. These resources
+could be of different sizes and configurations and are created in relation
+to the experiment to be carried out.
+The next step is the creation of an application to use these resources.
+These applications are defined as a collection of “Gridlets” or Grid jobs
+that are created.
+The third step is the creation of the Grid user, which is the entity that
+interacts with the broker. This interaction leads to the coordination of the
+scheduling requirements for the simulation experiment.
+The final step is the entity responsible for allocating resources to the
+jobs scheduled in the experiment
+100
+
+--- PAGE 41 ---
+Globus Toolkit
+101
+
+--- PAGE 42 ---
+102
+
+--- PAGE 43 ---
+Functional Modules of Globus for Core 
+Services
+103
+
+--- PAGE 44 ---
+Client Globus Interaction
+104
+
+--- PAGE 45 ---
+105
+
+--- PAGE 46 ---
+106

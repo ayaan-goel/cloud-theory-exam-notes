@@ -1,0 +1,467 @@
+--- PAGE 1 ---
+1
+Dr. Rajeev Kumar Gupta
+Assistant Professor
+Pandit Deendayal Energy University
+Gandhinagar, Gujarat 
+Cloud Computing (23CP316P)
+
+--- PAGE 2 ---
+Scenario:
+A leading research organization is conducting a project to simulate climate
+changes over the next 50 years. This simulation involves processing petabytes
+of data from multiple sources, including satellite data, oceanic readings, and
+weather station data from around the globe. The researchers are scattered
+across various countries and require access to computational resources at
+different times. Each team has its own data storage and computing
+infrastructure, and the project needs to ensure effective resource sharing
+without physically centralizing the infrastructure.
+The organization currently uses a cluster computing setup, but they are facing
+several challenges:
+1. The cluster is location-specific, limiting access for international teams.
+2. The centralized nature of the cluster creates bottlenecks for resource
+allocation and redundancy.
+3. Teams need the ability to use their local resources in conjunction with
+external resources seamlessly.
+144
+
+--- PAGE 3 ---
+Questions:
+1. What challenges in this scenario make grid computing more suitable 
+than cluster computing?
+2. Could there be scenarios where cluster computing is still more 
+advantageous in this context? Why or why not?
+145
+1. What challenges in this scenario make grid computing more suitable 
+than cluster computing?
+1.
+Geographical Dispersion
+2.
+Resource Heterogeneity
+3.
+Decentralized Collaboration
+4.
+Dynamic Workload Distribution
+
+--- PAGE 4 ---
+2. Could there be scenarios where cluster computing is still more 
+advantageous in this context? Why or why not?
+Yes, cluster computing can still be advantageous in certain scenarios:
+1. Tightly Coupled Applications: For tasks requiring low latency and high 
+inter-process communication (e.g., real-time simulations), cluster computing 
+is more efficient due to its centralized and homogeneous architecture.
+2. Single Location Projects: If the entire workload is confined to a single site, 
+cluster computing offers simpler management and faster performance.
+3. Lower Complexity: Cluster computing setups are less complex to 
+implement and maintain compared to grid computing, making them suitable 
+for smaller-scale projects.
+4. Cost Considerations: Setting up a grid computing network involves higher 
+initial costs for middleware, security, and infrastructure integration. Cluster 
+computing may be more cost-effective for localized needs.
+146
+
+--- PAGE 5 ---
+Scavenging Grid
+147
+While similar to computational grids, CPU scavenging grids have many regular computers.
+The term scavenging describes the process of searching for available computing
+resources in a network of regular computers.
+While other network users access the computers for non-grid–related tasks, the grid software
+uses these nodes when they are free. The scavenging grid is also known as CPU scavenging
+or cycle scavenging.
+
+--- PAGE 6 ---
+Open Grid Services Architecture (OGSA)
+OGSA is a standard and open architecture for Grid systems, which was designed by
+academia and the industry.
+OGSA is based on fundamental concepts and technologies from Grid toolkit and
+Web Services.
+It provides a set of guidelines and standards for building and integrating grid
+computing systems and services. OGSA aims to standardize the architecture for
+distributed computing environments by leveraging Web Services to ensure
+interoperability, scalability, and resource sharing across diverse systems.
+It defines a set of rules that make up a grid service.
+It aims to define a common, standard, and open architecture for grid-based
+applications.
+It is an architecture designed for building and managing distributed computing
+environments.
+148
+
+--- PAGE 7 ---
+Features of OGSA
+• OGSA is built on ‘Service-Oriented Architecture’ principles which
+means that it provides a way to access and use services distributed
+across a network.
+• In OGSA each service is designed to perform a specific function and
+services which can be combined to create more complex applications.
+• It is specifically designed for grid computing which involves sharing
+computing resources across a network. OGSA provides a way to manage
+these resources and ensure that they are used efficiently.
+149
+
+--- PAGE 8 ---
+What does OGSA do?
+• OGSA is based on a service-oriented architecture where Grid resources
+are exposed as services that can be accessed and combined to create
+higher-level applications.
+• OGSA provides a secure environment for sharing resources and
+executing applications, with support for authentication, authorization,
+and encryption.
+• OGSA defines
+standard
+interfaces
+and
+protocols
+for
+managing
+resources,
+publishing
+and
+discovering
+services,
+and
+executing
+distributed applications.
+150
+
+--- PAGE 9 ---
+Open Grid Services Infrastructure 
+(OGSI)
+OGSI stands for Open Grid Services Infrastructure which is a specification
+that defines the implementation of grid services as described in OGSA. It
+extends Web Services to include features required for grid computing, such
+as stateful services and lifecycle management.
+• It provides an infrastructure layer for the Open Grid Services
+Architecture.
+• OGSI is based on web services technologies, such as SOAP (Simple
+Object Access Protocol) and WSDL (Web Services Description
+Language).
+• It is designed to provide a standard way to build and manage grid
+services.
+151
+
+--- PAGE 10 ---
+What does OGSI do?
+• OGSI provides a standardized programming model for building Grid
+services. which allows developers to create powerful and scalable
+distributed computing environments.
+• By providing a consistent set of interfaces and protocols for managing
+Grid resources, OGSI helps to simplify the development, deployment,
+and management of Grid applications.
+Example
+• OGSA is the blueprint that the architect creates to show how the
+building will look.
+• OGSI is the structural design that the engineer creates to support the
+architect’s vision for the building.
+152
+
+--- PAGE 11 ---
+A cluster uses two networks to connect its nodes. One node is designated as the
+master node. Each node has a heartbeat daemon that periodically (every 10 seconds)
+sends a heartbeat message to the master node through both networks. The master
+node will detect a failure if it does not receive messages for a beat (10 seconds) from
+a node and will make the following diagnoses:
+A node’s connection to one of the two networks failed if the master receives a heartbeat
+from the node through one network but not the other.
+The node failed if the master does not receive a heartbeat through either network. It is
+assumed that the chance of both networks failing at the same time is negligible.
+Analyze the following Case-Study and state challenges/issues in this scenario.
+153
+Challenge: Heartbeat messages rely on a fixed timeout (10 seconds). High 
+network latency or transient congestion could delay heartbeat messages, 
+leading to false failure detection.
+Issue: A node may be incorrectly diagnosed as failed due to network delays 
+rather than actual failures.
+Scenario:
+
+--- PAGE 12 ---
+Challenge: If one network fails intermittently or exhibits partial
+connectivity, the master node might diagnose a "connection failure" rather
+than identifying a broader issue in the network.
+Issue: Diagnosing partial network failures can lead to unnecessary failover
+actions or resource reallocation
+Challenge: Single Point of Failure (Master Node). The master node is
+critical for receiving and interpreting heartbeat messages.
+Issue: If the master node fails or experiences high load, the entire cluster's
+failure detection mechanism is compromised. This creates a single point of
+failure (SPOF).
+154
+
+--- PAGE 13 ---
+Challenge: Dependence on Static Timeout. The 10-second timeout may
+not adapt to varying network conditions or workloads.
+Issue: A fixed timeout might be too short under high load or too long to
+provide timely failure detection, leading to inefficiency or reduced
+responsiveness.
+Challenge: Scalability Concerns. As the cluster size grows, the master
+node must process heartbeats from an increasing number of nodes.
+Issue: The master could become a bottleneck due to the increased heartbeat
+traffic, causing delays in failure detection.
+155
+
+--- PAGE 14 ---
+Scenario:
+A node in the grid fails while executing a critical job, but the grid lacks 
+automatic failure recovery mechanisms.
+Question:
+What actions would you take to ensure the job's completion, and how can you 
+prevent similar disruptions in the future?
+Immediate Action: 
+
+Identify the Failed Node & Impact
+
+Check logs, system alerts, or monitoring tools to pinpoint the failure.
+
+Determine whether partial job progress is recoverable.
+
+Assess whether other nodes are affected.
+
+Manually Reassign the Job
+
+Restart the job on another available node.
+
+If possible, resume from the last checkpoint instead of restarting.
+
+Allocate additional resources if the workload is heavy.
+
+Recover Data (If Needed)
+
+If the job writes to a database or file system, ensure no data corruption.
+
+Restore from backup if necessary.
+
+Monitor Execution
+
+Keep track of the re-executed job to ensure it completes without further issues.
+156
+
+--- PAGE 15 ---
+Preventing Future Disruptions
+1. Implement Failure Detection & Alerts
+Use monitoring tools (e.g. Nagios, Zabbix ) to detect failures early.
+Set up automated alerts via email, Slack, or PagerDuty.
+2. Enable Checkpointing & Job Persistence
+Configure checkpointing so jobs can resume from the last successful state
+Use persistent storage for job state to prevent data loss.
+3. Introduce Redundancy & Load Balancing
+Distribute jobs across multiple nodes to reduce single points of failure.
+Implement load balancing so tasks can be shifted dynamically.
+4. Test & Simulate Failures
+Regularly conduct failure drills
+Simulate node failures and validate recovery processes.
+157
+
+--- PAGE 16 ---
+Simulation tools
+GridSim – job scheduling
+SimGrid – single client multiserver scheduling
+Bricks – scheduling
+GangSim- resource management and scheduling policies 
+OptoSim – Data Grid Simulations
+G3S (Grid Security Services Simulator) – security services
+
+--- PAGE 17 ---
+Simulation tool
+GridSim is a Java-based toolkit for modeling, and
+simulation of distributed resource management and
+scheduling for conventional Grid environment.
+GridSim is based on SimJava, a general purpose
+discrete-event simulation package implemented in
+Java.
+Providing
+a
+simplified
+and
+user-friendly
+interface
+for
+developing
+and
+simulating
+grid
+computing environments.
+All components in GridSim communicate with each
+other through message passing operations defined by
+SimJava.
+
+--- PAGE 18 ---
+A Modular Architecture for GridSim Platform and Components. 
+
+--- PAGE 19 ---
+161
+
+--- PAGE 20 ---
+Salient features of the GridSim
+It allows modeling of heterogeneous types of resources.
+Resources can be modeled operating under space- or time-shared
+mode.
+Resource capability can be defined (in the form of MIPS (Million
+Instructions Per Second) benchmark.
+Resources can be located in any time zone.
+Weekends and holidays can be mapped depending on resource’s
+local time to model non-Grid (local) workload.
+Resources can be booked for advance reservation.
+Applications with different parallel application models can be
+simulated.
+
+--- PAGE 21 ---
+Salient features of the GridSim    contd..
+Application tasks can be heterogeneous and they can be CPU or I/O
+intensive.
+There is no limit on the number of application jobs that can be
+submitted to a resource.
+Multiple user entities can submit tasks for execution simultaneously
+in the same resource, which may be time-shared or space-shared.
+This feature helps in building schedulers that can use different
+market-driven economic models for selecting services competitively.
+Network speed between resources can be specified.
+It supports simulation of both static and dynamic schedulers.
+Statistics of all or selected operations can be recorded and they can
+be analyzed using GridSim statistics analysis methods.
+
+--- PAGE 22 ---
+GridSim’s higher level operation can be summarized in four distinct
+operational steps.
+The first step is to identify and create Grid resources. These resources
+could be of different sizes and configurations and are created in relation
+to the experiment to be carried out.
+The next step is the creation of an application to use these resources.
+These applications are defined as a collection of “Gridlets” or Grid jobs
+that are created.
+The third step is the creation of the Grid user, which is the entity that
+interacts with the broker. This interaction leads to the coordination of the
+scheduling requirements for the simulation experiment.
+The final step is the entity responsible for allocating resources to the
+jobs scheduled in the experiment
+164
+
+--- PAGE 23 ---
+Globus Toolkit
+165
+
+--- PAGE 24 ---
+166
+
+--- PAGE 25 ---
+Functional Modules of Globus for Core 
+Services
+167
+
+--- PAGE 26 ---
+Client Globus Interaction
+168
+
+--- PAGE 27 ---
+169
+
+--- PAGE 28 ---
+170
+
+--- PAGE 29 ---
+GARUDA 
+GARUDA is India’s national Grid computing initiative, designed to
+provide
+seamless
+access
+to
+high-performance
+computing
+(HPC)
+resources distributed across the country.
+Initiated in November 2004 by the Department of IT, Government of India
+and Implemented by C-DAC
+It enables researchers, scientists, and engineers to collaboratively use
+geographically distributed computing, storage, and data resources as a
+single virtual system.
+GRAUDA connected 45 national research and academic institution spread
+across 17 cities in India.
+171
+
+--- PAGE 30 ---
+172
+
+--- PAGE 31 ---
+173
+Garuda Component Architecture
+
+--- PAGE 32 ---
+Characteristics
+Ethernet based High Bandwidth capacity
+Scalable over entire geographic area
+High levels of reliability
+Fault tolerance and redundancy
+High security
+Effective Network Management
+174
+
+--- PAGE 33 ---
+Numerical Questions
+A computational job takes 10 hours to execute on a single processor. If the job
+is distributed over 5 grid nodes, each with the same processing power and no
+overhead, how long will it take to complete the job? What is the speedup?
+175
+
+--- PAGE 34 ---
+A parallel program runs on an 8-node cluster and achieves a speedup of 6.4
+compared to a single-node execution. Calculate the efficiency of the cluster.
+176
+
+--- PAGE 35 ---
+A 1000-task workload is distributed across a 10-node grid system. Each task
+takes
+2
+seconds
+to
+execute.
+If
+there
+is
+an
+additional
+0.5-second
+communication overhead per task, what is the total execution time?
+177
+
+--- PAGE 36 ---
+A grid computing system has 20 nodes, each with a CPU
+capacity of 500 MIPS. If the system is executing a job requiring
+6000 MIPS, what is the system utilization?
+178
+
+--- PAGE 37 ---
+179
+
+--- PAGE 38 ---
+A grid system has 4 nodes, each with a different CPU processing 
+capability:
+A new 4,000,000 MIs job arrives. How should the load be distributed to minimize total 
+execution time?
+180
+
+--- PAGE 39 ---
+181
+
+--- PAGE 40 ---
+182
+A cluster has 10 nodes, each consuming 250W when active and 50W when idle. 
+A job runs for 3 hours, using 6 out of 10 nodes. Calculate:
+(a) Total energy consumed (in kWh)
+(b) Cost of execution if the electricity rate is $0.12 per kWh
+
+--- PAGE 41 ---
+183
+A grid system has 4 nodes, each with a different CPU processing capability:
+A new 4,000,000 MIs job arrives. Distribute the job according to the load. How 
+should the load be distributed to minimize total execution time?
+Compute Load Distribution
+We first compute the weighting factor for each node:
+
+--- PAGE 42 ---
+184
+•N1 gets 1,156,069 MIs
+•N2 gets 1,156,069 MIs
+•N3 gets 924,855 MIs
+•N4 gets 762,997 MIs
+
+--- PAGE 43 ---
+185

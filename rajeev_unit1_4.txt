@@ -1,0 +1,1285 @@
+--- PAGE 1 ---
+1
+Dr. Rajeev Kumar Gupta
+Assistant Professor
+Pandit Deendayal Energy University
+Gandhinagar, Gujarat 
+Cloud Computing (23CP316P)
+
+--- PAGE 2 ---
+History of Cloud Computing
+It was a gradual evolution that started in the 1950s with mainframe
+computing.
+Multiple users were capable of accessing a central computer through dumb
+terminals, whose only function was to provide access to the mainframe.
+Because of the costs to buy and maintain mainframe computers, it was not
+practical for an organization to buy and maintain one for every employee.
+Nor did the typical user need the large (at the time) storage capacity and
+processing power that a mainframe provided.
+Providing shared access to a single resource was the solution that made
+economical sense for this sophisticated piece of technology.
+26 February 2026
+186
+
+--- PAGE 3 ---
+After some time, around 1970, the concept of virtual machines (VMs)
+was created.
+Using virtualization software like VMware, it became possible to execute
+one or more operating systems simultaneously in an isolated environment.
+Complete computers (virtual) could be executed inside one physical
+hardware which in turn can run a completely different operating system.
+The virtualization technology took the 1950s’ shared access mainframe to
+the next level, permitting multiple distinct computing environments to
+reside on one physical environment
+26 February 2026
+187
+
+--- PAGE 4 ---
+In the 1990s, telecommunications companies started offering 
+virtualized private network connections.
+Historically, telecommunications companies only offered single dedicated
+point–to-point data connections.
+Instead of building out physical infrastructure to allow for more users to
+have their own connections, telecommunications companies were now able
+to provide users with shared access to the same physical infrastructure.
+The newly offered virtualized private network connections had the same
+service quality as their dedicated services at a reduced cost.
+26 February 2026
+188
+
+--- PAGE 5 ---
+The following list briefly explains the evolution of cloud computing:
+Cluster Computing
+Grid computing: Solving large problems with parallel computing
+Utility computing: Offering computing resources as a metered service.
+SaaS: Network-based subscriptions to application.
+Cloud computing: Anytime, anywhere access to IT resources delivered
+dynamically as a service
+The trend toward cloud computing started in the late 1980s with the concept
+of grid computing when, for the first time, a large number of systems were
+applied to a single problem, usually scientific in nature and requiring
+exceptionally high levels of parallel computation.
+26 February 2026
+189
+
+--- PAGE 6 ---
+Definition
+In Broad terms:
+“Cloud is a large group of interconnected computers”
+Several different “loosely applied” definitions of cloud computing are there:
+It is a web based application in which everything is stored in the cloud.
+Instead of running programs and data on an individual desktop computer,
+everything is hosted in the “cloud” which is accessed via the Internet
+A style of computing in which massively scalable IT-related capabilities are
+provided "as a service" using Internet technologies to multiple external
+customers.
+26 February 2026
+190
+
+--- PAGE 7 ---
+Definition Continued
+(NIST Definition, National Institute of Standards and Technology)
+Cloud computing is a model for enabling convenient, on-demand
+network access to a shared pool of configurable computing
+resources (e.g., networks, servers, storage, applications, and
+services) that can be rapidly provisioned and released with
+minimal management effort or service provider interaction.
+26 February 2026
+191
+
+--- PAGE 8 ---
+Cloud computing is Internet-based computing, whereby shared 
+resources, software, and information are provided to computers 
+and other devices on demand, like the electricity grid.
+Cloud computing is a style of computing in which dynamically 
+scalable and often virtualized resources are provided as a 
+service over the Internet.
+Definition from Wikipedia
+
+--- PAGE 9 ---
+Definition from Buyya
+A Cloud is a type of parallel and distributed system consisting
+of a collection of interconnected and virtualized computers that
+are dynamically provisioned and presented as one or more unified
+computing
+resources
+based
+on
+service-level
+agreements
+established through negotiation between the service provider and
+consumers.
+
+--- PAGE 10 ---
+Cloud Computing refers to both the applications delivered as
+services over the Internet and the hardware and systems software
+in the datacenters that provide those services.
+The services themselves have long been referred to as Software as
+a Service (SaaS), so we use that term. The datacenter hardware
+and software is what we will call a Cloud.
+When a Cloud is made available in a pay-as-you-go manner to the
+public…… The service being sold is Utility Computing.
+Definition from Berkeley
+
+--- PAGE 11 ---
+One of the first milestones in cloud computing history was the
+arrival of Salesforce.com in 1999, which pioneered the
+concept of delivering enterprise applications via a simple
+website.
+The next development was Amazon Web Services in 2002,
+which provided a set of cloud-based services including storage,
+computation.
+Then in 2006, Amazon launched its Elastic Compute cloud
+(EC2) as a commercial web service that allows
+small
+companies and individuals to rent computers on which to run
+their own computer applications.
+195
+
+--- PAGE 12 ---
+Types of Clients
+Clients are the devices that the end users interact with to manage their
+information on the cloud. Clients generally fall into three categories:
+• Mobile: A mobile client is a computing device designed for mobility.
+Mobile devices include PDAs or smartphones, like a Blackberry, Windows,
+Mobile Smartphone, or an iPhone.
+• Thin: A thin client is a low-power machine that relies on a central server
+for most processing tasks. Clients are computers that do not have internal
+hard drives, but rather let the server do all the work, but then display the
+information.
+• Thick: A thick client is a fully capable standalone machine that can
+process data locally without relying on a server. This type of client is a
+regular computer, using a web browser like Firefox or Internet Explorer to
+connect to the cloud.
+•
+26 February 2026
+196
+
+--- PAGE 13 ---
+Difference between Super, Cluster, Grid 
+and Cloud Computing
+26 February 2026
+197
+
+--- PAGE 14 ---
+Super Computing referred to one powerful computer with specialized 
+resources that was able to work for all users
+In Cluster Computing, a computer network with different servers, and each 
+user was redirected to one server 
+The term Grid Computing was used to describe a heterogeneous computer 
+network where all devices were working together for a specific result 
+In grid computing, a large project is divided among multiple computers to 
+make use of their resources. 
+Cloud computing does just the opposite. It allows multiple smaller 
+applications to run at the same time
+26 February 2026
+198
+
+--- PAGE 15 ---
+Cloud Computing V/S Client -Server
+The major difference between client server and cloud computing is that, the server is
+usually local. The employees access it over a private network. It is owned and
+operated by the employer and used exclusively by the employees.
+Cloud computing is the server accessed through the internet. The servers are owned
+by big companies like Google that run applications and many start-ups that provide
+data storage.
+A single server in cloud is basically a virtual server, not very different from a
+traditional server. However, the power of cloud comes from a server farm (many
+virtual servers interconnected). Traditionally, if you need to add a new server, it
+will take at least a few days. In cloud, it takes a few seconds!
+Cloud computing refers to use of virtualized infrastructure resources. On a shared
+basis between multiple users(tenants) . While traditional server side computing has a
+focus on using up entire hardware for a specialized function with optional multi
+tenancy .
+26 February 2026
+199
+
+--- PAGE 16 ---
+Scalability:
+1. Cloud Computing: Cloud services are designed to be scalable, 
+allowing users to easily scale up or down based on their needs. The 
+cloud provider manages the underlying infrastructure to ensure 
+scalability.
+2. Client-Server Architecture: Scaling in a client-server architecture 
+may involve upgrading or adding more powerful servers. This process 
+is typically managed by the organization that owns and maintains the 
+server.
+Ownership and Control:
+1. Cloud Computing: Cloud resources are owned and operated by a 
+third-party provider. Users rely on the provider's infrastructure and 
+services.
+2. Client-Server Architecture: Organizations have direct control over 
+their own servers in a client-server model. They can configure, manage, 
+and maintain their servers based on their specific requirements.
+200
+
+--- PAGE 17 ---
+Cloud V/S Grid Computing 
+Cloud Computing is for Service Oriented where as Grid Computing is for
+Application Oriented. Grid computing is used to build Virtual supercomputer
+using a middlerware to achieve a common task that can be shared among
+several resources. A Virtual supercomputer using middleware
+Cloud computing is providing services over the internet through several
+servers uses Virtualization.
+Resource Ownership and Control:
+Cloud Computing: Cloud resources are owned and operated by a third-party
+service provider. Users access these resources over the internet, and the provider
+manages the underlying infrastructure. Users have less direct control over the
+physical infrastructure.
+Grid Computing: Resources in grid computing may belong to different
+organizations or entities. Grids are designed to leverage resources from multiple
+sources, and users typically have more control over the specific resources they use.
+Grids often involve collaboration among different organizations.
+26 February 2026
+201
+
+--- PAGE 18 ---
+1. Purpose:
+1. Cloud Computing: The primary purpose of cloud computing is to
+provide on-demand access to computing resources for end-users or
+applications. Cloud computing is more user-centric.
+2. Grid Computing: Grid computing is typically used for large-scale,
+data-intensive tasks that require significant processing power.
+Grids are often used for research-oriented and scientific applications.
+2. Flexibility and Scaling:
+1. Cloud Computing: Cloud services are designed for scalability and
+flexibility. Users can easily scale their resources up or down based on
+demand, and the cloud provider manages the underlying infrastructure.
+Cloud computing is known for its dynamic resource allocation.
+2. Grid Computing: Grids are often designed for high-performance
+computing and may involve more complex configurations. While grids
+can scale, they are typically less dynamic than cloud environments
+and may require careful coordination among participating entities.
+202
+
+--- PAGE 19 ---
+3. Service Model:
+1. Cloud Computing: Cloud computing offers various service models,
+including Infrastructure as a Service (IaaS), Platform as a Service
+(PaaS), and Software as a Service (SaaS). Users can choose the level of
+abstraction they need.
+2. Grid Computing: Grid computing is more focused on sharing
+computing resources among different organizations. It may involve
+lower-level infrastructure services and is often tailored for specific,
+resource-intensive applications.
+203
+
+--- PAGE 20 ---
+26 February 2026
+204
+Figure : Grid Computing V/s Cloud Computing
+
+--- PAGE 21 ---
+Cloud V/S Cluster  Computing
+Cluster differs from Cloud and Grid in that a cluster is a group of computers
+connected by a local area network (LAN), whereas cloud and grid are more wide
+scale and can be geographically distributed.
+The components of a cluster are usually connected to each other through fast local
+area networks ("LAN"), with each node (computer used as a server) running its own
+instance of an operating system.
+In most circumstances, all of the nodes use the same hardware and the same
+operating system, although in some setups an be geographically distributed.
+Different operating systems can be used on each computer, and/or different
+hardware.
+In cluster computing, a collection of stand-alone computers are interconnected to
+form a single integrated computing resource, which is able to improve performance
+and availability than using a single computer.
+26 February 2026
+205
+
+--- PAGE 22 ---
+1. Resource Ownership and Control:
+1. Cloud Computing: In cloud computing, resources are owned and
+operated by a third-party service provider. Users access these resources
+over
+the
+internet,
+and
+the
+provider
+manages
+the
+underlying
+infrastructure. Users have limited control over the physical hardware.
+2. Cluster
+Computing:
+Cluster
+computing
+involves
+a
+group
+of
+interconnected computers that work together to perform tasks. These
+clusters can be owned and controlled by a single organization, allowing
+more direct control over the hardware and configuration.
+2. Purpose:
+1. Cloud Computing: The primary purpose of cloud computing is to
+provide on-demand access to computing resources for end-users or
+applications. Cloud services are often used for a wide range of tasks,
+including data storage, processing, and application hosting.
+2. Cluster Computing: Cluster computing is typically used for parallel
+processing and high-performance computing tasks. It is well-suited
+for applications that can be divided into smaller tasks that can be
+processed simultaneously by different nodes in the cluster.
+206
+
+--- PAGE 23 ---
+3. Scalability:
+1. Cloud Computing: Cloud services are designed for scalability, allowing users 
+to easily scale their resources up or down based on demand. The cloud provider 
+manages the scaling process and the underlying infrastructure.
+2. Cluster Computing: Cluster scalability often involves adding more nodes to 
+the cluster. While this allows for scalability, the process may require 
+manual intervention and configuration adjustments.
+4. Service Model:
+1. Cloud Computing: Cloud computing offers various service models, including 
+Infrastructure as a Service (IaaS), Platform as a Service (PaaS), and Software 
+as a Service (SaaS). Users can choose the level of abstraction they need.
+2. Cluster Computing: Cluster computing is more focused on providing a 
+platform for parallel processing and high-performance computing. 
+5. Accessibility:
+1. Cloud Computing: Cloud services are accessed over the internet, providing 
+ubiquitous access to resources from anywhere with an internet connection.
+2. Cluster Computing: Access to cluster resources may be limited to users 
+within a specific network or organization, and physical proximity of nodes is 
+often a consideration.
+207
+
+--- PAGE 24 ---
+26 February 2026
+208
+
+--- PAGE 25 ---
+How does Cloud Computing Work?
+26 February 2026
+209
+IBM Cloud Computing Reference Architecture
+
+--- PAGE 26 ---
+Generally, you log in to a portal (enterprise or public wise) and you order your services
+through the Cloud Service Consumer. This service has been created by the cloud
+service provider and can be a simple virtual machine (VM) based on an image, some
+network components, an application service such as an WebApp environment and a
+service such as MongoDB. It depends on the provider and type of resources and
+services.
+The cloud provider will validate, through the BSS, your request and if the validation is
+okay (credit card, contract), it will provision the request through the OSS.
+To be able to provide these services you will need Operational Support Services (OSS),
+which will be in charge of deploying the requested service, and Business Support
+Services (BSS), mainly used to validate the request and create the invoice for the
+requested services.
+A cloud computing environment will also need to provide interfaces and tools for the
+service creators and users. designs, implements
+and maintains run-time and
+management artifacts specific to a cloud service.
+26 February 2026
+210
+
+--- PAGE 27 ---
+211
+NIST Cloud Computing Reference Architecture
+
+--- PAGE 28 ---
+Consumer: The entity that uses cloud services. Consumers can be individuals,
+organizations, or systems that access and use cloud resources.
+Provider: The entity that makes cloud resources and services available to
+consumers. Providers can offer IaaS, PaaS, or SaaS.
+Broker: An intermediary that facilitates transactions between consumers and
+providers. Brokers help consumers find suitable services and negotiate terms.
+Auditor: An entity responsible for assessing and evaluating the security,
+compliance, and performance of cloud services.
+Cloud Carrier: It is an intermediary that provides connectivity and transport
+services between Cloud Providers and Cloud Consumers.
+212
+
+--- PAGE 29 ---
+NIST Characteristics of Cloud
+On-demand self-service 
+Broad network access (Internet)
+Shared / Pooled Resources
+Location independence
+Scalable and Elastic 
+Measured service
+26 February 2026
+213
+
+--- PAGE 30 ---
+Advantages of Cloud Computing
+Lower computer costs
+Improved performance
+Reduced software costs
+Instant software updates
+Improved document format compatibility
+26 February 2026
+214
+
+--- PAGE 31 ---
+Unlimited storage capacity
+Universal document access
+Latest version availability
+Easier group collaboration
+Device independence
+26 February 2026
+215
+
+--- PAGE 32 ---
+Disadvantages of Cloud Computing
+Security
+Requires a constant Internet connection. Does not work well with
+low-speed connection
+Features might be limited
+Interoperability and integration
+Governance and Regulatory compliance
+Stored data might not be secure. Stored data can be lost
+26 February 2026
+216
+
+--- PAGE 33 ---
+In Our Humble Opinion
+Central ideas
+Utility Computing
+SOA - Service Oriented Architecture
+SLA - Service Level Agreement
+Properties and characteristics
+High scalability and elasticity
+High availability and reliability
+High manageability and interoperability
+High accessibility and portability
+High performance and optimization
+Enabling techniques
+Hardware virtualization
+Parallelized and distributed computing
+Web service
+
+--- PAGE 34 ---
+Central Ideas
+Utility 
+Computing
+SOA + SLA
+
+--- PAGE 35 ---
+Central Ideas
+Perspective from user :
+Users do not care about how the works are done
+Instead, they only concern about what they can get
+Users do not care about what the provider actually did.
+Instead, they only concern about their quality of service
+Users do not want to own the physical infrastructure
+Instead, they only want to pay as many as they used
+What dose user really care ?
+They only care about their “Service”
+Utility 
+Computing
+SOA + SLA
+
+--- PAGE 36 ---
+What Is Service?
+A service is a self-contained unit of functionality that can be 
+accessed and utilized by other software components. Services 
+are designed to be independent, modular, and reusable
+Functionalities of service :
+A service should be well-defined
+A service should be self-contained: The service includes everything 
+it needs to perform its function, without relying on the internal 
+workings of other services.
+A service should not depend on the context or state of other 
+services.
+Utility 
+Computing
+SOA + SLA
+
+--- PAGE 37 ---
+What Is Web Service?
+Definition :
+Web services enable the exchange of data between different systems, 
+regardless of the programming languages or platforms they are built on.
+It is a standardized way for different software applications to communicate 
+with each other over the web.
+Web service providers offer APIs that enable developers to exploit 
+functionality over the Internet, rather than delivering full-blown applications
+Web Services Description Language (WSDL) : 
+It is an XML-based language used to describe a web service—what it does, 
+how to call it, and where it is located.
+Four types of operations :
+One-way - Messages sent without a reply required
+Request & response - Sending and replying messages
+Solicit response - A request for a response
+Notification - Messages sent to multiple receivers
+Utility 
+Computing
+SOA + SLA
+
+--- PAGE 38 ---
+Service Oriented Architecture
+Definition
+Service Oriented Architecture (SOA) is essentially a collection of 
+services which communicate with each other
+These services can be independently developed, deployed, and operated, 
+and they communicate with each other over a network.
+SOA promotes loose coupling between services. This means that services 
+are independent of each other, and changes to one service do not 
+necessarily impact others. 
+SOA emphasizes the importance of interoperability, allowing services to 
+communicate with each other seamlessly, even if they are implemented 
+using different technologies or programming languages. 
+Approach
+Usually implemented by Web Service model
+
+--- PAGE 39 ---
+Quality Of Service
+Quality of Service (QoS) in the context of cloud computing refers to the
+ability of a cloud service provider to deliver reliable and predictable
+performance to users.
+QoS is crucial in cloud environments, where resources are shared among
+multiple users and applications.
+It involves ensuring that certain performance characteristics, such as
+response time, throughput, and availability, meet specified levels to
+satisfy the requirements of applications and users.
+
+--- PAGE 40 ---
+1. Performance Metrics:
+1. Response Time: The time it takes for a system to respond to a user
+request. QoS aims to provide low and predictable response times.
+2. Throughput: The amount of data transferred between the user and the
+cloud service within a specific time frame. It is important for
+applications with high data transfer requirements.
+2. Availability:
+1. Uptime: The percentage of time that a cloud service is operational and
+accessible. High availability is crucial for critical applications and
+services.
+3. Reliability:
+1. Fault Tolerance: The ability of a system to continue operating in the
+event of hardware or software failures. Cloud services should be
+designed with redundancy and failover mechanisms to enhance
+reliability.
+224
+
+--- PAGE 41 ---
+4.
+Scalability:
+1. Elasticity: The ability of a cloud service to dynamically scale resources 
+up or down based on demand. This ensures that performance remains 
+consistent even during periods of high usage.
+5. Network Performance:
+1. Bandwidth: Adequate network bandwidth is essential to support data 
+transfer between cloud services and users. QoS measures may include 
+guarantees on minimum bandwidth or prioritization of certain types of 
+traffic.
+6. Security:
+1. Data Security: QoS considerations include the implementation of 
+security measures to protect data integrity, confidentiality, and 
+availability.
+2. Compliance: Ensuring that the cloud service adheres to regulatory and 
+compliance standards relevant to the user's industry.
+225
+
+--- PAGE 42 ---
+7.
+Resource Management:
+1.
+Resource Allocation: Fair and efficient
+allocation of computing
+resources among users and applications. QoS mechanisms may involve
+prioritizing critical applications or users.
+8.
+Monitoring and Reporting:
+1.
+Performance
+Monitoring:
+Continuous
+monitoring
+of
+system
+performance and user experience to identify and address potential issues.
+2.
+Reporting: Providing users with reports on service performance,
+downtimes, and other relevant metrics.
+9.
+Service Level Agreements (SLAs):
+1.
+SLA Guarantees: Cloud providers often define SLAs that specify the
+guaranteed levels of performance, availability, and other QoS parameters.
+Users rely on SLAs to understand the expected service quality.
+10. User Experience:
+1.
+User Satisfaction: QoS ultimately aims to ensure a positive user
+experience by meeting or exceeding user expectations for system
+performance and reliability.
+226
+
+--- PAGE 43 ---
+Service Level Agreement
+Definition
+A service-level agreement (SLA) is a contract between a network
+service provider and a customer that specifies, usually in measurable
+terms (QoS), what services the network service provider will furnish.
+Common content in contract
+Performance guarantee metrics
+Up-time and down-time ratio
+System throughput
+Response time
+Problem management detail
+Penalties for non-performance
+Documented security capabilities
+Utility 
+Computing
+SOA + SLA
+
+--- PAGE 44 ---
+Properties and Characteristics
+
+--- PAGE 45 ---
+Scalability & Elasticity
+
+--- PAGE 46 ---
+Scalability & Elasticity
+What is scalability?
+A desirable property of a system, a network, or a process, which
+indicates its ability to either handle growing amounts of work in a
+graceful
+manner
+or
+to
+be
+readily
+enlarged.
+What is elasticity?
+The ability to apply a quantifiable methodology that allows for the basis
+of an adaptive introspection within a real-time infrastructure.
+But how to achieve these properties?
+Dynamic provisioning
+Multi-tenant design
+
+--- PAGE 47 ---
+Dynamic Provisioning
+What is dynamic provisioning?
+Dynamic provisioning in cloud computing refers to the automatic
+allocation and scaling of computing resources based on the current
+demand or workload.
+It allows cloud users to efficiently and flexibly manage their
+resources by automatically adjusting the quantity of resources
+available to applications or services in real-time. number of
+resources available to applications or services in real-time
+
+--- PAGE 48 ---
+Multi-tenant Design
+What is multi-tenant design ?
+Multi-tenant refers to a principle in software architecture where a single
+instance of the software runs on a server, serving multiple client
+organizations.
+With a multi-tenant architecture, a software application is designed to
+virtually partition its data and configuration thus each client
+organization works with a customized virtual application instance.
+Client oriented requirements :
+Customization
+Multi-tenant applications are typically required to provide a high
+degree of customization to support each target organization's needs.
+Quality of service
+Multi-tenant applications are expected to provide adequate levels of
+security and robustness.
+
+--- PAGE 49 ---
+Availability & Reliability
+
+--- PAGE 50 ---
+Availability & Reliability
+What is availability?
+The degree to which a system, subsystem, or equipment is in a 
+specified operable and committable state at the start of a mission, 
+when the mission is called for at an unknown time.
+Cloud system usually require high availability
+Ex. “Five Nines” system would statistically provide 99.999% 
+availability
+What is reliability?
+The ability of a system or component to perform its required 
+functions under stated conditions for a specified period.
+But how to achieve these properties?
+Fault tolerance system
+Require system resilience
+Reliable system security
+
+--- PAGE 51 ---
+Fault Tolerance
+What is fault tolerant system?
+Fault tolerance is the property that enables a system to continue
+operating properly in the event of the failure of some of its components.
+If its operating quality decreases at all, the decrease is proportional to
+the severity of the failure, as compared to a naively designed system in
+which even a small failure can cause total breakdown.
+Example
+If one server fails, another server immediately takes over
+A database replica serving requests when the primary fails
+Four basic characteristics :
+No single point of failure
+Fault detection and isolation to the failing component
+Fault containment to prevent propagation of the failure
+Availability of reversion modes
+
+--- PAGE 52 ---
+System Resilience
+What is resilience?
+System resilience is the ability of a system to absorb failures,
+recover quickly, and return to normal operation, even if
+service is temporarily degraded.
+Resiliency pertains to the system's ability to return to its
+original state after encountering trouble. In other words, if a
+risk event knocks a system offline, a highly resilient system will
+return to work and function as planned as soon as possible.
+Some risk events
+If power is lost at a plant for two days, can our system recover ?
+If a key service is lost because a database corruption, can the
+business recover?
+
+--- PAGE 53 ---
+System Resilience
+Disaster Recovery
+Disaster recovery is the process, policies and procedures related to 
+preparing for recovery or continuation of technology infrastructure 
+critical to an organization after a natural or human-induced disaster.
+Some common strategies :
+Backup
+Make data off-site at regular interval
+Replicate data to an off-site location
+Replicate whole system
+Preparing
+Local mirror systems
+Surge protector
+Uninterruptible Power Supply (UPS)
+
+--- PAGE 54 ---
+System Security
+Security issue in Cloud Computing :
+Cloud security is an evolving sub-domain of computer 
+security, network security, and, more broadly, information 
+security.
+It refers to a broad set of policies, technologies, and controls 
+deployed to protect data, applications, and the associated 
+infrastructure of cloud computing.
+
+--- PAGE 55 ---
+System Security
+Important security and privacy issues :
+Data Protection
+To be considered protected, data from one customer must be 
+properly segregated from that of another.
+Identity Management
+Every enterprise will have its own identity management system to 
+control access to information and computing resources.
+Application Security
+Cloud providers should ensure that applications available as a 
+service via the cloud are secure.
+Privacy
+Providers ensure that all critical data are masked and that only 
+authorized users have access to data in its entirety.
+
+--- PAGE 56 ---
+Manageability & Interoperability
+
+--- PAGE 57 ---
+Manageability & Interoperability
+What is manageability?
+Manageability refers to how easily cloud resources and services can be 
+monitored, controlled, configured, and maintained.
+A manageable cloud system allows administrators to:
+Deploy services quickly
+Monitor performance and usage
+Scale resources up or down
+Detect and fix faults
+Automate operations
+What is interoperability?
+Interoperability is the ability of different cloud services, platforms, or 
+systems to work together smoothly, even if they are built using different 
+technologies.
+What interoperability means
+Applications on different clouds can communicate
+Services written in different languages can interact
+Data can be shared and understood across platform. 
+
+--- PAGE 58 ---
+But how to achieve these properties?
+System control automation
+System state monitoring
+Billing System in Cloud
+Users pay as many as they used.
+Cloud provider must first determine the list of service usage 
+price.
+Cloud providers must record the resource or service usage of 
+each user, and then charge users by these records.
+
+--- PAGE 59 ---
+Performance & Optimization
+
+--- PAGE 60 ---
+Performance & Optimization
+Performance guarantees??
+As the great computing power in cloud, application 
+performance should be guaranteed.
+Cloud providers make use of powerful infrastructure or 
+other underlining resources to build up a highly performed 
+and highly optimized environment, and then deliver the 
+complete services to cloud users.
+But how to achieve this property?
+Parallel computing
+Load balancing
+Job scheduling
+
+--- PAGE 61 ---
+Benefits From Cloud
+Cloud computing brings many benefits :
+For the market and enterprises
+Reduce initial investment
+Reduce capital expenditure
+Improve industrial specialization
+Improve resource utilization
+For the end user and individuals
+Reduce local computing power
+Reduce local storage power
+Variety of thin client devices in daily life
+
+--- PAGE 62 ---
+Properties and Characteristics
+
+--- PAGE 63 ---
+Choose the service you need.
+
+--- PAGE 64 ---
+
+--- PAGE 65 ---
+
+--- PAGE 66 ---
+
+--- PAGE 67 ---
+
+--- PAGE 68 ---
+
+--- PAGE 69 ---
+
+--- PAGE 70 ---
+Service Models Overview
+What if you want to have an IT department ?
+Similar to build a new house in previous analogy
+You can rent some virtualized infrastructure and build up your own IT 
+system among those resources, which may be fully controlled.
+Technical speaking, use the Infrastructure as a Service (IaaS) solution.
+Similar to buy an empty house in previous analogy
+You can directly develop your IT system through one cloud platform, 
+and do not care about any lower level resource management.
+Technical speaking, use the Platform as a Service (PaaS) solution.
+Similar to live in a hotel in previous analogy
+You can directly use some existed IT system solutions, which were 
+provided by some cloud application service provider, without knowing 
+any detail technique about how these service was achieved.
+Technical speaking, use the Software as a Service (SaaS) solution.
+
+--- PAGE 71 ---
+Service Model Overview
+
+--- PAGE 72 ---
+Infrastructure as a Service
+Platform as a Service
+Software as a Service
+
+--- PAGE 73 ---
+Infrastructure as a Service
+Infrastructure as a Service - IaaS
+The capability provided to the consumer is to provision processing,
+storage, networks, and other fundamental computing resources where
+the consumer is able to deploy and run arbitrary software, which can
+include operating systems and applications.
+The consumer does not manage or control the underlying cloud
+infrastructure
+but
+has
+control
+over operating
+systems,
+storage,
+deployed applications, and possibly limited control of select networking
+components .
+Examples :
+Amazon EC2
+Eucalyputs
+OpenNebula etc.
+
+--- PAGE 74 ---
+Infrastructure as a Service
+Enabling technique - Virtualization
+Virtualization is an abstraction of logical resources away from 
+underlying physical resources.
+Virtualization technique shift OS onto hypervisor.
+Multiple OS share the physical hardware and provide different 
+services.
+Improve utilization, availability, security and convenience.
+
+--- PAGE 75 ---
+Infrastructure as a Service
+Properties supported by virtualization technique :
+Manageability and Interoperability
+Availability and Reliability
+Scalability and Elasticity
+Performance Optimization: not supported
+In IaaS, load balancing is available but 
+not always built-in or fully managed. 
+users must configure and manage the load 
+balancer themselves.
+
+--- PAGE 76 ---
+Infrastructure as a Service
+System architecture :
+
+--- PAGE 77 ---
+Infrastructure as a Service
+Provide service –Resource Management Interface
+Several types of virtualized resource :
+Virtual Machine – As an IaaS provider, we should be able to provide 
+the basic virtual machine operations, such as creation, suspension, 
+resumption and termination, …etc.
+Virtual Storage – As an IaaS provider, we should be able to provide 
+the basic virtual storage operations, such as space allocation, space 
+release, data writing and data reading, …etc.
+Virtual Network – As an IaaS provider, we should be able to provide 
+the basic virtual network operations, such as IP address allocation, 
+domain name register, connection establishment and bandwidth 
+provision, …etc.
+
+--- PAGE 78 ---
+Infrastructure as a Service
+Provide service – System Monitoring Interface
+Several types of monitoring metrics :
+Virtual Machine – As an IaaS provider, we should be able to
+monitor some system states of each virtual machine, such as CPU
+loading, memory utilization, IO loading and internal network
+loading, …etc.
+Virtual Storage – As an IaaS provider, we should be able to
+monitor some storage states of each virtual storage, such as virtual
+space utilization, data duplication and storage device access
+bandwidth, …etc.
+Virtual Network – As an IaaS provider, we should be able to
+monitor some network states of each virtual network, such as
+virtual network bandwidth, network connectivity and network load
+balancing, …etc.
+
+--- PAGE 79 ---
+IaaS - Summary
+IaaS is the deployment platform that abstract the infrastructure.
+IaaS enabling technique
+Virtualization
+Server Virtualization
+Storage Virtualization
+Network Virtualization
+IaaS provided services
+Resource Management Interface
+System Monitoring Interface
+
+--- PAGE 80 ---
+Infrastructure as a Service
+Platform as a Service
+Software as a Service
+
+--- PAGE 81 ---
+Platform as a Service
+Platform as a Service - PaaS
+The capability provided to the consumer is to deploy onto the
+cloud infrastructure consumer-created or acquired applications
+created using programming languages and tools supported by the
+provider.
+The consumer does not manage or control the underlying cloud
+infrastructure including network, servers, operating systems, or
+storage, but has control over the deployed applications and
+possibly application hosting environment configurations.
+Examples :
+Microsoft Windows Azure
+Google App Engine
+Hadoop
+… etc
+
+--- PAGE 82 ---
+Platform as a Service
+Enabling technique – Runtime Environment Design
+Runtime environment refers to the collection of 
+software services available. Usually implemented by a 
+collection of program libraries.
+Common properties in Runtime Environment :
+Manageability and Interoperability
+Performance and Optimization
+Availability and Reliability
+Scalability and Elasticity
+
+--- PAGE 83 ---
+Platform as a Service
+System architecture :
+
+--- PAGE 84 ---
+Platform as a Service
+Provide service – Programming IDE
+Users make use of programming IDE to develop their 
+service among PaaS.
+This IDE should integrate the full functionalities which 
+supported from the underling runtime environment.
+This IDE should also provide some development tools, such as 
+profiler, debugger and testing environment.
+
+--- PAGE 85 ---
+Platform as a Service 
+Provide service – System Control Interface
+Police-Based Control
+A policy is a set of requirements or conditions that guide what is allowed, 
+denied, or preferred when the system makes decisions.
+Make the decision according to some requirements
+Example (Cloud System)
+Imagine a cloud platform deciding whether to create a virtual machine (VM).
+Policy rules:
+Only admins can create large VMs
+CPU usage must be below 80%
+Cost must not exceed $100/month
+Workflow Control: Workflow Control is about process flow — what happens first, 
+next, and last.
+To create a web server in the cloud: Workflow 
+steps:1. Allocate virtual machine 2. Install operating system 3. Configure 
+network4.  Install web server software 5. Start services 6. Monitor status
+
+--- PAGE 86 ---
+PaaS - Summary
+PaaS is the development platform that abstract the infrastructure, 
+OS, and middleware to drive developer productivity.
+PaaS enabling technique
+Runtime Environment
+PaaS provide services
+Programming IDE
+Programming APIs
+Development tools
+System Control Interface
+Policy based approach
+Workflow based approach
+
+--- PAGE 87 ---
+Infrastructure as a Service
+Platform as a Service
+Software as a Service
+
+--- PAGE 88 ---
+Software as a Service
+Software as a Service - SaaS
+The capability provided to the consumer is to use the provider’s
+applications running on a cloud infrastructure. The applications
+are accessible from various client devices through a thin client
+interface such as a web browser (e.g., web-based email).
+The consumer does not manage or control the underlying cloud
+infrastructure including network, servers, operating systems,
+storage, or even individual application capabilities, with the
+possible
+exception
+of
+limited
+user-specific
+application
+configuration settings.
+Examples :
+Google Apps (e.g., Gmail, Google Docs, Google sites, …etc)
+SalesForce.com
+EyeOS
+
+--- PAGE 89 ---
+Software as a Service
+Enabling Technique – Web Service
+Web 2.0 is the trend of using the full potential of the 
+web
+Viewing the Internet as a computing platform
+Running interactive applications through a web browser
+Leveraging interconnectivity and mobility of devices
+Enhanced effectiveness with greater human participation
+Properties provided by Internet :
+Accessibility and Portability
+
+--- PAGE 90 ---
+Software as a Service
+
+--- PAGE 91 ---
+Software as a Service
+Provide service – Web-based Applications
+Conventional applications should translate their access interface onto 
+web-based platform.
+Applications in different domains
+General Applications – Applications which are designed for general 
+propose, such as office suit, multimedia and instant message, …etc.
+Business Applications – Application which are designed for business 
+propose, such as ERP, CRM and market trading system, …etc.
+Scientific Applications – Application which are designed for 
+scientific propose, such as aerospace simulation and biochemistry 
+simulation, …etc.
+Government Applications – Applications which are designed for 
+government propose, such as national medical system and public 
+transportation system service, …etc.
+
+--- PAGE 92 ---
+Software as a Service
+Provide service – Web Portal
+A web portal is a single website that acts as a gateway to
+many different services and information. Instead of visiting
+many separate websites, a web portal brings everything
+together in one place.
+Portals provide a way for enterprises to provide a consistent
+look and feel with access control and procedures for
+multiple applications and databases, which otherwise would
+have been different entities altogether.
+Some examples :
+iGoogle
+MSNBC
+Netvibes
+Yahoo!
+
+--- PAGE 93 ---
+SaaS - Summary
+SaaS is the finished applications that you rent and customize.
+SaaS enabling technique
+Web Service
+SaaS provide services
+Web-based Applications
+General applications
+Business applications
+Scientific applications
+Government applications
+Web Portal
+
+--- PAGE 94 ---
+278
+IaaS
+PaaS
+SaaS
+Feature
+Manage apps, OS, 
+and middleware.
+Manage apps, leave 
+platform to 
+provider.
+Use the software. 
+No management.
+User 
+Responsibility
+High
+Moderate
+Low
+Technical 
+Expertise
+Most
+Moderate
+Least
+Control
+High
+Moderate to high
+Limited
+Customization
+IT admins, system 
+architects
+Developers
+End users, non-
+technical
+Target Audience
+Comparison Table
+
+--- PAGE 95 ---
+How to deploy a cloud system ?
+
+--- PAGE 96 ---
+Deployment Model
+There are four primary cloud deployment models :
+Public Cloud
+Private Cloud
+Community Cloud
+Hybrid Cloud
+Each can exhibit the previously discussed characteristics;
+their differences lie primarily in the scope and access of
+published cloud services, as they are made available to
+service consumers.
+
+--- PAGE 97 ---
+Public Cloud
+Public cloud definition
+The cloud infrastructure is made available to the general 
+public or a large industry group and is owned by an 
+organization selling cloud services.
+Also known as external cloud or multi-tenant cloud, this 
+model essentially represents a cloud environment that is 
+openly accessible.
+Basic characteristics :
+Common policies
+Shared resources and multi-tenant
+Leased or rented infrastructure
+Economies of scale
+
+--- PAGE 98 ---
+Private Cloud
+Private cloud definition
+The cloud infrastructure is operated solely for an organization. It may be
+managed by the organization or a third party and may exist on premise
+or off premise.
+Also referred to as internal cloud or on-premise cloud, a private cloud
+intentionally limits access to its resources to service consumers that
+belong to the same organization that owns the cloud.
+Basic characteristics :
+Heterogeneous or homogeneous infrastructure
+Customized policies
+Dedicated resources
+In-house infrastructure
+End-to-end control on-premise or off-premise
+
+--- PAGE 99 ---
+Public vs. Private
+Comparison :
+Private Cloud
+Public Cloud
+Customized
+Common defined
+Policy Model
+Dedicated
+Shared & Multi-tenant
+Resource Model
+Capital expenditure
+Operational expenditure
+Cost Model
+End-to-end control
+Large economy of scale
+Economy Model
+
+--- PAGE 100 ---
+Community Cloud
+Community cloud definition
+The cloud infrastructure is shared by several 
+organizations and supports a specific community that 
+has shared concerns (e.g., mission, security 
+requirements, policy, and compliance considerations). 
+
+--- PAGE 101 ---
+Hybrid Cloud
+Hybrid cloud definition
+The cloud infrastructure is a composition of two or more
+clouds (private, community, or public) that remain unique
+entities
+but
+are
+bound
+together
+by
+standardized
+or
+proprietary technology that enables data and application
+portability (e.g., cloud bursting for load-balancing between
+clouds).
+
+--- PAGE 102 ---
+Cloud Ecosystem
+
+--- PAGE 103 ---
+Scenerio
+Technology trends continue to increase the processing capabilities of mobile 
+devices. The latest smartphones include up to 8 processing cores and often have 
+fairly powerful GPUs as well. In spite of this, it may make sense to offload 
+computation to the cloud or a cloudlet. 
+Describe different circumstances under which it might be beneficial to offload 
+application functionality from such a powerful smartphone. 
+1. Energy Efficiency & Battery Life Preservation
+2. Processing Large-Scale or Real-Time Data
+3. Storage and Memory Constraints
+4. Multi-Device Synchronization and Collaboration
+5. Security and Privacy Considerations
+6. Scalability and Performance Optimization
